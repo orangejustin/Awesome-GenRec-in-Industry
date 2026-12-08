@@ -255,7 +255,7 @@ function go(){
   r.sort(st.sort=="stars"?(a,b)=>(b.stars||0)-(a.stars||0):st.sort=="az"?(a,b)=>a.title.localeCompare(b.title):(a,b)=>undated(a,b)||(st.sort=="oldest"?d(a).localeCompare(d(b)):d(b).localeCompare(d(a))));
   $("#count").textContent=T("results")(r.length);
   $("#list").innerHTML=r.length?r.map(e=>{
-    const meta=[e.org,e.venue,e.scenario&&T("sc")[e.scenario],e.stage&&(T("st")[e.stage]?.[0]||e.stage)].filter(Boolean).map(esc).join(" · ");
+    const meta=[...new Set([e.org,e.venue,e.scenario&&T("sc")[e.scenario],e.stage&&(T("st")[e.stage]?.[0]||e.stage)].filter(Boolean))].join(" · ");
     const note=e.type=="report"?`${T("online")}: ${e.online} · ${e.gain}`:e.note||"";
     const right=e.type=="code"?`★ ${e.stars??"–"}${e.official?`<br>${T("official")}`:""}`:esc(e.date||"");
     return `<div class="item"><span class="type ${e.type}">${T("short")[e.type]}</span><div><a class="t" href="${esc(e.url)}">${hl(e.title)}</a> ${e.type=="code"?"":badge(e)}<div class="m">${hl(meta)}</div>${note?`<div class="m">${hl(note)}</div>`:""}</div><div class="r">${right}</div></div>`}).join(""):`<div class="empty">${T("none")}</div>`;
