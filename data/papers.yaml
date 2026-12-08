@@ -1,0 +1,9 @@
+# Papers that are not industrial tech reports. stage: tokenization|retrieval|pre-ranking|ranking|re-ranking|one-model|training-serving
+- title: Recommender Systems with Generative Retrieval (TIGER)
+  url: https://arxiv.org/abs/2305.05065
+  org: Google
+  date: 2023-05
+  venue: NeurIPS 2023
+  stage: tokenization
+  note: RQ-VAE Semantic IDs plus a seq2seq model that decodes the next item's ID.
+  limit: Evaluated on public Amazon datasets, not a production system.

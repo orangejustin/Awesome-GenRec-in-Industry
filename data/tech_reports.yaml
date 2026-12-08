@@ -1,0 +1,57 @@
+# Industrial tech reports and deployed systems. One entry per system version.
+# Fields: system, title, url, org, date (YYYY-MM), scenario (search|ads|rec), stage, online, gain, code, checked
+- system: RecGPT-V2
+  title: RecGPT-V2 Technical Report
+  url: https://arxiv.org/abs/2512.14503
+  org: Taobao
+  date: 2025-12
+  scenario: rec
+  stage: retrieval
+  online: Online A/B tests on Taobao
+  gain: "+2.98% CTR, +3.71% IPV, +2.19% TV, +11.46% NER"
+  code: null
+  checked: 2026-12-08
+- system: RecGPT
+  title: RecGPT Technical Report
+  url: https://arxiv.org/abs/2507.22879
+  org: Taobao
+  date: 2025-07
+  scenario: rec
+  stage: retrieval
+  online: Fully deployed on the Taobao App
+  gain: No figure in abstract; more diversity for users, more exposure and conversions for merchants
+  code: null
+  checked: 2026-12-08
+- system: OneRec
+  title: OneRec Technical Report
+  url: https://arxiv.org/abs/2506.13695
+  org: Kuaishou
+  date: 2025-06
+  scenario: rec
+  stage: one-model
+  online: 25% of total QPS (Kuaishou, Kuaishou Lite)
+  gain: "App Stay Time +0.54% / +1.24%; OPEX 10.6% of the cascade"
+  code: null
+  checked: 2026-12-08
+- system: MTGR
+  title: "MTGR: Industrial-Scale Generative Recommendation Framework in Meituan"
+  url: https://arxiv.org/abs/2505.18654
+  org: Meituan
+  date: 2025-05
+  scenario: rec
+  stage: ranking
+  online: Serving main traffic (food delivery)
+  gain: "Largest offline and online gain in nearly two years (no figure in abstract); 65x FLOPs per sample vs. DLRM"
+  code: null
+  checked: 2026-12-08
+- system: HSTU
+  title: "Actions Speak Louder than Words: Trillion-Parameter Sequential Transducers for Generative Recommendations"
+  url: https://arxiv.org/abs/2402.17152
+  org: Meta
+  date: 2024-02
+  scenario: rec
+  stage: ranking
+  online: Deployed on multiple surfaces of a platform with billions of users
+  gain: "Online A/B +12.4% (1.5T-parameter model); up to +65.8% NDCG offline"
+  code: https://github.com/meta-recsys/generative-recommenders
+  checked: 2026-12-08

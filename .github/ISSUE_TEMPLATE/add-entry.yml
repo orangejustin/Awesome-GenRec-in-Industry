@@ -1,0 +1,30 @@
+name: Add an entry
+description: Suggest a tech report, paper, article, dataset or code repo
+labels: [new entry]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: [Tech report, Paper, Article, Dataset, Code]
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link
+      description: arXiv, conference page, blog post or GitHub repo
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Pipeline stage
+      options: [tokenization, retrieval, pre-ranking, ranking, re-ranking, one-model, training-serving, search, ads, not sure]
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs here
+      description: For tech reports, quote where it is deployed and the online gain from the source.
+    validations:
+      required: true

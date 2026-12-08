@@ -1,0 +1,61 @@
+# Open-source code. official: true only when released by the authors or their org. stars/pushed are refreshed by scripts/check_sources.py
+- repo: meta-recsys/generative-recommenders
+  official: true
+  implements: HSTU (Meta)
+  stars: 2041
+  pushed: 2026-12-08
+- repo: AkaliKong/MiniOneRec
+  official: false
+  implements: Minimal OneRec reproduction
+  stars: 2006
+  pushed: 2026-11-06
+- repo: Kuaishou-OneRec/OpenOneRec
+  official: true
+  implements: Open GR foundation model and benchmark (Kuaishou)
+  stars: 993
+  pushed: 2026-05-18
+- repo: EdoardoBotta/RQ-VAE-Recommender
+  official: false
+  implements: TIGER (RQ-VAE Semantic IDs, generative retrieval)
+  stars: 862
+  pushed: 2026-11-29
+- repo: snap-research/GRID
+  official: true
+  implements: GR framework with Semantic IDs (Snap)
+  stars: 775
+  pushed: 2025-10-15
+- repo: bytedance/HLLM
+  official: true
+  implements: Hierarchical LLMs for item and user modeling (ByteDance)
+  stars: 621
+  pushed: 2025-08-26
+- repo: wangshy31/OneRec-Think
+  official: true
+  implements: OneRec-Think
+  stars: 289
+  pushed: 2025-10-26
+- repo: selous123/al_sid
+  official: true
+  implements: "FORGE: Semantic IDs for industrial generative retrieval (KDD 2026)"
+  stars: 246
+  pushed: 2026-09-17
+- repo: vllm-project/vllm-gr
+  official: true
+  implements: Efficient inference for GR models
+  stars: 243
+  pushed: 2026-12-08
+- repo: HonghuiBao2000/LETTER
+  official: true
+  implements: Learnable item tokenization (CIKM 2024)
+  stars: 198
+  pushed: 2025-01-01
+- repo: AMAP-ML/DreamX-Rec
+  official: true
+  implements: DreamX-Rec series of GR models (Amap)
+  stars: 179
+  pushed: 2026-09-21
+- repo: WestbrookLong/OneTrans_Pytorch
+  official: false
+  implements: OneTrans in PyTorch
+  stars: 125
+  pushed: 2026-04-24

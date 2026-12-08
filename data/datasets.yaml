@@ -1,0 +1,25 @@
+# Public datasets and benchmarks useful for GR. Scale fields are filled only after reading the dataset card.
+- name: KuaiRand
+  url: https://github.com/chongminggao/KuaiRand
+  domain: Short video (Kuaishou)
+  good_for: Unbiased sequential recommendation; videos exposed at random
+- name: KuaiRec
+  url: https://github.com/chongminggao/KuaiRec
+  domain: Short video (Kuaishou)
+  good_for: Fully observed user-item matrix for offline evaluation
+- name: Tenrec
+  url: https://github.com/yuangh-x/2022-NIPS-Tenrec
+  domain: Multi-scenario feeds (Tencent)
+  good_for: Benchmarking across several recommendation tasks (NeurIPS 2022)
+- name: MicroLens
+  url: https://github.com/westlake-repl/MicroLens
+  domain: Short video
+  good_for: Raw text, audio, image and video for multimodal Semantic IDs
+- name: PixelRec
+  url: https://github.com/westlake-repl/PixelRec
+  domain: Content feeds
+  good_for: Large-scale multimodal recommendation with raw images
+- name: Amazon Reviews 2023
+  url: https://github.com/hyp1231/AmazonReviews2023
+  domain: E-commerce
+  good_for: Processing scripts and BLaIR checkpoints for the most common GR benchmark data
