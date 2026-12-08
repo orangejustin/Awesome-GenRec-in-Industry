@@ -15,6 +15,22 @@
   stage: one-model
   note: Adds reasoning to OneRec-style models through item-token pre-training, a chain-of-thought SFT format and staged RL.
   limit: Gains are on internal benchmarks; no online A/B figures in the abstract.
+- title: 'MTServe: Efficient Serving for Generative Recommendation Models with Hierarchical Caches'
+  url: https://arxiv.org/abs/2604.22881
+  org: Meituan, NVIDIA
+  date: 2026-04
+  venue: PVLDB 2026
+  stage: training-serving
+  note: Hierarchical GPU and host-memory KV cache for serving generative recommenders; over 3.5x faster than recomputation with a hit ratio above 98%.
+  limit: Built for Meituan, but the abstract reports offline and production-data benchmarks, not an online A/B test.
+- title: 'HierarchicalKV: A GPU Hash Table with Cache Semantics for Continuous Online Embedding Storage'
+  url: https://arxiv.org/abs/2603.17168
+  org: NVIDIA
+  date: 2026-03
+  venue: arXiv
+  stage: training-serving
+  note: The GPU embedding store behind NVIDIA's DynamicEmb for large GR models; up to 3.9 billion key-value lookups per second on an H100 NVL.
+  limit: Embedding infrastructure, not a GR model.
 - title: End-to-End Semantic ID Generation for Generative Advertisement Recommendation
   url: https://arxiv.org/abs/2602.10445
   org: unknown

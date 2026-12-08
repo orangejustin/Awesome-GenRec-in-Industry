@@ -34,6 +34,20 @@
   lang: zh
   stage: ranking
   note: 在 MTGR 基础上做成覆盖外卖多业务的统一排序基座，文中报告订单提升 2.06% 到 6.68%，推理成本降低 24%。
+- title: Deploying an HSTU Generative Recommender with NVIDIA Dynamo-Triton
+  url: https://developer.nvidia.com/blog/deploying-an-hstu-generative-recommender-with-nvidia-dynamo-triton/
+  date: 2026-09
+  source: NVIDIA Technical Blog
+  lang: en
+  stage: training-serving
+  note: Takes HSTU from PyTorch to production serving with AOTInductor and a FlexKV cache; up to 5.93x faster for the eight-layer model.
+- title: GR-Inference：面向生成式推荐的推理系统设计与性能评估
+  url: https://developer.nvidia.cn/blog/gr-inference-generative-recommendation-inference-system-design-performance-evaluation/
+  date: 2026-09
+  source: NVIDIA 技术博客
+  lang: zh
+  stage: training-serving
+  note: Semantic ID 生成式推荐的 beam search 推理系统，拆分 KV cache、GPU 上做 SID 前缀树；吞吐是 SGLang 的 1.50 到 2.53 倍，已在小红书和唯品会上线。
 - title: 'From Models to Products: LLMs for Recommendation at Spotify Scale'
   url: https://research.atspotify.com/2026/8/from-models-to-products-llms-for-recommendation-at-spotify-scale
   date: 2026-08
@@ -48,6 +62,27 @@
   lang: en
   stage: ranking
   note: Splits the ads sequence model into an offline long-history stage and an online real-time stage.
+- title: How Generative Recommenders Are Redefining RecSys at Scale
+  url: https://developer.nvidia.com/blog/how-generative-recommenders-are-redefining-recsys-at-scale/
+  date: 2026-08
+  source: NVIDIA Technical Blog
+  lang: en
+  stage: training-serving
+  note: NVIDIA's recsys-examples and embedding cache for HSTU and Semantic-ID models; training MFU 31.40% vs 7.65% on two DGX H100 nodes.
+- title: 'From Scoring to Spelling: Rebuilding Ads Retrieval at Instacart'
+  url: https://tech.instacart.com/from-scoring-to-spelling-rebuilding-ads-retrieval-at-instacart-cf36b4e8d1bb
+  date: 2026-06
+  source: Instacart Tech
+  lang: en
+  stage: ads
+  note: Generative Semantic-ID ad retrieval replaced an encoder scorer; Instacart reports +5% CTR and +34% add-to-carts in an A/B test.
+- title: NVIDIA Platform Delivers Lowest Token Cost Enabled by Extreme Co-Design
+  url: https://developer.nvidia.com/blog/nvidia-platform-delivers-lowest-token-cost-enabled-by-extreme-co-design
+  date: 2026-04
+  source: NVIDIA Technical Blog
+  lang: en
+  stage: training-serving
+  note: MLPerf Inference v6.0 adds DLRMv3, a generative recommendation benchmark; NVIDIA's submission on recsys-examples reaches 99,997 queries per second.
 - title: How LinkedIn Is Improving the Feed to Show More Relevant, Authentic Professional Content
   url: https://news.linkedin.com/2026/ImprovingTheFeed
   date: 2026-03
@@ -55,6 +90,20 @@
   lang: en
   stage: ranking
   note: LinkedIn says feed ranking now uses larger sequence models it calls Generative Recommenders.
+- title: Build Industrial-Scale Generative Recommenders with GPU-Optimized Retrieval and Training (GTC 2026, S81689)
+  url: https://www.nvidia.com/en-us/on-demand/session/gtc26-s81689/
+  date: 2026-03
+  source: NVIDIA GTC
+  lang: en
+  stage: one-model
+  note: GTC talk on lessons from large GR deployments that merge retrieval and ranking.
+- title: 基于 NVIDIA HPC 打造端到端生成式推荐 OneRec 训练 (GTC 2026, S81984)
+  url: https://www.nvidia.com/en-us/on-demand/session/gtc26-s81984/
+  date: 2026-03
+  source: NVIDIA GTC
+  lang: zh
+  stage: training-serving
+  note: 快手 OneRec 团队讲 OneRec 训练在英伟达 GPU 上的单机算力和多机 RDMA 联合优化。
 - title: 破解集合价值建模与实时推理难题：生成式召回大模型的工业级落地实践
   url: https://hub.baai.ac.cn/view/51060
   date: 2025-12
@@ -83,3 +132,10 @@
   lang: zh
   stage: training-serving
   note: 介绍 recsys-examples 如何做大规模 GR 训练与推理，包括 HSTU 算子、混合并行和动态 embedding。
+- title: NVIDIA TensorRT-LLM 在推荐广告及搜索广告的生成式召回的加速实践
+  url: https://developer.nvidia.cn/blog/nvidia-tensorrt-llm-ad-generation/
+  date: 2025-01
+  source: NVIDIA 技术博客
+  lang: zh
+  stage: ads
+  note: 京东和英伟达合写，京东广告的大模型生成式召回用 TensorRT-LLM 部署，100 ms 时延内吞吐超过基线 5 倍。

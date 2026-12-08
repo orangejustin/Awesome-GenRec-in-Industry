@@ -16,7 +16,7 @@
 现有的生成式推荐（GR）列表大多按论文整理，这个列表按落地整理。每一条写清楚哪家公司、在链路哪一环上线了生成式模型，以及作者报告的线上收益。重点覆盖 2025 到 2026 年，更早但仍被大量沿用的工作放在[奠基工作](#奠基工作)。
 
 <!-- BEGIN:stats -->
-**47** 个已上线系统 · **17** 家公司 · **7** 篇论文 · **12** 篇工程文章 · **13** 个数据集 · **25** 个代码仓库 · 最新收录 2026-11
+**49** 个已上线系统 · **18** 家公司 · **9** 篇论文 · **20** 篇工程文章 · **13** 个数据集 · **27** 个代码仓库 · 最新收录 2026-11
 <!-- END:stats -->
 
 **网站版：** [orangejustin.github.io/Awesome-GenRec-in-Industry](https://orangejustin.github.io/Awesome-GenRec-in-Industry/)，可以搜索、筛选，也能看链路图和各家公司的上线时间线。
@@ -62,11 +62,13 @@
 | 2026-08 | [GenRec (Netflix)](https://arxiv.org/abs/2608.10257) | Netflix | ranking | Large-scale A/B test against the production ranker | No figure in abstract; reports significant offline and online gains |
 | 2026-08 | [PushDualGen](https://arxiv.org/abs/2608.07989) | Kuaishou | retrieval | Deployed in Kuaishou push recommendation | Effective play rate +8.50%; dissatisfaction rate -37.70% |
 | 2026-07 | [Multi-Decoder OneRec](https://arxiv.org/abs/2607.26500) | Kuaishou | retrieval | 7-day production A/B test on Kwai short video | App usage time per device +0.37%, Day-7 retained users +0.19%, cold-start new content +2.09% |
+| 2026-07 | [SnapLGR](https://arxiv.org/abs/2607.28895) | Snap | retrieval | Launched in Snapchat content recommendation; live A/B test against a TIGER-style generative retrieval baseline; served with TensorRT-LLM beam search | View time +0.37%, time spent +0.09% |
 | 2026-06 | [Gryphon](https://arxiv.org/abs/2606.08604) | Yandex | retrieval | 7-day A/B test on a music service as the only candidate source, replacing 15+ generators and pre-ranking | Total listening time +0.25% (not significant) with a much simpler stack |
 | 2026-06 | [TokenMinds](https://arxiv.org/abs/2606.25147) | Google | tokenization | Live A/B tests on YouTube's main ranking surfaces | No online figure in abstract; shared Semantic-ID vocabulary cuts upstream training and serving compute by 50% and 31% |
 | 2026-05 | [UniPinRec](https://arxiv.org/abs/2606.00422) | Pinterest | one-model | Production on Pinterest core surfaces | Engagement about +1%; serving latency -11.1%; QPS +63.6% |
 | 2026-04 | [GenRec (JD)](https://arxiv.org/abs/2604.14878) | JD | retrieval | JD App; month-long online A/B tests | Clicks +9.5%, transactions +8.7% over the existing pipeline |
 | 2026-04 | [UniRec](https://arxiv.org/abs/2604.12234) | Shopee | retrieval | Deployed on Shopee | PVCTR +5.37%, orders +4.76%, GMV +5.60% |
+| 2026-04 | [Snapchat SIDs](https://arxiv.org/abs/2604.03949) | Snap | tokenization | SID variants launched in multiple Snapchat production models | No figure in abstract; reports positive metrics impact |
 | 2026-03 | [GLIDE](https://arxiv.org/abs/2603.17540) | Spotify | retrieval | Spotify home; large online A/B tests with millions of users | Non-habitual podcast streaming up to +5.4%; new-show discovery up to +14.3% |
 | 2026-02 | [ULTRA-HSTU](https://arxiv.org/abs/2602.16986) | Meta | ranking | Deployed in production, serving billions of users daily | Consumption and engagement +4% to +8%; 5x faster training scaling, 21x faster inference scaling |
 | 2025-12 | [RecGPT-V2](https://arxiv.org/abs/2512.14503) | Taobao | retrieval | Online A/B tests on Taobao | +2.98% CTR, +3.71% IPV, +2.19% TV, +11.46% NER |
@@ -125,6 +127,8 @@
 |---|---|---|---|---|
 | 2026-08 | [GRACE: Generative Recommender Acceleration Engine for Real-Time Ads Retrieval](https://arxiv.org/abs/2608.00938) | unknown | training-serving | Serving engine for generative ad retrieval with eligibility-aware constrained decoding and wide-beam kernels; decoder latency down 11.1x on GH200. |
 | 2026-06 | [OneReason Technical Report](https://arxiv.org/abs/2606.06260) | Kuaishou | one-model | Adds reasoning to OneRec-style models through item-token pre-training, a chain-of-thought SFT format and staged RL. |
+| 2026-04 | [MTServe: Efficient Serving for Generative Recommendation Models with Hierarchical Caches](https://arxiv.org/abs/2604.22881) | Meituan, NVIDIA | training-serving | Hierarchical GPU and host-memory KV cache for serving generative recommenders; over 3.5x faster than recomputation with a hit ratio above 98%. |
+| 2026-03 | [HierarchicalKV: A GPU Hash Table with Cache Semantics for Continuous Online Embedding Storage](https://arxiv.org/abs/2603.17168) | NVIDIA | training-serving | The GPU embedding store behind NVIDIA's DynamicEmb for large GR models; up to 3.9 billion key-value lookups per second on an H100 NVL. |
 | 2026-02 | [End-to-End Semantic ID Generation for Generative Advertisement Recommendation](https://arxiv.org/abs/2602.10445) | unknown | tokenization | UniSID learns ad embeddings and Semantic IDs jointly from raw ad data. |
 | 2025-12 | [OpenOneRec Technical Report](https://arxiv.org/abs/2512.24762) | Kuaishou | one-model | Open training pipeline, the RecIF-Bench benchmark and 1.7B and 8B OneRec foundation models. |
 <!-- END:papers -->
@@ -141,13 +145,21 @@
 | 2026-10 | [Meta's Generative Ads Model (GEM): Scaling the Central Model and Compute Engine for Frontier Ads AI](https://engineering.fb.com/2026/10/13/ml-applications/generative-ads-model-gem-scaling-frontier-ads-ai/) | Engineering at Meta | en |
 | 2026-10 | [Advancing Generative Recommendation Inference: our collaboration with NVIDIA on TensorRT LLM](https://engineering.atspotify.com/2026/10/advancing-generative-recommendation-inference-our-collaboration-with-nvidia-on-tensorrt-llm) | Spotify Engineering | en |
 | 2026-09 | [MTFM：美团统一推荐基座大模型在外卖多业务场景的落地实践](https://tech.meituan.com/2026/09/22/Meituan-Foundation-Model-for-Recommendation.html) | 美团技术团队 | zh |
+| 2026-09 | [Deploying an HSTU Generative Recommender with NVIDIA Dynamo-Triton](https://developer.nvidia.com/blog/deploying-an-hstu-generative-recommender-with-nvidia-dynamo-triton/) | NVIDIA Technical Blog | en |
+| 2026-09 | [GR-Inference：面向生成式推荐的推理系统设计与性能评估](https://developer.nvidia.cn/blog/gr-inference-generative-recommendation-inference-system-design-performance-evaluation/) | NVIDIA 技术博客 | zh |
 | 2026-08 | [From Models to Products: LLMs for Recommendation at Spotify Scale](https://research.atspotify.com/2026/8/from-models-to-products-llms-for-recommendation-at-spotify-scale) | Spotify Research | en |
 | 2026-08 | [From User Sequences to Scaling Laws: A Multi-Stage Architecture for Meta's Ads Ranking](https://engineering.fb.com/2026/08/05/ml-applications/from-user-sequences-to-scaling-laws-a-multi-stage-architecture-for-metas-ads-ranking/) | Engineering at Meta | en |
+| 2026-08 | [How Generative Recommenders Are Redefining RecSys at Scale](https://developer.nvidia.com/blog/how-generative-recommenders-are-redefining-recsys-at-scale/) | NVIDIA Technical Blog | en |
+| 2026-06 | [From Scoring to Spelling: Rebuilding Ads Retrieval at Instacart](https://tech.instacart.com/from-scoring-to-spelling-rebuilding-ads-retrieval-at-instacart-cf36b4e8d1bb) | Instacart Tech | en |
+| 2026-04 | [NVIDIA Platform Delivers Lowest Token Cost Enabled by Extreme Co-Design](https://developer.nvidia.com/blog/nvidia-platform-delivers-lowest-token-cost-enabled-by-extreme-co-design) | NVIDIA Technical Blog | en |
 | 2026-03 | [How LinkedIn Is Improving the Feed to Show More Relevant, Authentic Professional Content](https://news.linkedin.com/2026/ImprovingTheFeed) | LinkedIn Newsroom | en |
+| 2026-03 | [Build Industrial-Scale Generative Recommenders with GPU-Optimized Retrieval and Training (GTC 2026, S81689)](https://www.nvidia.com/en-us/on-demand/session/gtc26-s81689/) | NVIDIA GTC | en |
+| 2026-03 | [基于 NVIDIA HPC 打造端到端生成式推荐 OneRec 训练 (GTC 2026, S81984)](https://www.nvidia.com/en-us/on-demand/session/gtc26-s81984/) | NVIDIA GTC | zh |
 | 2025-12 | [破解集合价值建模与实时推理难题：生成式召回大模型的工业级落地实践](https://hub.baai.ac.cn/view/51060) | 阿里妈妈技术（智源社区转载） | zh |
 | 2025-11 | [Meta's Generative Ads Model (GEM): The Central Brain Accelerating Ads Recommendation AI Innovation](https://engineering.fb.com/2025/11/10/ml-applications/metas-generative-ads-model-gem-the-central-brain-accelerating-ads-recommendation-ai-innovation/) | Engineering at Meta | en |
 | 2025-09 | [Semantic IDs for Generative Search and Recommendation](https://research.atspotify.com/2025/9/semantic-ids-for-generative-search-and-recommendation) | Spotify Research | en |
 | 2025-06 | [NVIDIA recsys-examples：生成式推荐系统大规模训练推理的高效实践（上篇）](https://developer.nvidia.cn/blog/nvidia-recsys-generative-recommenders-1) | NVIDIA 技术博客 | zh |
+| 2025-01 | [NVIDIA TensorRT-LLM 在推荐广告及搜索广告的生成式召回的加速实践](https://developer.nvidia.cn/blog/nvidia-tensorrt-llm-ad-generation/) | NVIDIA 技术博客 | zh |
 <!-- END:articles -->
 
 ## 数据集
@@ -179,6 +191,7 @@
 |---|---|---|---|
 | [meta-recsys/generative-recommenders](https://github.com/meta-recsys/generative-recommenders) | HSTU (Meta) | ✅ | 2041 |
 | [AkaliKong/MiniOneRec](https://github.com/AkaliKong/MiniOneRec) | Minimal OneRec reproduction |  | 2006 |
+| [datawhalechina/torch-rechub](https://github.com/datawhalechina/torch-rechub) | PyTorch recommendation framework with HSTU, HLLM and TIGER implementations |  | 1249 |
 | [Kuaishou-OneRec/OpenOneRec](https://github.com/Kuaishou-OneRec/OpenOneRec) | Open GR foundation model and benchmark (Kuaishou) | ✅ | 993 |
 | [EdoardoBotta/RQ-VAE-Recommender](https://github.com/EdoardoBotta/RQ-VAE-Recommender) | TIGER (RQ-VAE Semantic IDs, generative retrieval) |  | 862 |
 | [snap-research/GRID](https://github.com/snap-research/GRID) | GR framework with Semantic IDs (Snap) | ✅ | 775 |
@@ -190,6 +203,7 @@
 | [selous123/al_sid](https://github.com/selous123/al_sid) | FORGE: Semantic IDs for industrial generative retrieval (KDD 2026) | ✅ | 246 |
 | [vllm-project/vllm-gr](https://github.com/vllm-project/vllm-gr) | Efficient inference for GR models | ✅ | 243 |
 | [kaipengm2/2025-tencent-advertising-algorithm-competition-finalist](https://github.com/kaipengm2/2025-tencent-advertising-algorithm-competition-finalist) | Finalist solution, 2025 Tencent Advertising Algorithm Competition (all-modality GR) |  | 214 |
+| [NVIDIA-Merlin/HierarchicalKV](https://github.com/NVIDIA-Merlin/HierarchicalKV) | NVIDIA GPU hash table for embeddings, used by DynamicEmb in recsys-examples (HierarchicalKV paper) | ✅ | 211 |
 | [HonghuiBao2000/LETTER](https://github.com/HonghuiBao2000/LETTER) | Learnable item tokenization (CIKM 2024) | ✅ | 198 |
 | [snailma0229/GR](https://github.com/snailma0229/GR) | Generative regression for watch-time prediction (WWW 2026) | ✅ | 198 |
 | [benchen4395/onesearch-family](https://github.com/benchen4395/onesearch-family) | OneSearch and OneSearch-V2, Kuaishou's end-to-end generative e-commerce search | ✅ | 181 |

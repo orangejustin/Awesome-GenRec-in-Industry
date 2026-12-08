@@ -175,6 +175,17 @@
   gain: GMV up to +13.61%, transactions +8.21%
   code: null
   checked: 2026-12-08
+- system: SnapLGR
+  title: LLM-Based Generative Retrieval for Snapchat Content Recommendation
+  url: https://arxiv.org/abs/2607.28895
+  org: Snap
+  date: 2026-07
+  scenario: rec
+  stage: retrieval
+  online: Launched in Snapchat content recommendation; live A/B test against a TIGER-style generative retrieval baseline; served with TensorRT-LLM beam search
+  gain: View time +0.37%, time spent +0.09%
+  code: null
+  checked: '2026-12-08'
 - system: Gryphon
   title: 'Gryphon: A Unified Architecture for Semantic-ID Generation and Item-Level Scoring in Industrial Recommendations'
   url: https://arxiv.org/abs/2606.08604
@@ -263,6 +274,17 @@
   gain: Ad revenue +4.70%, target cost +6.48%
   code: null
   checked: 2026-12-08
+- system: Snapchat SIDs
+  title: 'Semantic IDs for Recommender Systems at Snapchat: Use Cases, Technical Challenges, and Design Choices'
+  url: https://arxiv.org/abs/2604.03949
+  org: Snap
+  date: 2026-04
+  scenario: rec
+  stage: tokenization
+  online: SID variants launched in multiple Snapchat production models
+  gain: No figure in abstract; reports positive metrics impact
+  code: null
+  checked: '2026-12-08'
 - system: GLIDE
   title: Deploying Semantic ID-based Generative Retrieval for Large-Scale Podcast Discovery at Spotify
   url: https://arxiv.org/abs/2603.17540

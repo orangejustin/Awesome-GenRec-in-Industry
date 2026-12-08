@@ -9,6 +9,11 @@
   implements: Minimal OneRec reproduction
   stars: 2006
   pushed: 2026-11-06
+- repo: datawhalechina/torch-rechub
+  official: false
+  implements: PyTorch recommendation framework with HSTU, HLLM and TIGER implementations
+  stars: 1249
+  pushed: '2026-12-07'
 - repo: Kuaishou-OneRec/OpenOneRec
   official: true
   implements: Open GR foundation model and benchmark (Kuaishou)
@@ -64,6 +69,11 @@
   implements: Finalist solution, 2025 Tencent Advertising Algorithm Competition (all-modality GR)
   stars: 214
   pushed: 2025-11-26
+- repo: NVIDIA-Merlin/HierarchicalKV
+  official: true
+  implements: NVIDIA GPU hash table for embeddings, used by DynamicEmb in recsys-examples (HierarchicalKV paper)
+  stars: 211
+  pushed: '2026-11-18'
 - repo: HonghuiBao2000/LETTER
   official: true
   implements: Learnable item tokenization (CIKM 2024)
