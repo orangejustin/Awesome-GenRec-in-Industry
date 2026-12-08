@@ -11,6 +11,39 @@
   gain: "+2.98% CTR, +3.71% IPV, +2.19% TV, +11.46% NER"
   code: null
   checked: 2026-12-08
+- system: OneTrans
+  title: "OneTrans: Unified Feature Interaction and Sequence Modeling with One Transformer in Industrial Recommender"
+  url: https://arxiv.org/abs/2510.26104
+  org: ByteDance
+  date: 2025-10
+  scenario: rec
+  stage: ranking
+  online: Online A/B tests
+  gain: "+5.68% per-user GMV"
+  code: null
+  checked: 2026-12-08
+- system: OneRec-Think
+  title: "OneRec-Think: In-Text Reasoning for Generative Recommendation"
+  url: https://arxiv.org/abs/2510.11639
+  org: Kuaishou
+  date: 2025-10
+  scenario: rec
+  stage: one-model
+  online: Deployed on Kuaishou
+  gain: "App Stay Time +0.159%"
+  code: https://github.com/wangshy31/OneRec-Think
+  checked: 2026-12-08
+- system: OneRec-V2
+  title: OneRec-V2 Technical Report
+  url: https://arxiv.org/abs/2508.20900
+  org: Kuaishou
+  date: 2025-08
+  scenario: rec
+  stage: one-model
+  online: Online A/B tests on Kuaishou
+  gain: "App Stay Time +0.467% / +0.741%"
+  code: null
+  checked: 2026-12-08
 - system: RecGPT
   title: RecGPT Technical Report
   url: https://arxiv.org/abs/2507.22879
@@ -31,6 +64,17 @@
   stage: one-model
   online: 25% of total QPS (Kuaishou, Kuaishou Lite)
   gain: "App Stay Time +0.54% / +1.24%; OPEX 10.6% of the cascade"
+  code: null
+  checked: 2026-12-08
+- system: RankMixer
+  title: "RankMixer: Scaling Up Ranking Models in Industrial Recommenders"
+  url: https://arxiv.org/abs/2507.15551
+  org: ByteDance
+  date: 2025-07
+  scenario: rec
+  stage: ranking
+  online: 1B dense-parameter model serving full traffic (recommendation and ads)
+  gain: "Active days +0.3%, in-app usage duration +1.08%; MFU 4.5% to 45%"
   code: null
   checked: 2026-12-08
 - system: MTGR

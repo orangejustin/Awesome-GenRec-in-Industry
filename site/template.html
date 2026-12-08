@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awesome GenRec in Industry</title>
+<meta name="description" content="Generative recommendation, search and ads as they ship in industry: tech reports, papers, articles, datasets and code, sorted by pipeline stage and checked against the source.">
+<meta property="og:title" content="Awesome GenRec in Industry">
+<meta property="og:description" content="Generative recommendation in production: deployed systems, online gains, papers, datasets and code.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M8 22 L14 10 L18 18 L24 8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+:root{--bg:#fbfbfd;--fg:#14151a;--muted:#5d6170;--line:#e4e5ea;--card:#fff;--accent:#4f46e5;--accent-soft:#eef0ff;--good:#0f7b4f;--good-soft:#e7f6ee;--chip:#f1f2f6;--shadow:0 1px 2px rgba(16,18,27,.04),0 4px 16px rgba(16,18,27,.05)}
+[data-theme=dark]{--bg:#0e0f13;--fg:#e8e9ee;--muted:#9a9eae;--line:#262833;--card:#16171d;--accent:#8b86ff;--accent-soft:#1e1d3a;--good:#4ad295;--good-soft:#11291f;--chip:#1f2029;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:18px;height:56px}
+.brand{font-weight:700;color:var(--fg);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand i{width:22px;height:22px;border-radius:6px;background:var(--accent);display:inline-block}
+nav.links{display:flex;gap:16px;margin-left:8px}nav.links a{color:var(--muted);font-size:14px}
+.sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.hero{padding:56px 0 28px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:760px;margin:0 0 24px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:26px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);cursor:pointer}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:13px}
+section{padding:34px 0}
+h2{font-size:24px;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px;max-width:780px}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:border-color .15s,transform .15s;position:relative}
+.stage:hover,.stage.on{border-color:var(--accent);transform:translateY(-1px)}
+.stage .n{position:absolute;top:10px;right:12px;font-weight:700;color:var(--accent)}
+.stage h3{margin:0 0 4px;font-size:15px}.stage p{margin:0;color:var(--muted);font-size:13px}
+.stage:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--muted);z-index:1}
+.span{margin-top:10px;display:grid;grid-template-columns:1fr 3fr;gap:10px}
+.span .stage::after{display:none}
+.span .stage.one{background:linear-gradient(90deg,var(--accent-soft),var(--card))}
+/* reports */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.card .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3{margin:0;font-size:18px}
+.card .full{color:var(--muted);font-size:13px;margin:0}
+.pill{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap}
+.pill.org{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.gain{background:var(--good-soft);color:var(--good);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:600}
+.online{font-size:13px;color:var(--muted)}
+.card .links{margin-top:auto;font-size:13px;display:flex;gap:14px}
+/* timeline */
+.tl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto}
+.tl svg{display:block;min-width:720px}
+.tl text{fill:var(--muted);font-size:12px}.tl .lab{fill:var(--fg);font-size:12px;font-weight:600}
+.tl line{stroke:var(--line)}.tl circle{fill:var(--accent)}
+.tl a:hover circle{fill:var(--good)}
+/* explore */
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.search{flex:1;min-width:240px;position:relative}
+.search input{width:100%;padding:10px 12px 10px 36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
+.search input:focus{outline:2px solid var(--accent);border-color:transparent}
+.search:before{content:"⌕";position:absolute;left:12px;top:8px;color:var(--muted);font-size:18px}
+.search kbd{position:absolute;right:10px;top:9px;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+select{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.tab.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.list{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.item{display:grid;grid-template-columns:92px 1fr auto;gap:14px;padding:13px 16px;border-top:1px solid var(--line);align-items:start}
+.item:first-child{border-top:0}
+.item .t{font-weight:600}.item .m{color:var(--muted);font-size:13px;margin-top:2px}
+.item .r{color:var(--muted);font-size:13px;text-align:right;white-space:nowrap}
+.type{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;padding:3px 8px;border-radius:6px;text-align:center;background:var(--chip);color:var(--muted)}
+.type.report{background:var(--good-soft);color:var(--good)}.type.paper{background:var(--accent-soft);color:var(--accent)}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+mark{background:#ffe58a;color:inherit;border-radius:2px}
+[data-theme=dark] mark{background:#6b5a00}
+.count{color:var(--muted);font-size:13px;margin:-4px 0 10px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:30px 0 50px;color:var(--muted);font-size:14px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr;gap:30px}
+footer ul{padding-left:18px;margin:8px 0}
+@media (max-width:820px){nav.links{display:none}.pipe{grid-template-columns:1fr 1fr}.stage::after{display:none}.span{grid-template-columns:1fr}.item{grid-template-columns:1fr}.item .r{text-align:left}footer .cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><i></i>GenRec in Industry</a>
+  <nav class="links"><a href="#pipeline" data-i="nav.pipeline">Pipeline</a><a href="#deployed" data-i="nav.deployed">Deployed</a><a href="#timeline" data-i="nav.timeline">Timeline</a><a href="#explore" data-i="nav.explore">Explore</a></nav>
+  <span class="sp"></span>
+  <button class="btn" id="lang" title="Language">中文</button>
+  <button class="btn" id="theme" title="Theme">◐</button>
+  <a class="btn primary" href="https://github.com/orangejustin/Awesome-GenRec-in-Industry" data-i="nav.star">★ GitHub</a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i="hero.title">Generative recommendation, as it ships.</h1>
+    <p class="lead" data-i="hero.lead">Tech reports, papers, articles, datasets and code for generative recommendation, search and ads in industry. Every deployed system shows where it runs and the online gain its authors report, checked against the source.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section id="pipeline">
+    <h2 data-i="pipe.title">Where generative models enter the pipeline</h2>
+    <p class="sub" data-i="pipe.sub">Each entry is tagged by the stage it changes. Click a stage to see its entries.</p>
+    <div class="pipe" id="pipe"></div>
+    <div class="span" id="span"></div>
+  </section>
+
+  <section id="deployed">
+    <h2 data-i="dep.title">Deployed in industry</h2>
+    <p class="sub" data-i="dep.sub">Systems whose authors report live traffic. Gains are as stated in each report and are not comparable across companies.</p>
+    <div class="grid" id="reports"></div>
+  </section>
+
+  <section id="timeline">
+    <h2 data-i="tl.title">Who shipped what, when</h2>
+    <p class="sub" data-i="tl.sub">Deployed systems by company and first public date. Click a dot to open the report.</p>
+    <div class="tl" id="tl"></div>
+  </section>
+
+  <section id="explore">
+    <h2 data-i="ex.title">Explore everything</h2>
+    <p class="sub" data-i="ex.sub">Search across reports, papers, articles, datasets and code. Filters are kept in the URL, so you can share a view.</p>
+    <div class="bar">
+      <label class="search"><input id="q" type="search" autocomplete="off" data-ph="ex.ph" placeholder="Search titles, companies, notes…"><kbd>/</kbd></label>
+      <select id="stage"></select>
+      <select id="org"></select>
+      <select id="sort"></select>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="count" id="count"></div>
+    <div class="list" id="list"></div>
+  </section>
+</main>
+
+<footer><div class="wrap cols">
+  <div>
+    <b data-i="ft.how">How this list is curated</b>
+    <ul>
+      <li data-i="ft.1">Every number comes from the linked report or paper. If the abstract gives none, the entry says so.</li>
+      <li data-i="ft.2">“Deployed” means the authors say the system serves live traffic. The list does not verify it independently.</li>
+      <li data-i="ft.3">The site and README are built from the same YAML files, and links and stars are checked weekly.</li>
+    </ul>
+  </div>
+  <div>
+    <b data-i="ft.contrib">Contribute</b>
+    <p><a href="https://github.com/orangejustin/Awesome-GenRec-in-Industry/blob/main/CONTRIBUTING.md" data-i="ft.add">Add an entry</a> · <a href="data.json">data.json</a> · MIT</p>
+    <p id="built"></p>
+  </div>
+</div></footer>
+
+<script>
+const DATA=/*__DATA__*/null;
+const I18N={
+ en:{"nav.pipeline":"Pipeline","nav.deployed":"Deployed","nav.timeline":"Timeline","nav.explore":"Explore","nav.star":"★ GitHub",
+  "hero.title":"Generative recommendation, as it ships.","hero.lead":"Tech reports, papers, articles, datasets and code for generative recommendation, search and ads in industry. Every deployed system shows where it runs and the online gain its authors report, checked against the source.",
+  "pipe.title":"Where generative models enter the pipeline","pipe.sub":"Each entry is tagged by the stage it changes. Click a stage to see its entries.",
+  "dep.title":"Deployed in industry","dep.sub":"Systems whose authors report live traffic. Gains are as stated in each report and are not comparable across companies.",
+  "tl.title":"Who shipped what, when","tl.sub":"Deployed systems by company and first public date. Click a dot to open the report.",
+  "ex.title":"Explore everything","ex.sub":"Search across reports, papers, articles, datasets and code. Filters are kept in the URL, so you can share a view.","ex.ph":"Search titles, companies, notes…",
+  "ft.how":"How this list is curated","ft.1":"Every number comes from the linked report or paper. If the abstract gives none, the entry says so.","ft.2":"“Deployed” means the authors say the system serves live traffic. The list does not verify it independently.","ft.3":"The site and README are built from the same YAML files, and links and stars are checked weekly.","ft.contrib":"Contribute","ft.add":"Add an entry",
+  short:{report:"Report",paper:"Paper",article:"Article",dataset:"Dataset",code:"Code"},report:"Tech reports",paper:"Papers",article:"Articles",dataset:"Datasets",code:"Code",companies:"Companies",all:"All",
+  anyStage:"All stages",anyOrg:"All companies / sources",newest:"Newest first",oldest:"Oldest first",stars:"Most stars",az:"A to Z",
+  results:n=>`${n} result${n==1?"":"s"}`,none:"Nothing matches. Try fewer filters.",online:"Online",code_:"Code",paper_:"Report",official:"official",built:d=>`Built ${d} from data/*.yaml.`,
+  st:{tokenization:["Tokenization","Items as tokens: Semantic IDs, RQ-VAE"],retrieval:["Retrieval","Generate candidates instead of looking them up"],"pre-ranking":["Pre-ranking","Cheap scoring of many candidates"],ranking:["Ranking","Sequence and scaled models vs. DLRM"],"re-ranking":["Re-ranking","Generate the final list as a whole"],"one-model":["One model","Replace the cascade with one generative model"],"training-serving":["Training & serving","Latency, cost and infra"],search:["Search","Query-driven generative retrieval"],ads:["Ads","Generative models for advertising"]}},
+ zh:{"nav.pipeline":"链路","nav.deployed":"已上线","nav.timeline":"时间线","nav.explore":"检索","nav.star":"★ GitHub",
+  "hero.title":"生成式推荐，看真正上线的。","hero.lead":"工业界生成式搜广推的技术报告、论文、文章、数据集和代码。每个已上线系统都写明部署场景和作者报告的线上收益，并回到原文核对。",
+  "pipe.title":"生成式模型改动了链路的哪一环","pipe.sub":"每个条目按它改动的环节打标签，点击环节查看对应条目。",
+  "dep.title":"已在工业界上线","dep.sub":"作者明确报告承接真实流量的系统。收益取自各报告原文，不同公司之间不可直接比较。",
+  "tl.title":"谁在什么时候上线了什么","tl.sub":"按公司和首次公开时间排列的已上线系统，点击圆点打开报告。",
+  "ex.title":"检索全部条目","ex.sub":"在技术报告、论文、文章、数据集和代码中搜索。筛选条件会写进链接，可以直接分享。","ex.ph":"搜索标题、公司、说明…",
+  "ft.how":"收录原则","ft.1":"所有数字都来自所附报告或论文；摘要里没有给出数字的，条目会注明。","ft.2":"“已上线”指作者称系统承接真实流量，本列表不做独立核实。","ft.3":"网站和 README 由同一套 YAML 生成，链接和 Stars 每周检查。","ft.contrib":"参与贡献","ft.add":"添加条目",
+  short:{report:"报告",paper:"论文",article:"文章",dataset:"数据集",code:"代码"},report:"技术报告",paper:"论文",article:"文章",dataset:"数据集",code:"代码",companies:"公司",all:"全部",
+  anyStage:"全部环节",anyOrg:"全部公司 / 来源",newest:"最新优先",oldest:"最早优先",stars:"Stars 最多",az:"按名称",
+  results:n=>`共 ${n} 条`,none:"没有匹配的条目，试试减少筛选条件。",online:"线上",code_:"代码",paper_:"报告",official:"官方",built:d=>`${d} 由 data/*.yaml 生成。`,
+  st:{tokenization:["Tokenization","物品如何变成 token：Semantic ID、RQ-VAE"],retrieval:["召回","直接生成候选，而不是检索"],"pre-ranking":["粗排","低成本打分海量候选"],ranking:["精排","序列模型与大模型对比 DLRM"],"re-ranking":["重排","整体生成最终列表"],"one-model":["端到端单模型","用一个生成式模型替代级联"],"training-serving":["训练与推理","时延、成本和基础设施"],search:["搜索","Query 驱动的生成式检索"],ads:["广告","生成式模型用于广告"]}}
+};
+const E=DATA.entries,$=s=>document.querySelector(s);
+let lang=localStorage.lang||((navigator.language||"").startsWith("zh")?"zh":"en");
+const T=k=>I18N[lang][k]??k;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const st={type:"all",stage:"",org:"",q:"",sort:"newest"};
+
+function readHash(){const p=new URLSearchParams(location.hash.slice(1));for(const k of Object.keys(st)){if(p.has(k))st[k]=p.get(k)}}
+function writeHash(){const p=new URLSearchParams();for(const[k,v]of Object.entries(st)){if(v&&!(k=="type"&&v=="all")&&!(k=="sort"&&v=="newest"))p.set(k,v)}const h=p.toString();history.replaceState(null,"",h?"#"+h:location.pathname)}
+
+function stats(){
+  const c=t=>E.filter(e=>e.type==t).length,orgs=new Set(E.filter(e=>e.type=="report").map(e=>e.org));
+  const items=[["report",c("report")],["paper",c("paper")],["dataset",c("dataset")],["code",c("code")],["companies",orgs.size]];
+  $("#stats").innerHTML=items.map(([k,n])=>`<div class="stat" data-t="${k}"><b>${n}</b><span>${T(k)}</span></div>`).join("");
+  document.querySelectorAll(".stat").forEach(s=>s.onclick=()=>{if(s.dataset.t=="companies"){$("#deployed").scrollIntoView();return}st.type=s.dataset.t;render();go();$("#explore").scrollIntoView()});
+}
+function stageBox(k,cls=""){const[n,d]=T("st")[k];const cnt=E.filter(e=>e.stage==k).length;return `<div class="stage ${cls} ${st.stage==k?"on":""}" data-s="${k}"><span class="n">${cnt}</span><h3>${n}</h3><p>${d}</p></div>`}
+function pipe(){
+  $("#pipe").innerHTML=["tokenization","retrieval","pre-ranking","ranking","re-ranking"].map(k=>stageBox(k)).join("");
+  $("#span").innerHTML=stageBox("training-serving")+stageBox("one-model","one");
+  document.querySelectorAll(".stage").forEach(s=>s.onclick=()=>{st.stage=st.stage==s.dataset.s?"":s.dataset.s;st.type="all";render();go();$("#explore").scrollIntoView()});
+}
+function reports(){
+  const r=E.filter(e=>e.type=="report").sort((a,b)=>b.date.localeCompare(a.date));
+  $("#reports").innerHTML=r.map(e=>`<article class="card">
+    <div class="row"><span class="pill org">${esc(e.org)}</span><span class="pill">${esc(T("st")[e.stage]?.[0]||e.stage)}</span><span class="pill">${esc(e.date)}</span></div>
+    <h3><a href="${esc(e.url)}">${esc(e.title)}</a></h3><p class="full">${esc(e.full)}</p>
+    <div class="online"><b>${T("online")}:</b> ${esc(e.online)}</div>
+    <div class="gain">${esc(e.gain)}</div>
+    <div class="links"><a href="${esc(e.url)}">${T("paper_")} ↗</a>${e.code?`<a href="${esc(e.code)}">${T("code_")} ↗</a>`:""}</div></article>`).join("");
+}
+function timeline(){
+  const r=E.filter(e=>e.type=="report");if(!r.length)return;
+  const m=d=>{const[y,mo]=d.split("-").map(Number);return y*12+mo-1};
+  const orgs=[...new Set(r.sort((a,b)=>a.date.localeCompare(b.date)).map(e=>e.org))];
+  const lo=m(r[0].date)-1,hi=Math.max(...r.map(e=>m(e.date)))+2;
+  const L=110,W=Math.max(720,(hi-lo)*34+L+20),RH=46,H=orgs.length*RH+40,x=d=>L+(m(d)-lo)/(hi-lo)*(W-L-20);
+  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="timeline">`;
+  for(let k=lo;k<=hi;k++){const y=Math.floor(k/12),mo=k%12;if(mo%3==0){const X=L+(k-lo)/(hi-lo)*(W-L-20);s+=`<line x1="${X}" y1="10" x2="${X}" y2="${H-24}"/><text x="${X}" y="${H-8}" text-anchor="middle">${y}-${String(mo+1).padStart(2,"0")}</text>`}}
+  orgs.forEach((o,i)=>{const Y=28+i*RH;s+=`<text class="lab" x="8" y="${Y+4}">${esc(o)}</text>`;
+    const items=r.filter(e=>e.org==o);items.forEach((e,j)=>{const X=x(e.date);s+=`<a href="${esc(e.url)}"><title>${esc(e.title)} · ${esc(e.date)} · ${esc(e.gain)}</title><circle cx="${X}" cy="${Y}" r="7"/><text x="${X}" y="${Y-(j%2?-20:12)}" text-anchor="middle">${esc(e.title)}</text></a>`})});
+  $("#tl").innerHTML=s+"</svg>";
+}
+function controls(){
+  const types=["all","report","paper","article","dataset","code"];
+  $("#tabs").innerHTML=types.map(t=>{const n=t=="all"?E.length:E.filter(e=>e.type==t).length;return `<button class="tab ${st.type==t?"on":""}" data-t="${t}">${T(t)} <small>${n}</small></button>`}).join("");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{st.type=b.dataset.t;render();go()});
+  const stages=Object.keys(T("st")).filter(k=>E.some(e=>e.stage==k));
+  $("#stage").innerHTML=`<option value="">${T("anyStage")}</option>`+stages.map(k=>`<option value="${k}" ${st.stage==k?"selected":""}>${T("st")[k][0]}</option>`).join("");
+  const orgs=[...new Set(E.filter(e=>e.type!="dataset"&&e.org).map(e=>e.org))].sort();
+  $("#org").innerHTML=`<option value="">${T("anyOrg")}</option>`+orgs.map(o=>`<option ${st.org==o?"selected":""}>${esc(o)}</option>`).join("");
+  $("#sort").innerHTML=["newest","oldest","stars","az"].map(k=>`<option value="${k}" ${st.sort==k?"selected":""}>${T(k)}</option>`).join("");
+}
+function hl(s){s=esc(s);if(!st.q)return s;const words=st.q.trim().split(/\s+/).filter(Boolean).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));return words.length?s.replace(new RegExp("("+words.join("|")+")","gi"),"<mark>$1</mark>"):s}
+function go(){
+  const words=st.q.toLowerCase().split(/\s+/).filter(Boolean);
+  let r=E.filter(e=>(st.type=="all"||e.type==st.type)&&(!st.stage||e.stage==st.stage)&&(!st.org||e.org==st.org));
+  if(words.length)r=r.filter(e=>{const h=[e.title,e.full,e.org,e.note,e.gain,e.online,e.venue,e.stage,e.limit].join(" ").toLowerCase();return words.every(w=>h.includes(w))});
+  const d=e=>e.date||"",undated=(a,b)=>(!d(a))-(!d(b))||(b.stars||0)-(a.stars||0);
+  r.sort(st.sort=="stars"?(a,b)=>(b.stars||0)-(a.stars||0):st.sort=="az"?(a,b)=>a.title.localeCompare(b.title):(a,b)=>undated(a,b)||(st.sort=="oldest"?d(a).localeCompare(d(b)):d(b).localeCompare(d(a))));
+  $("#count").textContent=T("results")(r.length);
+  $("#list").innerHTML=r.length?r.map(e=>{
+    const meta=[e.org,e.venue,e.stage&&(T("st")[e.stage]?.[0]||e.stage)].filter(Boolean).map(esc).join(" · ");
+    const note=e.type=="report"?`${T("online")}: ${e.online} · ${e.gain}`:e.note||"";
+    const right=e.type=="code"?`★ ${e.stars??"–"}${e.official?`<br>${T("official")}`:""}`:esc(e.date||"");
+    return `<div class="item"><span class="type ${e.type}">${T("short")[e.type]}</span><div><a class="t" href="${esc(e.url)}">${hl(e.title)}</a><div class="m">${hl(meta)}</div>${note?`<div class="m">${hl(note)}</div>`:""}</div><div class="r">${right}</div></div>`}).join(""):`<div class="empty">${T("none")}</div>`;
+  writeHash();document.querySelectorAll(".stage").forEach(s=>s.classList.toggle("on",s.dataset.s==st.stage));
+}
+function i18n(){document.documentElement.lang=lang=="zh"?"zh-CN":"en";document.querySelectorAll("[data-i]").forEach(n=>n.textContent=T(n.dataset.i));document.querySelectorAll("[data-ph]").forEach(n=>n.placeholder=T(n.dataset.ph));$("#lang").textContent=lang=="zh"?"EN":"中文";$("#built").textContent=T("built")(DATA.built)}
+function render(){i18n();stats();pipe();reports();timeline();controls()}
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.theme=t}
+setTheme(localStorage.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+$("#theme").onclick=()=>setTheme(document.documentElement.dataset.theme=="dark"?"light":"dark");
+$("#lang").onclick=()=>{lang=lang=="zh"?"en":"zh";localStorage.lang=lang;render();go()};
+$("#q").oninput=e=>{st.q=e.target.value;go()};
+$("#stage").onchange=e=>{st.stage=e.target.value;go()};
+$("#org").onchange=e=>{st.org=e.target.value;go()};
+$("#sort").onchange=e=>{st.sort=e.target.value;go()};
+addEventListener("keydown",e=>{if(e.key=="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}});
+readHash();$("#q").value=st.q;render();go();
+</script>
+</body>
+</html>

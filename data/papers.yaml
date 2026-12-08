@@ -7,3 +7,19 @@
   stage: tokenization
   note: RQ-VAE Semantic IDs plus a seq2seq model that decodes the next item's ID.
   limit: Evaluated on public Amazon datasets, not a production system.
+- title: "HLLM: Enhancing Sequential Recommendations via Hierarchical Large Language Models for Item and User Modeling"
+  url: https://arxiv.org/abs/2409.12740
+  org: ByteDance
+  date: 2024-09
+  venue: arXiv
+  stage: retrieval
+  note: One LLM encodes item text, a second models the user sequence; online A/B gains reported without figures.
+  limit: No online figures in the abstract.
+- title: Learnable Item Tokenization for Generative Recommendation (LETTER)
+  url: https://arxiv.org/abs/2405.07314
+  org: Academic
+  date: 2024-05
+  venue: CIKM 2024
+  stage: tokenization
+  note: Learnable tokenizer that adds collaborative signals and code diversity to Semantic IDs.
+  limit: Offline evaluation on public datasets.
