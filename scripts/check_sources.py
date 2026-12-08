@@ -15,6 +15,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+SCENARIOS = {"rec", "search", "ads"}
 STAGES = {"tokenization", "retrieval", "pre-ranking", "ranking", "re-ranking",
           "one-model", "training-serving", "search", "ads"}
 REQUIRED = {
@@ -44,6 +45,8 @@ def validate():
                 errors.append(f"{where}: date must be YYYY-MM")
             if "stage" in e and e["stage"] not in STAGES:
                 errors.append(f"{where}: unknown stage {e['stage']!r}")
+            if name == "tech_reports" and e.get("scenario") not in SCENARIOS:
+                errors.append(f"{where}: scenario must be one of {sorted(SCENARIOS)}")
             key = e.get("url") or e.get("repo")
             if key in seen:
                 errors.append(f"{where}: duplicate {key}")

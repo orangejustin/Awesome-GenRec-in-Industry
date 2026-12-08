@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Awesome GenRec in Industry</title>
-<meta name="description" content="Generative recommendation, search and ads as they ship in industry: tech reports, papers, articles, datasets and code, sorted by pipeline stage and checked against the source.">
+<meta name="description" content="Generative recommendation, search and ads in production, 2025 to 2026: deployed systems with their reported online gains, plus papers, engineering articles, datasets and code.">
 <meta property="og:title" content="Awesome GenRec in Industry">
 <meta property="og:description" content="Generative recommendation in production: deployed systems, online gains, papers, datasets and code.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M8 22 L14 10 L18 18 L24 8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
@@ -57,6 +57,8 @@ h2{font-size:24px;margin:0 0 6px;letter-spacing:-.01em}
 /* timeline */
 .tl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto}
 .tl svg{display:block;min-width:720px}
+.pill.new{background:var(--good);color:#fff;font-weight:600}.pill.old{background:var(--chip);color:var(--muted);font-style:italic}
+.more{margin-top:14px;text-align:center}.more .tab{padding:7px 16px}
 .tl text{fill:var(--muted);font-size:12px}.tl .lab{fill:var(--fg);font-size:12px;font-weight:600}
 .tl line{stroke:var(--line)}.tl circle{fill:var(--accent)}
 .tl a:hover circle{fill:var(--good)}
@@ -101,7 +103,7 @@ footer ul{padding-left:18px;margin:8px 0}
 <main class="wrap">
   <section class="hero">
     <h1 data-i="hero.title">Generative recommendation, as it ships.</h1>
-    <p class="lead" data-i="hero.lead">Tech reports, papers, articles, datasets and code for generative recommendation, search and ads in industry. Every deployed system shows where it runs and the online gain its authors report, checked against the source.</p>
+    <p class="lead" data-i="hero.lead">Generative recommendation, search and ads in production, with the reports, papers, articles, datasets and code behind them. The focus is 2025 to 2026. Each deployed system lists where it runs and the online gain its authors report.</p>
     <div class="stats" id="stats"></div>
   </section>
 
@@ -114,8 +116,10 @@ footer ul{padding-left:18px;margin:8px 0}
 
   <section id="deployed">
     <h2 data-i="dep.title">Deployed in industry</h2>
-    <p class="sub" data-i="dep.sub">Systems whose authors report live traffic. Gains are as stated in each report and are not comparable across companies.</p>
+    <p class="sub" data-i="dep.sub">Systems whose authors report live traffic, newest first. Gains are quoted from each paper. Metrics differ across companies, so compare within a card, not across cards.</p>
+    <div class="tabs" id="sc"></div>
     <div class="grid" id="reports"></div>
+    <div class="more" id="more"></div>
   </section>
 
   <section id="timeline">
@@ -129,6 +133,7 @@ footer ul{padding-left:18px;margin:8px 0}
     <p class="sub" data-i="ex.sub">Search across reports, papers, articles, datasets and code. Filters are kept in the URL, so you can share a view.</p>
     <div class="bar">
       <label class="search"><input id="q" type="search" autocomplete="off" data-ph="ex.ph" placeholder="Search titles, companies, notes…"><kbd>/</kbd></label>
+      <select id="scen"></select>
       <select id="stage"></select>
       <select id="org"></select>
       <select id="sort"></select>
@@ -159,40 +164,42 @@ footer ul{padding-left:18px;margin:8px 0}
 const DATA=/*__DATA__*/null;
 const I18N={
  en:{"nav.pipeline":"Pipeline","nav.deployed":"Deployed","nav.timeline":"Timeline","nav.explore":"Explore","nav.star":"★ GitHub",
-  "hero.title":"Generative recommendation, as it ships.","hero.lead":"Tech reports, papers, articles, datasets and code for generative recommendation, search and ads in industry. Every deployed system shows where it runs and the online gain its authors report, checked against the source.",
+  "hero.title":"Generative recommendation, as it ships.","hero.lead":"Generative recommendation, search and ads in production, with the reports, papers, articles, datasets and code behind them. The focus is 2025 to 2026. Each deployed system lists where it runs and the online gain its authors report.",
   "pipe.title":"Where generative models enter the pipeline","pipe.sub":"Each entry is tagged by the stage it changes. Click a stage to see its entries.",
-  "dep.title":"Deployed in industry","dep.sub":"Systems whose authors report live traffic. Gains are as stated in each report and are not comparable across companies.",
+  "dep.title":"Deployed in industry","dep.sub":"Systems whose authors report live traffic, newest first. Gains are quoted from each paper. Metrics differ across companies, so compare within a card, not across cards.",
   "tl.title":"Who shipped what, when","tl.sub":"Deployed systems by company and first public date. Click a dot to open the report.",
   "ex.title":"Explore everything","ex.sub":"Search across reports, papers, articles, datasets and code. Filters are kept in the URL, so you can share a view.","ex.ph":"Search titles, companies, notes…",
   "ft.how":"How this list is curated","ft.1":"Every number comes from the linked report or paper. If the abstract gives none, the entry says so.","ft.2":"“Deployed” means the authors say the system serves live traffic. The list does not verify it independently.","ft.3":"The site and README are built from the same YAML files, and links and stars are checked weekly.","ft.contrib":"Contribute","ft.add":"Add an entry",
-  short:{report:"Report",paper:"Paper",article:"Article",dataset:"Dataset",code:"Code"},report:"Tech reports",paper:"Papers",article:"Articles",dataset:"Datasets",code:"Code",companies:"Companies",all:"All",
+  short:{report:"Report",paper:"Paper",article:"Article",dataset:"Dataset",code:"Code"},report:"Tech reports",paper:"Papers",article:"Articles",dataset:"Datasets",code:"Code",companies:"Companies",all:"All",sc:{rec:"Recommendation",search:"Search",ads:"Advertising"},anySc:"All scenarios",isNew:"New",found:"Foundation",showAll:n=>`Show all ${n}`,showLess:"Show fewer",
   anyStage:"All stages",anyOrg:"All companies / sources",newest:"Newest first",oldest:"Oldest first",stars:"Most stars",az:"A to Z",
   results:n=>`${n} result${n==1?"":"s"}`,none:"Nothing matches. Try fewer filters.",online:"Online",code_:"Code",paper_:"Report",official:"official",built:d=>`Built ${d} from data/*.yaml.`,
-  st:{tokenization:["Tokenization","Items as tokens: Semantic IDs, RQ-VAE"],retrieval:["Retrieval","Generate candidates instead of looking them up"],"pre-ranking":["Pre-ranking","Cheap scoring of many candidates"],ranking:["Ranking","Sequence and scaled models vs. DLRM"],"re-ranking":["Re-ranking","Generate the final list as a whole"],"one-model":["One model","Replace the cascade with one generative model"],"training-serving":["Training & serving","Latency, cost and infra"],search:["Search","Query-driven generative retrieval"],ads:["Ads","Generative models for advertising"]}},
+  st:{tokenization:["Tokenization","Items as tokens: Semantic IDs, RQ-VAE"],retrieval:["Retrieval","Generate candidates instead of looking them up"],"pre-ranking":["Pre-ranking","Cheap scoring of many candidates"],ranking:["Ranking","Sequence-first, scaled models in place of DLRM"],"re-ranking":["Re-ranking","Generate the final list as a whole"],"one-model":["One model","Replace the cascade with one generative model"],"training-serving":["Training & serving","Latency, cost and infra"],search:["Search","Query-driven generative retrieval"],ads:["Ads","Generative models for advertising"]}},
  zh:{"nav.pipeline":"链路","nav.deployed":"已上线","nav.timeline":"时间线","nav.explore":"检索","nav.star":"★ GitHub",
-  "hero.title":"生成式推荐，看真正上线的。","hero.lead":"工业界生成式搜广推的技术报告、论文、文章、数据集和代码。每个已上线系统都写明部署场景和作者报告的线上收益，并回到原文核对。",
-  "pipe.title":"生成式模型改动了链路的哪一环","pipe.sub":"每个条目按它改动的环节打标签，点击环节查看对应条目。",
-  "dep.title":"已在工业界上线","dep.sub":"作者明确报告承接真实流量的系统。收益取自各报告原文，不同公司之间不可直接比较。",
-  "tl.title":"谁在什么时候上线了什么","tl.sub":"按公司和首次公开时间排列的已上线系统，点击圆点打开报告。",
+  "hero.title":"生成式推荐，看真正上线的。","hero.lead":"工业界已经上线的生成式推荐、搜索和广告，以及背后的技术报告、论文、文章、数据集和代码。重点收录 2025 到 2026 年的工作，每个已上线系统都写了部署场景和作者报告的线上收益。",
+  "pipe.title":"生成式模型改动了链路的哪一环","pipe.sub":"每个条目按它改动的环节打标签，点一个环节看对应条目。",
+  "dep.title":"已在工业界上线","dep.sub":"作者报告承接了真实流量的系统，按时间倒序。收益照抄各论文，各家指标不同，跨公司比较意义不大。",
+  "tl.title":"谁在什么时候上线了什么","tl.sub":"已上线系统按公司和首次公开时间排开，点圆点打开报告。",
   "ex.title":"检索全部条目","ex.sub":"在技术报告、论文、文章、数据集和代码中搜索。筛选条件会写进链接，可以直接分享。","ex.ph":"搜索标题、公司、说明…",
-  "ft.how":"收录原则","ft.1":"所有数字都来自所附报告或论文；摘要里没有给出数字的，条目会注明。","ft.2":"“已上线”指作者称系统承接真实流量，本列表不做独立核实。","ft.3":"网站和 README 由同一套 YAML 生成，链接和 Stars 每周检查。","ft.contrib":"参与贡献","ft.add":"添加条目",
-  short:{report:"报告",paper:"论文",article:"文章",dataset:"数据集",code:"代码"},report:"技术报告",paper:"论文",article:"文章",dataset:"数据集",code:"代码",companies:"公司",all:"全部",
+  "ft.how":"收录原则","ft.1":"数字都取自所附报告或论文。摘要没给数字的，条目会写明。","ft.2":"“已上线”以作者的说法为准，本列表不做独立核实。","ft.3":"网站和 README 由同一套 YAML 生成，链接和 Stars 每周检查。","ft.contrib":"参与贡献","ft.add":"添加条目",
+  short:{report:"报告",paper:"论文",article:"文章",dataset:"数据集",code:"代码"},report:"技术报告",paper:"论文",article:"文章",dataset:"数据集",code:"代码",companies:"公司",all:"全部",sc:{rec:"推荐",search:"搜索",ads:"广告"},anySc:"全部场景",isNew:"新",found:"奠基工作",showAll:n=>`展开全部 ${n} 个`,showLess:"收起",
   anyStage:"全部环节",anyOrg:"全部公司 / 来源",newest:"最新优先",oldest:"最早优先",stars:"Stars 最多",az:"按名称",
   results:n=>`共 ${n} 条`,none:"没有匹配的条目，试试减少筛选条件。",online:"线上",code_:"代码",paper_:"报告",official:"官方",built:d=>`${d} 由 data/*.yaml 生成。`,
-  st:{tokenization:["Tokenization","物品如何变成 token：Semantic ID、RQ-VAE"],retrieval:["召回","直接生成候选，而不是检索"],"pre-ranking":["粗排","低成本打分海量候选"],ranking:["精排","序列模型与大模型对比 DLRM"],"re-ranking":["重排","整体生成最终列表"],"one-model":["端到端单模型","用一个生成式模型替代级联"],"training-serving":["训练与推理","时延、成本和基础设施"],search:["搜索","Query 驱动的生成式检索"],ads:["广告","生成式模型用于广告"]}}
+  st:{tokenization:["Tokenization","物品如何变成 token：Semantic ID、RQ-VAE"],retrieval:["召回","直接生成候选，不再查向量库"],"pre-ranking":["粗排","低成本地给大量候选打分"],ranking:["精排","用序列模型和更大的模型替换 DLRM"],"re-ranking":["重排","整体生成最终列表"],"one-model":["单模型","用一个生成式模型替代整条级联"],"training-serving":["训练与推理","时延、成本和基础设施"],search:["搜索","由 query 驱动的生成式检索"],ads:["广告","生成式模型用于广告"]}}
 };
 const E=DATA.entries,$=s=>document.querySelector(s);
 let lang=localStorage.lang||((navigator.language||"").startsWith("zh")?"zh":"en");
 const T=k=>I18N[lang][k]??k;
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const st={type:"all",stage:"",org:"",q:"",sort:"newest"};
+const st={type:"all",sc:"",stage:"",org:"",q:"",sort:"newest"};
+let dsc="",dall=false;const CUT="2025-01",NEW=(()=>{const d=new Date(DATA.built||Date.now());d.setMonth(d.getMonth()-4);return d.toISOString().slice(0,7)})();
+const badge=e=>e.date&&e.date>=NEW?`<span class="pill new">${T("isNew")}</span>`:e.date&&e.date<CUT?`<span class="pill old">${T("found")}</span>`:"";
 
 function readHash(){const p=new URLSearchParams(location.hash.slice(1));for(const k of Object.keys(st)){if(p.has(k))st[k]=p.get(k)}}
 function writeHash(){const p=new URLSearchParams();for(const[k,v]of Object.entries(st)){if(v&&!(k=="type"&&v=="all")&&!(k=="sort"&&v=="newest"))p.set(k,v)}const h=p.toString();history.replaceState(null,"",h?"#"+h:location.pathname)}
 
 function stats(){
   const c=t=>E.filter(e=>e.type==t).length,orgs=new Set(E.filter(e=>e.type=="report").map(e=>e.org));
-  const items=[["report",c("report")],["paper",c("paper")],["dataset",c("dataset")],["code",c("code")],["companies",orgs.size]];
+  const items=[["report",c("report")],["companies",orgs.size],["paper",c("paper")],["article",c("article")],["dataset",c("dataset")],["code",c("code")]];
   $("#stats").innerHTML=items.map(([k,n])=>`<div class="stat" data-t="${k}"><b>${n}</b><span>${T(k)}</span></div>`).join("");
   document.querySelectorAll(".stat").forEach(s=>s.onclick=()=>{if(s.dataset.t=="companies"){$("#deployed").scrollIntoView();return}st.type=s.dataset.t;render();go();$("#explore").scrollIntoView()});
 }
@@ -203,13 +210,18 @@ function pipe(){
   document.querySelectorAll(".stage").forEach(s=>s.onclick=()=>{st.stage=st.stage==s.dataset.s?"":s.dataset.s;st.type="all";render();go();$("#explore").scrollIntoView()});
 }
 function reports(){
-  const r=E.filter(e=>e.type=="report").sort((a,b)=>b.date.localeCompare(a.date));
-  $("#reports").innerHTML=r.map(e=>`<article class="card">
-    <div class="row"><span class="pill org">${esc(e.org)}</span><span class="pill">${esc(T("st")[e.stage]?.[0]||e.stage)}</span><span class="pill">${esc(e.date)}</span></div>
+  const all=E.filter(e=>e.type=="report").sort((a,b)=>b.date.localeCompare(a.date));
+  $("#sc").innerHTML=["","rec","search","ads"].map(k=>{const n=k?all.filter(e=>e.scenario==k).length:all.length;return `<button class="tab ${dsc==k?"on":""}" data-k="${k}">${k?T("sc")[k]:T("all")} <small>${n}</small></button>`}).join("");
+  document.querySelectorAll("#sc .tab").forEach(b=>b.onclick=()=>{dsc=b.dataset.k;dall=false;reports()});
+  const r=all.filter(e=>!dsc||e.scenario==dsc),LIM=12,shown=dall?r:r.slice(0,LIM);
+  $("#reports").innerHTML=shown.map(e=>`<article class="card">
+    <div class="row"><span class="pill org">${esc(e.org)}</span>${e.scenario?`<span class="pill">${esc(T("sc")[e.scenario]||e.scenario)}</span>`:""}<span class="pill">${esc(T("st")[e.stage]?.[0]||e.stage)}</span><span class="pill">${esc(e.date)}</span>${badge(e)}</div>
     <h3><a href="${esc(e.url)}">${esc(e.title)}</a></h3><p class="full">${esc(e.full)}</p>
     <div class="online"><b>${T("online")}:</b> ${esc(e.online)}</div>
     <div class="gain">${esc(e.gain)}</div>
     <div class="links"><a href="${esc(e.url)}">${T("paper_")} ↗</a>${e.code?`<a href="${esc(e.code)}">${T("code_")} ↗</a>`:""}</div></article>`).join("");
+  $("#more").innerHTML=r.length>LIM?`<button class="tab" id="morebtn">${dall?T("showLess"):T("showAll")(r.length)}</button>`:"";
+  if(r.length>LIM)$("#morebtn").onclick=()=>{dall=!dall;reports();if(!dall)$("#deployed").scrollIntoView()};
 }
 function timeline(){
   const r=E.filter(e=>e.type=="report");if(!r.length)return;
@@ -226,7 +238,8 @@ function timeline(){
 function controls(){
   const types=["all","report","paper","article","dataset","code"];
   $("#tabs").innerHTML=types.map(t=>{const n=t=="all"?E.length:E.filter(e=>e.type==t).length;return `<button class="tab ${st.type==t?"on":""}" data-t="${t}">${T(t)} <small>${n}</small></button>`}).join("");
-  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{st.type=b.dataset.t;render();go()});
+  document.querySelectorAll("#tabs .tab").forEach(b=>b.onclick=()=>{st.type=b.dataset.t;render();go()});
+  $("#scen").innerHTML=`<option value="">${T("anySc")}</option>`+["rec","search","ads"].map(k=>`<option value="${k}" ${st.sc==k?"selected":""}>${T("sc")[k]}</option>`).join("");
   const stages=Object.keys(T("st")).filter(k=>E.some(e=>e.stage==k));
   $("#stage").innerHTML=`<option value="">${T("anyStage")}</option>`+stages.map(k=>`<option value="${k}" ${st.stage==k?"selected":""}>${T("st")[k][0]}</option>`).join("");
   const orgs=[...new Set(E.filter(e=>e.type!="dataset"&&e.org).map(e=>e.org))].sort();
@@ -236,16 +249,16 @@ function controls(){
 function hl(s){s=esc(s);if(!st.q)return s;const words=st.q.trim().split(/\s+/).filter(Boolean).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));return words.length?s.replace(new RegExp("("+words.join("|")+")","gi"),"<mark>$1</mark>"):s}
 function go(){
   const words=st.q.toLowerCase().split(/\s+/).filter(Boolean);
-  let r=E.filter(e=>(st.type=="all"||e.type==st.type)&&(!st.stage||e.stage==st.stage)&&(!st.org||e.org==st.org));
+  let r=E.filter(e=>(st.type=="all"||e.type==st.type)&&(!st.sc||e.scenario==st.sc)&&(!st.stage||e.stage==st.stage)&&(!st.org||e.org==st.org));
   if(words.length)r=r.filter(e=>{const h=[e.title,e.full,e.org,e.note,e.gain,e.online,e.venue,e.stage,e.limit].join(" ").toLowerCase();return words.every(w=>h.includes(w))});
   const d=e=>e.date||"",undated=(a,b)=>(!d(a))-(!d(b))||(b.stars||0)-(a.stars||0);
   r.sort(st.sort=="stars"?(a,b)=>(b.stars||0)-(a.stars||0):st.sort=="az"?(a,b)=>a.title.localeCompare(b.title):(a,b)=>undated(a,b)||(st.sort=="oldest"?d(a).localeCompare(d(b)):d(b).localeCompare(d(a))));
   $("#count").textContent=T("results")(r.length);
   $("#list").innerHTML=r.length?r.map(e=>{
-    const meta=[e.org,e.venue,e.stage&&(T("st")[e.stage]?.[0]||e.stage)].filter(Boolean).map(esc).join(" · ");
+    const meta=[e.org,e.venue,e.scenario&&T("sc")[e.scenario],e.stage&&(T("st")[e.stage]?.[0]||e.stage)].filter(Boolean).map(esc).join(" · ");
     const note=e.type=="report"?`${T("online")}: ${e.online} · ${e.gain}`:e.note||"";
     const right=e.type=="code"?`★ ${e.stars??"–"}${e.official?`<br>${T("official")}`:""}`:esc(e.date||"");
-    return `<div class="item"><span class="type ${e.type}">${T("short")[e.type]}</span><div><a class="t" href="${esc(e.url)}">${hl(e.title)}</a><div class="m">${hl(meta)}</div>${note?`<div class="m">${hl(note)}</div>`:""}</div><div class="r">${right}</div></div>`}).join(""):`<div class="empty">${T("none")}</div>`;
+    return `<div class="item"><span class="type ${e.type}">${T("short")[e.type]}</span><div><a class="t" href="${esc(e.url)}">${hl(e.title)}</a> ${e.type=="code"?"":badge(e)}<div class="m">${hl(meta)}</div>${note?`<div class="m">${hl(note)}</div>`:""}</div><div class="r">${right}</div></div>`}).join(""):`<div class="empty">${T("none")}</div>`;
   writeHash();document.querySelectorAll(".stage").forEach(s=>s.classList.toggle("on",s.dataset.s==st.stage));
 }
 function i18n(){document.documentElement.lang=lang=="zh"?"zh-CN":"en";document.querySelectorAll("[data-i]").forEach(n=>n.textContent=T(n.dataset.i));document.querySelectorAll("[data-ph]").forEach(n=>n.placeholder=T(n.dataset.ph));$("#lang").textContent=lang=="zh"?"EN":"中文";$("#built").textContent=T("built")(DATA.built)}
@@ -255,6 +268,7 @@ setTheme(localStorage.theme||(matchMedia("(prefers-color-scheme: dark)").matches
 $("#theme").onclick=()=>setTheme(document.documentElement.dataset.theme=="dark"?"light":"dark");
 $("#lang").onclick=()=>{lang=lang=="zh"?"en":"zh";localStorage.lang=lang;render();go()};
 $("#q").oninput=e=>{st.q=e.target.value;go()};
+$("#scen").onchange=e=>{st.sc=e.target.value;go()};
 $("#stage").onchange=e=>{st.stage=e.target.value;go()};
 $("#org").onchange=e=>{st.org=e.target.value;go()};
 $("#sort").onchange=e=>{st.sort=e.target.value;go()};

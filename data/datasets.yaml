@@ -1,4 +1,32 @@
 # Public datasets and benchmarks useful for GR. Scale fields are filled only after reading the dataset card.
+- name: VK-LSVD
+  url: https://huggingface.co/datasets/deepvk/VK-LSVD
+  domain: Short video (VK, 2026)
+  good_for: Over 40B interactions from 10M users with content embeddings and a global time split
+- name: KuaiSearch
+  url: https://github.com/benchen4395/KuaiSearch
+  domain: E-commerce search (Kuaishou, 2026)
+  good_for: Real queries and products for generative search across recall, ranking and relevance
+- name: OpenOneRec-RecIF
+  url: https://huggingface.co/datasets/OpenOneRec/OpenOneRec-RecIF
+  domain: Short video, ads and e-commerce (Kuaishou, 2025)
+  good_for: Multi-domain behavior with item-to-Semantic-ID maps for GR foundation models
+- name: TencentGR-10M
+  url: https://huggingface.co/datasets/TAAC2025/TencentGR-10M
+  domain: Advertising (Tencent, 2025)
+  good_for: All-modality generative ad recommendation with multimodal embeddings
+- name: Yambda-5B
+  url: https://huggingface.co/datasets/yandex/yambda
+  domain: Music streaming (Yandex, 2025)
+  good_for: About 4.79B interactions with audio embeddings for long-sequence GR and scaling studies
+- name: Qilin
+  url: https://github.com/RED-Search/Qilin
+  domain: Multimodal search and feed (Xiaohongshu, SIGIR 2025)
+  good_for: Search and recommendation sessions in one log, for joint generative search and rec
+- name: IntTravel
+  url: https://github.com/DreamX-Rec/IntTravel
+  domain: Travel and local services (Amap, 2026)
+  good_for: Multi-task travel recommendation data with a generative baseline
 - name: KuaiRand
   url: https://github.com/chongminggao/KuaiRand
   domain: Short video (Kuaishou)

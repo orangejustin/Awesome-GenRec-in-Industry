@@ -1,13 +1,37 @@
 # Papers that are not industrial tech reports. stage: tokenization|retrieval|pre-ranking|ranking|re-ranking|one-model|training-serving
-- title: Recommender Systems with Generative Retrieval (TIGER)
-  url: https://arxiv.org/abs/2305.05065
-  org: Google
-  date: 2023-05
-  venue: NeurIPS 2023
+- title: 'GRACE: Generative Recommender Acceleration Engine for Real-Time Ads Retrieval'
+  url: https://arxiv.org/abs/2608.00938
+  org: unknown
+  date: 2026-08
+  venue: arXiv
+  stage: training-serving
+  note: Serving engine for generative ad retrieval with eligibility-aware constrained decoding and wide-beam kernels; decoder latency down 11.1x on GH200.
+  limit: Kernel benchmarks only; no online result in the abstract.
+- title: OneReason Technical Report
+  url: https://arxiv.org/abs/2606.06260
+  org: Kuaishou
+  date: 2026-06
+  venue: arXiv
+  stage: one-model
+  note: Adds reasoning to OneRec-style models through item-token pre-training, a chain-of-thought SFT format and staged RL.
+  limit: Gains are on internal benchmarks; no online A/B figures in the abstract.
+- title: End-to-End Semantic ID Generation for Generative Advertisement Recommendation
+  url: https://arxiv.org/abs/2602.10445
+  org: unknown
+  date: 2026-02
+  venue: arXiv
   stage: tokenization
-  note: RQ-VAE Semantic IDs plus a seq2seq model that decodes the next item's ID.
-  limit: Evaluated on public Amazon datasets, not a production system.
-- title: "HLLM: Enhancing Sequential Recommendations via Hierarchical Large Language Models for Item and User Modeling"
+  note: UniSID learns ad embeddings and Semantic IDs jointly from raw ad data.
+  limit: Offline results only.
+- title: OpenOneRec Technical Report
+  url: https://arxiv.org/abs/2512.24762
+  org: Kuaishou
+  date: 2025-12
+  venue: arXiv
+  stage: one-model
+  note: Open training pipeline, the RecIF-Bench benchmark and 1.7B and 8B OneRec foundation models.
+  limit: Offline results only; no deployment claim.
+- title: 'HLLM: Enhancing Sequential Recommendations via Hierarchical Large Language Models for Item and User Modeling'
   url: https://arxiv.org/abs/2409.12740
   org: ByteDance
   date: 2024-09
@@ -23,3 +47,11 @@
   stage: tokenization
   note: Learnable tokenizer that adds collaborative signals and code diversity to Semantic IDs.
   limit: Offline evaluation on public datasets.
+- title: Recommender Systems with Generative Retrieval (TIGER)
+  url: https://arxiv.org/abs/2305.05065
+  org: Google
+  date: 2023-05
+  venue: NeurIPS 2023
+  stage: tokenization
+  note: RQ-VAE Semantic IDs plus a seq2seq model that decodes the next item's ID.
+  limit: Evaluated on public Amazon datasets, not a production system.

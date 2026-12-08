@@ -1,11 +1,11 @@
 # Contributing
 
-Thanks for helping. This list values accuracy over size, so every entry needs a source a reader can open.
+Thanks for helping. Accuracy comes before size here: every entry needs a source a reader can open, and every number must appear in that source. New work from the last few months is the most useful contribution.
 
 ## Add an entry
 
 1. Pick the file in [`data/`](data):
-   - `tech_reports.yaml`: a company report on a system the authors say is online.
+   - `tech_reports.yaml`: a company report on a system the authors say is online. Entries dated before 2025 are listed under Foundations automatically.
    - `papers.yaml`: any other paper.
    - `articles.yaml`: a blog post, talk or engineering write-up (English or Chinese).
    - `datasets.yaml`: a public dataset or benchmark.
@@ -21,6 +21,7 @@ You can also open an issue with the **Add an entry** template and a maintainer w
 | Field | Used in | Rule |
 |---|---|---|
 | `date` | reports, papers, articles | `YYYY-MM`, first public version |
+| `scenario` | reports | one of `rec`, `search`, `ads`; decides which README table the entry lands in |
 | `stage` | reports, papers | one of `tokenization`, `retrieval`, `pre-ranking`, `ranking`, `re-ranking`, `one-model`, `training-serving`, `search`, `ads` |
 | `online` | reports | where it runs and how much traffic, in the authors' words |
 | `gain` | reports | online metrics exactly as reported; say so when the abstract gives none |

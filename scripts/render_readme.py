@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Render the tables in README.md and README.zh-CN.md from data/*.yaml.
 
-Each table sits between <!-- BEGIN:name --> and <!-- END:name --> markers.
+Each generated block sits between <!-- BEGIN:name --> and <!-- END:name -->.
 Run `python scripts/render_readme.py` after editing data/, or with --check in CI
-to fail when the README is out of date.
+to fail when a README is out of date.
 """
 import re
 import sys
@@ -13,79 +13,98 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 READMES = {"en": ROOT / "README.md", "zh": ROOT / "README.zh-CN.md"}
+CUTOFF = "2025-01"  # entries before this date go to Foundations
 
 HEAD = {
-    "tech_reports": {
-        "en": "| Date | System | Org | Stage | Online evidence | Reported gain | Code |",
-        "zh": "| 时间 | 系统 | 公司 | 环节 | 线上情况 | 报告收益 | 代码 |",
-    },
-    "papers": {
-        "en": "| Date | Paper | Org | Venue | Stage | Note |",
-        "zh": "| 时间 | 论文 | 机构 | 发表 | 环节 | 说明 |",
-    },
-    "code": {
-        "en": "| Repo | Implements | Official | Stars |",
-        "zh": "| 仓库 | 实现内容 | 官方 | Stars |",
-    },
-    "datasets": {
-        "en": "| Dataset | Domain | Good for |",
-        "zh": "| 数据集 | 领域 | 适合做什么 |",
-    },
-    "articles": {
-        "en": "| Date | Article | Source | Lang |",
-        "zh": "| 时间 | 文章 | 来源 | 语言 |",
-    },
+    "reports": {"en": "| Date | System | Company | Stage | Deployment | Reported online gain |",
+                "zh": "| 时间 | 系统 | 公司 | 环节 | 上线情况 | 报告的线上收益 |"},
+    "papers": {"en": "| Date | Paper | Org | Stage | What it does |",
+               "zh": "| 时间 | 论文 | 机构 | 环节 | 内容 |"},
+    "foundations": {"en": "| Date | Work | Org | Stage | Why it matters |",
+                    "zh": "| 时间 | 工作 | 机构 | 环节 | 意义 |"},
+    "articles": {"en": "| Date | Article | Source | Lang |",
+                 "zh": "| 时间 | 文章 | 来源 | 语言 |"},
+    "datasets": {"en": "| Dataset | Domain | Good for |",
+                 "zh": "| 数据集 | 领域 | 适合研究 |"},
+    "code": {"en": "| Repo | Implements | Official | Stars |",
+             "zh": "| 仓库 | 内容 | 官方 | Stars |"},
 }
+EMPTY = {"en": "_No entries yet. [Add one](CONTRIBUTING.md)._", "zh": "_暂无条目，[欢迎补充](CONTRIBUTING.md)。_"}
 
 
 def load(name):
-    data = yaml.safe_load((ROOT / "data" / f"{name}.yaml").read_text(encoding="utf-8"))
-    return data or []
+    return yaml.safe_load((ROOT / "data" / f"{name}.yaml").read_text(encoding="utf-8")) or []
 
 
 def link(text, url):
-    return f"[{text}]({url})" if url else text
+    return f"[{text}]({url})" if url else str(text)
 
 
 def cell(value):
-    return str(value if value is not None else "").replace("|", "\\|").strip()
+    return str(value if value is not None else "").replace("|", "\\|").replace("\n", " ").strip()
 
 
-def rows(name, lang):
-    items = load(name)
-    out = []
-    if name == "tech_reports":
-        for e in sorted(items, key=lambda e: str(e["date"]), reverse=True):
-            code = link("code", e.get("code")) if e.get("code") else "–"
-            out.append([e["date"], link(e["system"], e["url"]), e["org"], e["stage"],
-                        e.get("online", ""), e.get("gain", ""), code])
-    elif name == "papers":
-        for e in sorted(items, key=lambda e: str(e["date"]), reverse=True):
-            out.append([e["date"], link(e["title"], e["url"]), e.get("org", ""),
-                        e.get("venue", ""), e["stage"], e.get("note", "")])
-    elif name == "code":
-        for e in sorted(items, key=lambda e: -int(e.get("stars") or 0)):
-            repo = e["repo"]
-            out.append([link(repo, f"https://github.com/{repo}"), e["implements"],
-                        "✅" if e.get("official") else "", e.get("stars", "")])
-    elif name == "datasets":
-        for e in items:
-            out.append([link(e["name"], e["url"]), e["domain"], e["good_for"]])
-    elif name == "articles":
-        for e in sorted(items, key=lambda e: str(e["date"]), reverse=True):
-            out.append([e["date"], link(e["title"], e["url"]), e.get("source", ""), e.get("lang", "")])
-    if not out:
-        return "_No entries yet. [Add one](CONTRIBUTING.md)._" if lang == "en" else "_暂无条目，[欢迎补充](CONTRIBUTING.md)。_"
-    head = HEAD[name][lang]
+def newest(items):
+    return sorted(items, key=lambda e: str(e.get("date", "")), reverse=True)
+
+
+def table(kind, rows, lang):
+    if not rows:
+        return EMPTY[lang]
+    head = HEAD[kind][lang]
     sep = "|" + "|".join("---" for _ in range(head.count("|") - 1)) + "|"
-    body = ["| " + " | ".join(cell(c) for c in r) + " |" for r in out]
-    return "\n".join([head, sep, *body])
+    return "\n".join([head, sep, *("| " + " | ".join(cell(c) for c in r) + " |" for r in rows)])
+
+
+def report_row(e):
+    name = link(e["system"], e["url"])
+    if e.get("code"):
+        name += f" · [code]({e['code']})"
+    return [e["date"], name, e["org"], e["stage"], e.get("online", ""), e.get("gain", "")]
+
+
+def block(name, lang):
+    reports, papers = load("tech_reports"), load("papers")
+    recent = lambda e: str(e.get("date", "")) >= CUTOFF
+    if name.startswith("reports_"):
+        scen = name.split("_", 1)[1]
+        rows = [report_row(e) for e in newest(reports) if recent(e) and e.get("scenario", "rec") == scen]
+        return table("reports", rows, lang)
+    if name == "papers":
+        rows = [[e["date"], link(e["title"], e["url"]), e.get("org", ""), e["stage"], e.get("note", "")]
+                for e in newest(papers) if recent(e)]
+        return table("papers", rows, lang)
+    if name == "foundations":
+        old = [(e["date"], link(e["system"], e["url"]), e["org"], e["stage"], e.get("gain", "")) for e in reports if not recent(e)]
+        old += [(e["date"], link(e["title"], e["url"]), e.get("org", ""), e["stage"], e.get("note", "")) for e in papers if not recent(e)]
+        return table("foundations", sorted(old, key=lambda r: str(r[0]), reverse=True), lang)
+    if name == "articles":
+        rows = [[e["date"], link(e["title"], e["url"]), e.get("source", ""), e.get("lang", "")] for e in newest(load("articles"))]
+        return table("articles", rows, lang)
+    if name == "datasets":
+        return table("datasets", [[link(e["name"], e["url"]), e["domain"], e["good_for"]] for e in load("datasets")], lang)
+    if name == "code":
+        rows = [[link(e["repo"], f"https://github.com/{e['repo']}"), e["implements"],
+                 "✅" if e.get("official") else "", e.get("stars", "")]
+                for e in sorted(load("code"), key=lambda e: -int(e.get("stars") or 0))]
+        return table("code", rows, lang)
+    if name == "stats":
+        n_rep = len(reports)
+        orgs = len({e["org"] for e in reports if e["org"] != "unknown"})
+        latest = max(str(e["date"]) for e in reports)
+        if lang == "zh":
+            return (f"**{n_rep}** 个已上线系统 · **{orgs}** 家公司 · **{len(papers)}** 篇论文 · "
+                    f"**{len(load('articles'))}** 篇工程文章 · **{len(load('datasets'))}** 个数据集 · "
+                    f"**{len(load('code'))}** 个代码仓库 · 最新收录 {latest}")
+        return (f"**{n_rep}** deployed systems · **{orgs}** companies · **{len(papers)}** papers · "
+                f"**{len(load('articles'))}** engineering articles · **{len(load('datasets'))}** datasets · "
+                f"**{len(load('code'))}** code repos · newest entry {latest}")
+    raise KeyError(name)
 
 
 def render(text, lang):
     def sub(m):
-        name = m.group(1)
-        return f"<!-- BEGIN:{name} -->\n{rows(name, lang)}\n<!-- END:{name} -->"
+        return f"<!-- BEGIN:{m.group(1)} -->\n{block(m.group(1), lang)}\n<!-- END:{m.group(1)} -->"
     return re.sub(r"<!-- BEGIN:(\w+) -->.*?<!-- END:\1 -->", sub, text, flags=re.S)
 
 

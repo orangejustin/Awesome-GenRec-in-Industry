@@ -29,14 +29,29 @@
   implements: Hierarchical LLMs for item and user modeling (ByteDance)
   stars: 621
   pushed: 2025-08-26
+- repo: alibaba/TorchEasyRec
+  official: true
+  implements: Alibaba recsys framework with HSTU, ULTRA-HSTU, HSTU-OneRank and HSTU-Match models
+  stars: 498
+  pushed: 2026-12-08
+- repo: NVIDIA/recsys-examples
+  official: true
+  implements: NVIDIA reference for HSTU training and inference (TorchRec, Megatron-Core, paged KV cache) and a Semantic-ID GR example
+  stars: 372
+  pushed: 2026-12-04
 - repo: wangshy31/OneRec-Think
   official: true
   implements: OneRec-Think
   stars: 289
   pushed: 2025-10-26
+- repo: XiaoLongtaoo/TIGER
+  official: false
+  implements: TIGER in PyTorch (RQ-VAE Semantic IDs plus seq2seq)
+  stars: 271
+  pushed: 2025-12-19
 - repo: selous123/al_sid
   official: true
-  implements: "FORGE: Semantic IDs for industrial generative retrieval (KDD 2026)"
+  implements: 'FORGE: Semantic IDs for industrial generative retrieval (KDD 2026)'
   stars: 246
   pushed: 2026-09-17
 - repo: vllm-project/vllm-gr
@@ -44,18 +59,68 @@
   implements: Efficient inference for GR models
   stars: 243
   pushed: 2026-12-08
+- repo: kaipengm2/2025-tencent-advertising-algorithm-competition-finalist
+  official: false
+  implements: Finalist solution, 2025 Tencent Advertising Algorithm Competition (all-modality GR)
+  stars: 214
+  pushed: 2025-11-26
 - repo: HonghuiBao2000/LETTER
   official: true
   implements: Learnable item tokenization (CIKM 2024)
   stars: 198
   pushed: 2025-01-01
+- repo: snailma0229/GR
+  official: true
+  implements: Generative regression for watch-time prediction (WWW 2026)
+  stars: 198
+  pushed: 2026-03-03
+- repo: benchen4395/onesearch-family
+  official: true
+  implements: OneSearch and OneSearch-V2, Kuaishou's end-to-end generative e-commerce search
+  stars: 181
+  pushed: 2026-05-01
 - repo: AMAP-ML/DreamX-Rec
   official: true
   implements: DreamX-Rec series of GR models (Amap)
   stars: 179
   pushed: 2026-09-21
+- repo: eugeneyan/semantic-ids-llm
+  official: false
+  implements: Tutorial code for an LLM-recommender hybrid on Semantic IDs
+  stars: 150
+  pushed: 2025-09-15
+- repo: facebookresearch/RPG_KDD2025
+  official: true
+  implements: 'RPG (KDD 2025): parallel generation of long Semantic IDs'
+  stars: 149
+  pushed: 2026-07-02
+- repo: phonism/genrec
+  official: false
+  implements: PyTorch GR toolkit with RQ-VAE Semantic IDs, Transformer retrieval and distributed training
+  stars: 146
+  pushed: 2026-11-26
 - repo: WestbrookLong/OneTrans_Pytorch
   official: false
   implements: OneTrans in PyTorch
   stars: 125
   pushed: 2026-04-24
+- repo: sohu-mptc/FlashRec
+  official: true
+  implements: CUDA-graph inference engine for wide beam search over Semantic IDs (Sohu)
+  stars: 83
+  pushed: 2026-11-30
+- repo: junchen-fu/DIGER
+  official: true
+  implements: Differentiable Semantic IDs, an end-to-end learnable tokenizer
+  stars: 71
+  pushed: 2026-11-04
+- repo: cynthia-shengjia/Generative-Recommendation-Benchmark
+  official: true
+  implements: Generative recommendation benchmark (ZLST-Project)
+  stars: 69
+  pushed: 2026-12-03
+- repo: Jamesding000/MemGen-GR
+  official: true
+  implements: How Well Does Generative Recommendation Generalize? (KDD 2026 oral)
+  stars: 52
+  pushed: 2026-10-25

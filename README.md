@@ -5,93 +5,149 @@
 **English** | [简体中文](README.zh-CN.md)
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Website](https://img.shields.io/badge/website-live-4f46e5.svg)](https://orangejustin.github.io/Awesome-GenRec-in-Industry/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 </div>
 
-> Generative recommendation, search and ads as they actually ship: tech reports, papers, engineering articles, datasets and code, sorted by pipeline stage and checked against the source.
+> Generative recommendation, search and ads in production. Every system listed here reports live traffic, and every number is quoted from its source.
 
-Most generative recommendation (GR) lists collect papers. This one starts from deployed systems. Every tech report entry says where it runs, what share of traffic it serves and what online gain the authors report, quoted from the report itself.
+Most generative recommendation (GR) lists track papers. This one tracks deployments: which company shipped which generative model, at which stage of the pipeline, and what online gain the authors report. The focus is 2025 to 2026. Earlier work that the field still builds on sits in [Foundations](#foundations).
 
-- **Browse it as a website:** [orangejustin.github.io/Awesome-GenRec-in-Industry](https://orangejustin.github.io/Awesome-GenRec-in-Industry/), with search, filters, a pipeline map and a timeline.
-- **New to GR?** Read the [Start here](#start-here) table.
-- **Building one?** Go to the [Directory](#directory) by pipeline stage.
-- **Need data or code?** See [Datasets](#datasets) and [Open-source code](#open-source-code).
+<!-- BEGIN:stats -->
+**47** deployed systems · **17** companies · **7** papers · **12** engineering articles · **13** datasets · **25** code repos · newest entry 2026-11
+<!-- END:stats -->
+
+**Browse it as a website:** [orangejustin.github.io/Awesome-GenRec-in-Industry](https://orangejustin.github.io/Awesome-GenRec-in-Industry/) has search, filters, a pipeline map and a timeline of who shipped what.
 
 ## Contents
 
-- [Start here](#start-here)
-- [The pipeline](#the-pipeline)
-- [Industrial tech reports](#industrial-tech-reports)
-- [Directory](#directory)
+- [Where to start](#where-to-start)
+- [Deployed systems](#deployed-systems): [recommendation](#recommendation), [search](#search), [advertising](#advertising)
+- [Papers](#papers)
 - [Engineering articles](#engineering-articles)
 - [Datasets](#datasets)
 - [Open-source code](#open-source-code)
+- [Foundations](#foundations)
+- [Pipeline stages](#pipeline-stages)
 - [Related lists](#related-lists)
-- [How this list is curated](#how-this-list-is-curated)
+- [How entries are chosen](#how-entries-are-chosen)
 - [Contributing](#contributing)
 
-## Start here
+## Where to start
 
-| If you want to | Read |
+| To understand | Read |
 |---|---|
-| See generative retrieval in its first clear form | [TIGER](https://arxiv.org/abs/2305.05065) (Google, NeurIPS 2023) |
-| See generative ranking at scale | [HSTU](https://arxiv.org/abs/2402.17152) (Meta, ICML 2024) |
-| See one model replace the cascade | [OneRec Technical Report](https://arxiv.org/abs/2506.13695) (Kuaishou, 2025) |
-| Run something today | [meta-recsys/generative-recommenders](https://github.com/meta-recsys/generative-recommenders), [MiniOneRec](https://github.com/AkaliKong/MiniOneRec) |
+| Generative ranking at scale | [HSTU](https://arxiv.org/abs/2402.17152) (Meta, 2024), then [ULTRA-HSTU](https://arxiv.org/abs/2602.16986) (Meta, 2026) |
+| One model in place of the cascade | [OneRec](https://arxiv.org/abs/2506.13695) and [OneRec-V2](https://arxiv.org/abs/2508.20900) (Kuaishou, 2025) |
+| Generative retrieval in e-commerce search | [OneSearch](https://arxiv.org/abs/2509.03236) (Kuaishou, 2025) and [TSGR](https://arxiv.org/abs/2607.18796) (Taobao, 2026) |
+| Generative models in advertising | [GR4AD](https://arxiv.org/abs/2602.22732) (Kuaishou, 2026) and [GPR](https://arxiv.org/abs/2511.10138) (Tencent, 2025) |
+| Code you can run today | [generative-recommenders](https://github.com/meta-recsys/generative-recommenders), [MiniOneRec](https://github.com/AkaliKong/MiniOneRec), [OpenOneRec](https://github.com/Kuaishou-OneRec/OpenOneRec) |
 
-## The pipeline
+## Deployed systems
 
-Entries are tagged by the stage of the search, ads and recommendation pipeline they change.
+Systems whose authors report an online A/B test or production traffic, newest first. Gains are copied from each paper's abstract. Metrics and baselines differ across companies, so compare within a row, not across rows.
 
-| Stage | Question it answers |
-|---|---|
-| `tokenization` | How do items become tokens (Semantic IDs, RQ-VAE, text)? |
-| `retrieval` | Can a model generate candidates instead of looking them up? |
-| `pre-ranking` / `ranking` | Do generative or sequence models beat DLRMs on CTR and CVR? |
-| `re-ranking` | Can the final list be generated as a whole? |
-| `one-model` | Can one model replace the whole cascade? |
-| `training-serving` | How is it trained and served within latency and cost limits? |
-| `search` / `ads` | What changes when the product is search or ads, not feeds? |
+### Recommendation
 
-## Industrial tech reports
+<!-- BEGIN:reports_rec -->
+| Date | System | Company | Stage | Deployment | Reported online gain |
+|---|---|---|---|---|---|
+| 2026-11 | [RedMall](https://arxiv.org/abs/2611.08519) | Xiaohongshu | one-model | Online A/B tests in e-commerce recommendation and ads scenarios | ADVV +2.24%, CTR +0.59%, GMV +1.08%, daily active buyers +0.95% |
+| 2026-09 | [GRP v0.1](https://arxiv.org/abs/2609.36688) | unknown | one-model | Short-video surface; moved from an extra retrieval source to replacing sources and bypassing the early and late rankers | Retrieval only: view time +0.46%, shares +0.77%; with ranker bypass: view time +0.82%, shares +2.56% |
+| 2026-09 | [OneTrans-V2](https://arxiv.org/abs/2609.28589) | unknown | one-model | Deployed across retrieval, pre-ranking and ranking in a large industrial recommender | GMV +9.74%; 3.2x the throughput of the cascade it replaces on the same hardware |
+| 2026-09 | [TGR](https://arxiv.org/abs/2609.00986) | Tencent | one-model | Several Tencent production surfaces (ranking, generative retrieval and reasoning modules) | CCFormer: CTR +3.57%, ad revenue +1.71%; HiGR: watch time up to +1.22%; TGR-Reason: effective consumption +1.75% |
+| 2026-08 | [OGR](https://arxiv.org/abs/2608.17613) | Kuaishou | one-model | Online A/B test on Kuaishou | Effective views +1.120% |
+| 2026-08 | [GenRec (Netflix)](https://arxiv.org/abs/2608.10257) | Netflix | ranking | Large-scale A/B test against the production ranker | No figure in abstract; reports significant offline and online gains |
+| 2026-08 | [PushDualGen](https://arxiv.org/abs/2608.07989) | Kuaishou | retrieval | Deployed in Kuaishou push recommendation | Effective play rate +8.50%; dissatisfaction rate -37.70% |
+| 2026-07 | [Multi-Decoder OneRec](https://arxiv.org/abs/2607.26500) | Kuaishou | retrieval | 7-day production A/B test on Kwai short video | App usage time per device +0.37%, Day-7 retained users +0.19%, cold-start new content +2.09% |
+| 2026-06 | [Gryphon](https://arxiv.org/abs/2606.08604) | Yandex | retrieval | 7-day A/B test on a music service as the only candidate source, replacing 15+ generators and pre-ranking | Total listening time +0.25% (not significant) with a much simpler stack |
+| 2026-06 | [TokenMinds](https://arxiv.org/abs/2606.25147) | Google | tokenization | Live A/B tests on YouTube's main ranking surfaces | No online figure in abstract; shared Semantic-ID vocabulary cuts upstream training and serving compute by 50% and 31% |
+| 2026-05 | [UniPinRec](https://arxiv.org/abs/2606.00422) | Pinterest | one-model | Production on Pinterest core surfaces | Engagement about +1%; serving latency -11.1%; QPS +63.6% |
+| 2026-04 | [GenRec (JD)](https://arxiv.org/abs/2604.14878) | JD | retrieval | JD App; month-long online A/B tests | Clicks +9.5%, transactions +8.7% over the existing pipeline |
+| 2026-04 | [UniRec](https://arxiv.org/abs/2604.12234) | Shopee | retrieval | Deployed on Shopee | PVCTR +5.37%, orders +4.76%, GMV +5.60% |
+| 2026-03 | [GLIDE](https://arxiv.org/abs/2603.17540) | Spotify | retrieval | Spotify home; large online A/B tests with millions of users | Non-habitual podcast streaming up to +5.4%; new-show discovery up to +14.3% |
+| 2026-02 | [ULTRA-HSTU](https://arxiv.org/abs/2602.16986) | Meta | ranking | Deployed in production, serving billions of users daily | Consumption and engagement +4% to +8%; 5x faster training scaling, 21x faster inference scaling |
+| 2025-12 | [RecGPT-V2](https://arxiv.org/abs/2512.14503) | Taobao | retrieval | Online A/B tests on Taobao | +2.98% CTR, +3.71% IPV, +2.19% TV, +11.46% NER |
+| 2025-10 | [OneTrans](https://arxiv.org/abs/2510.26104) | ByteDance | ranking | Online A/B tests | +5.68% per-user GMV |
+| 2025-10 | [OneRec-Think](https://arxiv.org/abs/2510.11639) · [code](https://github.com/wangshy31/OneRec-Think) | Kuaishou | one-model | Deployed on Kuaishou | App Stay Time +0.159% |
+| 2025-10 | [PLUM](https://arxiv.org/abs/2510.07784) | Google | retrieval | Deployed to billions of YouTube users | No figure in abstract; reports large retrieval gains over the production embedding-table model |
+| 2025-08 | [OneRec-V2](https://arxiv.org/abs/2508.20900) | Kuaishou | one-model | Online A/B tests on Kuaishou | App Stay Time +0.467% / +0.741% |
+| 2025-07 | [RecGPT](https://arxiv.org/abs/2507.22879) | Taobao | retrieval | Fully deployed on the Taobao App | No figure in abstract; more diversity for users, more exposure and conversions for merchants |
+| 2025-07 | [RankMixer](https://arxiv.org/abs/2507.15551) | ByteDance | ranking | 1B dense-parameter model serving full traffic (recommendation and ads) | Active days +0.3%, in-app usage duration +1.08%; MFU 4.5% to 45% |
+| 2025-06 | [OneRec](https://arxiv.org/abs/2506.13695) | Kuaishou | one-model | 25% of total QPS (Kuaishou, Kuaishou Lite) | App Stay Time +0.54% / +1.24%; OPEX 10.6% of the cascade |
+| 2025-05 | [MTGR](https://arxiv.org/abs/2505.18654) | Meituan | ranking | Serving main traffic (food delivery) | Largest offline and online gain in nearly two years (no figure in abstract); 65x FLOPs per sample vs. DLRM |
+<!-- END:reports_rec -->
 
-Systems with online deployment reported by the authors. Gains are as stated in each report's abstract and are not comparable across companies.
+### Search
 
-<!-- BEGIN:tech_reports -->
-| Date | System | Org | Stage | Online evidence | Reported gain | Code |
-|---|---|---|---|---|---|---|
-| 2025-12 | [RecGPT-V2](https://arxiv.org/abs/2512.14503) | Taobao | retrieval | Online A/B tests on Taobao | +2.98% CTR, +3.71% IPV, +2.19% TV, +11.46% NER | – |
-| 2025-10 | [OneTrans](https://arxiv.org/abs/2510.26104) | ByteDance | ranking | Online A/B tests | +5.68% per-user GMV | – |
-| 2025-10 | [OneRec-Think](https://arxiv.org/abs/2510.11639) | Kuaishou | one-model | Deployed on Kuaishou | App Stay Time +0.159% | [code](https://github.com/wangshy31/OneRec-Think) |
-| 2025-08 | [OneRec-V2](https://arxiv.org/abs/2508.20900) | Kuaishou | one-model | Online A/B tests on Kuaishou | App Stay Time +0.467% / +0.741% | – |
-| 2025-07 | [RecGPT](https://arxiv.org/abs/2507.22879) | Taobao | retrieval | Fully deployed on the Taobao App | No figure in abstract; more diversity for users, more exposure and conversions for merchants | – |
-| 2025-07 | [RankMixer](https://arxiv.org/abs/2507.15551) | ByteDance | ranking | 1B dense-parameter model serving full traffic (recommendation and ads) | Active days +0.3%, in-app usage duration +1.08%; MFU 4.5% to 45% | – |
-| 2025-06 | [OneRec](https://arxiv.org/abs/2506.13695) | Kuaishou | one-model | 25% of total QPS (Kuaishou, Kuaishou Lite) | App Stay Time +0.54% / +1.24%; OPEX 10.6% of the cascade | – |
-| 2025-05 | [MTGR](https://arxiv.org/abs/2505.18654) | Meituan | ranking | Serving main traffic (food delivery) | Largest offline and online gain in nearly two years (no figure in abstract); 65x FLOPs per sample vs. DLRM | – |
-| 2024-02 | [HSTU](https://arxiv.org/abs/2402.17152) | Meta | ranking | Deployed on multiple surfaces of a platform with billions of users | Online A/B +12.4% (1.5T-parameter model); up to +65.8% NDCG offline | [code](https://github.com/meta-recsys/generative-recommenders) |
-<!-- END:tech_reports -->
+<!-- BEGIN:reports_search -->
+| Date | System | Company | Stage | Deployment | Reported online gain |
+|---|---|---|---|---|---|
+| 2026-10 | [SID-Map](https://arxiv.org/abs/2610.26105) | Tmall | tokenization | Three-week online A/B test on the Tmall app | UCTCVR +0.29%, GMV +1.16% |
+| 2026-09 | [VARG](https://arxiv.org/abs/2609.14493) | Tmall | retrieval | Tmall app search; 14-day A/B test on 20% of traffic | GMV +1.45%, per-user IPV +0.22%, PCTR +0.31% |
+| 2026-07 | [TSGR](https://arxiv.org/abs/2607.18796) | Taobao | retrieval | Fully deployed in Taobao Search; one model is both retriever and pre-ranker | IPV +0.43%, transactions +1.12%, GMV +1.64% |
+| 2026-07 | [Pailitao-MMSearch](https://arxiv.org/abs/2607.17499) | Taobao | search | Taobao Pailitao image search, against the previous multimodal pipeline | GMV up to +13.61%, transactions +8.21% |
+| 2026-05 | [CQ-SID](https://arxiv.org/abs/2605.14434) | Tmall | retrieval | Tmall app search; generative recall runs as a production channel | GMV +1.15%, UCTCVR +0.40%; the channel drives 72.63% of purchases |
+| 2026-03 | [OneSearch-V2](https://arxiv.org/abs/2603.24422) · [code](https://github.com/benchen4395/onesearch-family) | Kuaishou | search | Online A/B in e-commerce search, with no extra inference cost | Item CTR +3.98%, buyers +2.07%, orders +2.11% |
+| 2026-03 | [GenFacet](https://arxiv.org/abs/2603.19665) | JD | retrieval | Online A/B on JD.com (facet generation and query rewriting) | Facet CTR +42.0%, UCVR +2.0% |
+| 2026-03 | [EASP](https://arxiv.org/abs/2603.15262) | JD | retrieval | Deployed in JD.com AI Search for complex queries; online A/B | No figure in abstract; reports lifts in UCVR and GMV |
+| 2026-01 | [LEAPS](https://arxiv.org/abs/2601.05513) | Taobao | retrieval | Taobao AI Search since August 2025, hundreds of millions of users a month | No figure in abstract |
+| 2025-09 | [OneSearch](https://arxiv.org/abs/2509.03236) · [code](https://github.com/benchen4395/onesearch-family) | Kuaishou | search | Several Kuaishou search scenarios; online A/B | Item CTR +1.67%, buyers +2.40%, orders +3.22%; OPEX -75.40% |
+| 2025-06 | [OneSug](https://arxiv.org/abs/2506.06913) | Kuaishou | search | All traffic of Kuaishou e-commerce search for over a month | CTR +2.01%, orders +2.04%, revenue +1.69% |
+<!-- END:reports_search -->
 
-## Directory
+### Advertising
 
-Papers that are not tech reports, by stage. See the full list in [`data/papers.yaml`](data/papers.yaml).
+<!-- BEGIN:reports_ads -->
+| Date | System | Company | Stage | Deployment | Reported online gain |
+|---|---|---|---|---|---|
+| 2026-11 | [TS-GEAR](https://arxiv.org/abs/2611.12180) | Taobao | retrieval | Taobao Shangou search ads, over 150 million queries a day (0.1B backbone) | Ad impressions +3.8%, ad revenue +4.2% |
+| 2026-11 | [TUGB](https://arxiv.org/abs/2611.09091) | JD | ads | Full deployment on JD Search Ads | Cost +2.32%, target cost +3.57% |
+| 2026-10 | [GR4AD-X](https://arxiv.org/abs/2610.38378) | Kuaishou | ads | Online A/B tests on Kuaishou ads against the deployed GR4AD | Revenue +3.07% over GR4AD |
+| 2026-09 | [GEAR](https://arxiv.org/abs/2609.39327) | Douyin | retrieval | Douyin Ads, hundreds of millions of daily active users; online A/B tests | No figure in abstract |
+| 2026-05 | [UniVA](https://arxiv.org/abs/2605.05803) | Tencent | ads | WeChat Channels ads, online A/B tests | GMV +1.5% |
+| 2026-04 | [JD-BP](https://arxiv.org/abs/2604.05845) | JD | ads | Online A/B tests on JD.com | Ad revenue +4.70%, target cost +6.48% |
+| 2026-03 | [OneRanker](https://arxiv.org/abs/2603.02999) | Tencent | one-model | Fully deployed on WeChat Channels ads | GMV +1.34% |
+| 2026-02 | [GR4AD](https://arxiv.org/abs/2602.22732) | Kuaishou | ads | Fully deployed in Kuaishou ads, over 400 million users | Ad revenue up to +4.2% over the DLRM stack |
+| 2026-02 | [GRAB](https://arxiv.org/abs/2602.01865) | Baidu | ranking | Full online deployment in Baidu ads | Revenue +3.05%, CTR +3.49% |
+| 2025-11 | [GPR](https://arxiv.org/abs/2511.10138) | Tencent | one-model | Fully deployed in WeChat Channels ads | No figure in abstract; reports gains in GMV and CTCVR |
+| 2025-08 | [GRAD](https://arxiv.org/abs/2508.02002) | Meituan | ads | Several Meituan marketing scenarios | GMV +2.18%, ROI +10.68% |
+<!-- END:reports_ads -->
+
+## Papers
+
+Recent work without an online claim in the abstract: benchmarks, open models, serving engines and tokenizers.
 
 <!-- BEGIN:papers -->
-| Date | Paper | Org | Venue | Stage | Note |
-|---|---|---|---|---|---|
-| 2024-09 | [HLLM: Enhancing Sequential Recommendations via Hierarchical Large Language Models for Item and User Modeling](https://arxiv.org/abs/2409.12740) | ByteDance | arXiv | retrieval | One LLM encodes item text, a second models the user sequence; online A/B gains reported without figures. |
-| 2024-05 | [Learnable Item Tokenization for Generative Recommendation (LETTER)](https://arxiv.org/abs/2405.07314) | Academic | CIKM 2024 | tokenization | Learnable tokenizer that adds collaborative signals and code diversity to Semantic IDs. |
-| 2023-05 | [Recommender Systems with Generative Retrieval (TIGER)](https://arxiv.org/abs/2305.05065) | Google | NeurIPS 2023 | tokenization | RQ-VAE Semantic IDs plus a seq2seq model that decodes the next item's ID. |
+| Date | Paper | Org | Stage | What it does |
+|---|---|---|---|---|
+| 2026-08 | [GRACE: Generative Recommender Acceleration Engine for Real-Time Ads Retrieval](https://arxiv.org/abs/2608.00938) | unknown | training-serving | Serving engine for generative ad retrieval with eligibility-aware constrained decoding and wide-beam kernels; decoder latency down 11.1x on GH200. |
+| 2026-06 | [OneReason Technical Report](https://arxiv.org/abs/2606.06260) | Kuaishou | one-model | Adds reasoning to OneRec-style models through item-token pre-training, a chain-of-thought SFT format and staged RL. |
+| 2026-02 | [End-to-End Semantic ID Generation for Generative Advertisement Recommendation](https://arxiv.org/abs/2602.10445) | unknown | tokenization | UniSID learns ad embeddings and Semantic IDs jointly from raw ad data. |
+| 2025-12 | [OpenOneRec Technical Report](https://arxiv.org/abs/2512.24762) | Kuaishou | one-model | Open training pipeline, the RecIF-Bench benchmark and 1.7B and 8B OneRec foundation models. |
 <!-- END:papers -->
 
 ## Engineering articles
 
-Blog posts, talks and write-ups from teams that run GR in production, in English and Chinese.
+Posts and talks from teams that run GR in production. Figures in the notes are the publisher's own.
 
 <!-- BEGIN:articles -->
-_No entries yet. [Add one](CONTRIBUTING.md)._
+| Date | Article | Source | Lang |
+|---|---|---|---|
+| 2026-12 | [Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling](https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/) | Engineering at Meta | en |
+| 2026-10 | [GenRecs Tokenization: Transforming Ads Recommendation at Meta with Stable Model Vocabulary](https://engineering.fb.com/2026/10/19/ml-applications/genrecs-tokenization-transforming-ads-recommendation-at-meta-with-stable-model-vocabulary/) | Engineering at Meta | en |
+| 2026-10 | [Meta's Generative Ads Model (GEM): Scaling the Central Model and Compute Engine for Frontier Ads AI](https://engineering.fb.com/2026/10/13/ml-applications/generative-ads-model-gem-scaling-frontier-ads-ai/) | Engineering at Meta | en |
+| 2026-10 | [Advancing Generative Recommendation Inference: our collaboration with NVIDIA on TensorRT LLM](https://engineering.atspotify.com/2026/10/advancing-generative-recommendation-inference-our-collaboration-with-nvidia-on-tensorrt-llm) | Spotify Engineering | en |
+| 2026-09 | [MTFM：美团统一推荐基座大模型在外卖多业务场景的落地实践](https://tech.meituan.com/2026/09/22/Meituan-Foundation-Model-for-Recommendation.html) | 美团技术团队 | zh |
+| 2026-08 | [From Models to Products: LLMs for Recommendation at Spotify Scale](https://research.atspotify.com/2026/8/from-models-to-products-llms-for-recommendation-at-spotify-scale) | Spotify Research | en |
+| 2026-08 | [From User Sequences to Scaling Laws: A Multi-Stage Architecture for Meta's Ads Ranking](https://engineering.fb.com/2026/08/05/ml-applications/from-user-sequences-to-scaling-laws-a-multi-stage-architecture-for-metas-ads-ranking/) | Engineering at Meta | en |
+| 2026-03 | [How LinkedIn Is Improving the Feed to Show More Relevant, Authentic Professional Content](https://news.linkedin.com/2026/ImprovingTheFeed) | LinkedIn Newsroom | en |
+| 2025-12 | [破解集合价值建模与实时推理难题：生成式召回大模型的工业级落地实践](https://hub.baai.ac.cn/view/51060) | 阿里妈妈技术（智源社区转载） | zh |
+| 2025-11 | [Meta's Generative Ads Model (GEM): The Central Brain Accelerating Ads Recommendation AI Innovation](https://engineering.fb.com/2025/11/10/ml-applications/metas-generative-ads-model-gem-the-central-brain-accelerating-ads-recommendation-ai-innovation/) | Engineering at Meta | en |
+| 2025-09 | [Semantic IDs for Generative Search and Recommendation](https://research.atspotify.com/2025/9/semantic-ids-for-generative-search-and-recommendation) | Spotify Research | en |
+| 2025-06 | [NVIDIA recsys-examples：生成式推荐系统大规模训练推理的高效实践（上篇）](https://developer.nvidia.cn/blog/nvidia-recsys-generative-recommenders-1) | NVIDIA 技术博客 | zh |
 <!-- END:articles -->
 
 ## Datasets
@@ -99,6 +155,13 @@ _No entries yet. [Add one](CONTRIBUTING.md)._
 <!-- BEGIN:datasets -->
 | Dataset | Domain | Good for |
 |---|---|---|
+| [VK-LSVD](https://huggingface.co/datasets/deepvk/VK-LSVD) | Short video (VK, 2026) | Over 40B interactions from 10M users with content embeddings and a global time split |
+| [KuaiSearch](https://github.com/benchen4395/KuaiSearch) | E-commerce search (Kuaishou, 2026) | Real queries and products for generative search across recall, ranking and relevance |
+| [OpenOneRec-RecIF](https://huggingface.co/datasets/OpenOneRec/OpenOneRec-RecIF) | Short video, ads and e-commerce (Kuaishou, 2025) | Multi-domain behavior with item-to-Semantic-ID maps for GR foundation models |
+| [TencentGR-10M](https://huggingface.co/datasets/TAAC2025/TencentGR-10M) | Advertising (Tencent, 2025) | All-modality generative ad recommendation with multimodal embeddings |
+| [Yambda-5B](https://huggingface.co/datasets/yandex/yambda) | Music streaming (Yandex, 2025) | About 4.79B interactions with audio embeddings for long-sequence GR and scaling studies |
+| [Qilin](https://github.com/RED-Search/Qilin) | Multimodal search and feed (Xiaohongshu, SIGIR 2025) | Search and recommendation sessions in one log, for joint generative search and rec |
+| [IntTravel](https://github.com/DreamX-Rec/IntTravel) | Travel and local services (Amap, 2026) | Multi-task travel recommendation data with a generative baseline |
 | [KuaiRand](https://github.com/chongminggao/KuaiRand) | Short video (Kuaishou) | Unbiased sequential recommendation; videos exposed at random |
 | [KuaiRec](https://github.com/chongminggao/KuaiRec) | Short video (Kuaishou) | Fully observed user-item matrix for offline evaluation |
 | [Tenrec](https://github.com/yuangh-x/2022-NIPS-Tenrec) | Multi-scenario feeds (Tencent) | Benchmarking across several recommendation tasks (NeurIPS 2022) |
@@ -109,7 +172,7 @@ _No entries yet. [Add one](CONTRIBUTING.md)._
 
 ## Open-source code
 
-✅ marks code released by the authors or their organization. Stars are refreshed weekly.
+✅ marks code released by the paper's authors or their organization. Stars refresh weekly.
 
 <!-- BEGIN:code -->
 | Repo | Implements | Official | Stars |
@@ -120,36 +183,72 @@ _No entries yet. [Add one](CONTRIBUTING.md)._
 | [EdoardoBotta/RQ-VAE-Recommender](https://github.com/EdoardoBotta/RQ-VAE-Recommender) | TIGER (RQ-VAE Semantic IDs, generative retrieval) |  | 862 |
 | [snap-research/GRID](https://github.com/snap-research/GRID) | GR framework with Semantic IDs (Snap) | ✅ | 775 |
 | [bytedance/HLLM](https://github.com/bytedance/HLLM) | Hierarchical LLMs for item and user modeling (ByteDance) | ✅ | 621 |
+| [alibaba/TorchEasyRec](https://github.com/alibaba/TorchEasyRec) | Alibaba recsys framework with HSTU, ULTRA-HSTU, HSTU-OneRank and HSTU-Match models | ✅ | 498 |
+| [NVIDIA/recsys-examples](https://github.com/NVIDIA/recsys-examples) | NVIDIA reference for HSTU training and inference (TorchRec, Megatron-Core, paged KV cache) and a Semantic-ID GR example | ✅ | 372 |
 | [wangshy31/OneRec-Think](https://github.com/wangshy31/OneRec-Think) | OneRec-Think | ✅ | 289 |
+| [XiaoLongtaoo/TIGER](https://github.com/XiaoLongtaoo/TIGER) | TIGER in PyTorch (RQ-VAE Semantic IDs plus seq2seq) |  | 271 |
 | [selous123/al_sid](https://github.com/selous123/al_sid) | FORGE: Semantic IDs for industrial generative retrieval (KDD 2026) | ✅ | 246 |
 | [vllm-project/vllm-gr](https://github.com/vllm-project/vllm-gr) | Efficient inference for GR models | ✅ | 243 |
+| [kaipengm2/2025-tencent-advertising-algorithm-competition-finalist](https://github.com/kaipengm2/2025-tencent-advertising-algorithm-competition-finalist) | Finalist solution, 2025 Tencent Advertising Algorithm Competition (all-modality GR) |  | 214 |
 | [HonghuiBao2000/LETTER](https://github.com/HonghuiBao2000/LETTER) | Learnable item tokenization (CIKM 2024) | ✅ | 198 |
+| [snailma0229/GR](https://github.com/snailma0229/GR) | Generative regression for watch-time prediction (WWW 2026) | ✅ | 198 |
+| [benchen4395/onesearch-family](https://github.com/benchen4395/onesearch-family) | OneSearch and OneSearch-V2, Kuaishou's end-to-end generative e-commerce search | ✅ | 181 |
 | [AMAP-ML/DreamX-Rec](https://github.com/AMAP-ML/DreamX-Rec) | DreamX-Rec series of GR models (Amap) | ✅ | 179 |
+| [eugeneyan/semantic-ids-llm](https://github.com/eugeneyan/semantic-ids-llm) | Tutorial code for an LLM-recommender hybrid on Semantic IDs |  | 150 |
+| [facebookresearch/RPG_KDD2025](https://github.com/facebookresearch/RPG_KDD2025) | RPG (KDD 2025): parallel generation of long Semantic IDs | ✅ | 149 |
+| [phonism/genrec](https://github.com/phonism/genrec) | PyTorch GR toolkit with RQ-VAE Semantic IDs, Transformer retrieval and distributed training |  | 146 |
 | [WestbrookLong/OneTrans_Pytorch](https://github.com/WestbrookLong/OneTrans_Pytorch) | OneTrans in PyTorch |  | 125 |
+| [sohu-mptc/FlashRec](https://github.com/sohu-mptc/FlashRec) | CUDA-graph inference engine for wide beam search over Semantic IDs (Sohu) | ✅ | 83 |
+| [junchen-fu/DIGER](https://github.com/junchen-fu/DIGER) | Differentiable Semantic IDs, an end-to-end learnable tokenizer | ✅ | 71 |
+| [cynthia-shengjia/Generative-Recommendation-Benchmark](https://github.com/cynthia-shengjia/Generative-Recommendation-Benchmark) | Generative recommendation benchmark (ZLST-Project) | ✅ | 69 |
+| [Jamesding000/MemGen-GR](https://github.com/Jamesding000/MemGen-GR) | How Well Does Generative Recommendation Generalize? (KDD 2026 oral) | ✅ | 52 |
 <!-- END:code -->
+
+## Foundations
+
+Work from before 2025 that most of the systems above build on.
+
+<!-- BEGIN:foundations -->
+| Date | Work | Org | Stage | Why it matters |
+|---|---|---|---|---|
+| 2024-09 | [HLLM: Enhancing Sequential Recommendations via Hierarchical Large Language Models for Item and User Modeling](https://arxiv.org/abs/2409.12740) | ByteDance | retrieval | One LLM encodes item text, a second models the user sequence; online A/B gains reported without figures. |
+| 2024-05 | [Learnable Item Tokenization for Generative Recommendation (LETTER)](https://arxiv.org/abs/2405.07314) | Academic | tokenization | Learnable tokenizer that adds collaborative signals and code diversity to Semantic IDs. |
+| 2024-02 | [HSTU](https://arxiv.org/abs/2402.17152) | Meta | ranking | Online A/B +12.4% (1.5T-parameter model); up to +65.8% NDCG offline |
+| 2023-05 | [Recommender Systems with Generative Retrieval (TIGER)](https://arxiv.org/abs/2305.05065) | Google | tokenization | RQ-VAE Semantic IDs plus a seq2seq model that decodes the next item's ID. |
+<!-- END:foundations -->
+
+## Pipeline stages
+
+Each entry carries one stage tag.
+
+| Tag | Covers |
+|---|---|
+| `tokenization` | Turning items, users or ads into tokens: Semantic IDs, RQ-VAE, learned codebooks |
+| `retrieval` | Generating candidates instead of looking them up |
+| `pre-ranking` / `ranking` | Sequence-first and scaled ranking models that replace DLRMs |
+| `re-ranking` | Generating the final slate as a whole |
+| `one-model` | One generative model in place of the retrieval-ranking cascade |
+| `training-serving` | Training systems, inference engines, latency and cost |
+| `search` / `ads` | End-to-end systems that span a whole search or ads pipeline, including bidding |
 
 ## Related lists
 
-These lists cover neighbouring ground and are worth following. Stars as of December 2026.
-
 - [Doragd/Algorithm-Practice-in-Industry](https://github.com/Doragd/Algorithm-Practice-in-Industry): industrial search, ads and recommendation articles, mostly in Chinese.
-- [uestc-huangyw/Awesome-Generative-Recommendation](https://github.com/uestc-huangyw/Awesome-Generative-Recommendation): industry-focused GR papers.
-- [WLiK/LLM4Rec-Awesome-Papers](https://github.com/WLiK/LLM4Rec-Awesome-Papers): LLMs for recommendation.
-- [CHIANGEL/Awesome-LLM-for-RecSys](https://github.com/CHIANGEL/Awesome-LLM-for-RecSys): LLMs for recommender systems.
+- [uestc-huangyw/Awesome-Generative-Recommendation](https://github.com/uestc-huangyw/Awesome-Generative-Recommendation): industry-oriented GR papers.
+- [HaFred/awesome-generative-recsys](https://github.com/HaFred/awesome-generative-recsys): daily arXiv feed of GR papers.
+- [WLiK/LLM4Rec-Awesome-Papers](https://github.com/WLiK/LLM4Rec-Awesome-Papers) and [CHIANGEL/Awesome-LLM-for-RecSys](https://github.com/CHIANGEL/Awesome-LLM-for-RecSys): LLMs for recommendation.
 - [gabriben/awesome-generative-information-retrieval](https://github.com/gabriben/awesome-generative-information-retrieval): generative IR and search.
-- [tangxyw/RecSysPapers](https://github.com/tangxyw/RecSysPapers): recommendation paper archive.
-- [datawhalechina/fun-rec](https://github.com/datawhalechina/fun-rec): recommender systems tutorial in Chinese.
 
-## How this list is curated
+## How entries are chosen
 
-- **Source first.** Every number comes from the linked report or paper. If the abstract gives no figure, the entry says so.
-- **Deployment is a claim.** "Online" means the authors say the system serves live traffic. This list does not verify it independently.
-- **One source of truth.** Everything lives in [`data/`](data). The tables above are generated by [`scripts/render_readme.py`](scripts/render_readme.py) and the website by [`scripts/build_site.py`](scripts/build_site.py), and CI fails if the README drifts.
-- **Links are checked weekly.** Dead links and star counts are refreshed by [`scripts/check_sources.py`](scripts/check_sources.py).
+- **Deployed means the authors say so.** A system goes under Deployed systems only if its abstract reports an online A/B test or production traffic. The list does not verify this independently.
+- **Numbers come from the source.** Each gain is quoted from the linked abstract. When the abstract gives no figure, the entry says "No figure in abstract".
+- **Company names come from the paper.** If the paper does not name one, the entry says `unknown`.
+- **One source of truth.** All entries live in [`data/`](data). [`scripts/render_readme.py`](scripts/render_readme.py) builds the tables above and [`scripts/build_site.py`](scripts/build_site.py) builds the website. CI fails if the README and the data disagree, and a weekly job refreshes stars and checks links.
 
 ## Contributing
 
-Add an entry to the right file in [`data/`](data), run `python scripts/render_readme.py`, and open a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) for the fields.
+Add an entry to the matching file in [`data/`](data), run `python scripts/render_readme.py`, and open a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) lists the fields. To suggest an entry without editing files, open an issue with the **Add an entry** template.
 
 ## License
 

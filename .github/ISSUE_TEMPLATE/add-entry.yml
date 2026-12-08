@@ -17,6 +17,11 @@ body:
     validations:
       required: true
   - type: dropdown
+    id: scenario
+    attributes:
+      label: Scenario
+      options: [Recommendation, Search, Advertising, not sure]
+  - type: dropdown
     id: stage
     attributes:
       label: Pipeline stage

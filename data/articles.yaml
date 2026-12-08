@@ -1,2 +1,85 @@
 # Engineering articles and blog posts. lang: en|zh. source: Zhihu, WeChat, DataFunTalk, company blog, ...
-[]
+- title: 'Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling'
+  url: https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/
+  date: 2026-12
+  source: Engineering at Meta
+  lang: en
+  stage: ranking
+  note: Retrieves the relevant parts of very long user histories for ads ranking instead of feeding longer sequences.
+- title: 'GenRecs Tokenization: Transforming Ads Recommendation at Meta with Stable Model Vocabulary'
+  url: https://engineering.fb.com/2026/10/19/ml-applications/genrecs-tokenization-transforming-ads-recommendation-at-meta-with-stable-model-vocabulary/
+  date: 2026-10
+  source: Engineering at Meta
+  lang: en
+  stage: tokenization
+  note: Replaces unique ad and product IDs with shared semantic tokens to help cold-start and long-tail items.
+- title: 'Meta''s Generative Ads Model (GEM): Scaling the Central Model and Compute Engine for Frontier Ads AI'
+  url: https://engineering.fb.com/2026/10/13/ml-applications/generative-ads-model-gem-scaling-frontier-ads-ai/
+  date: 2026-10
+  source: Engineering at Meta
+  lang: en
+  stage: ads
+  note: Merges ads models into one central foundation model; Meta reports +18.9% conversions and +12% CTR.
+- title: 'Advancing Generative Recommendation Inference: our collaboration with NVIDIA on TensorRT LLM'
+  url: https://engineering.atspotify.com/2026/10/advancing-generative-recommendation-inference-our-collaboration-with-nvidia-on-tensorrt-llm
+  date: 2026-10
+  source: Spotify Engineering
+  lang: en
+  stage: training-serving
+  note: Extends TensorRT LLM for GR beam search and scoring to cut inference cost.
+- title: MTFM：美团统一推荐基座大模型在外卖多业务场景的落地实践
+  url: https://tech.meituan.com/2026/09/22/Meituan-Foundation-Model-for-Recommendation.html
+  date: 2026-09
+  source: 美团技术团队
+  lang: zh
+  stage: ranking
+  note: 在 MTGR 基础上做成覆盖外卖多业务的统一排序基座，文中报告订单提升 2.06% 到 6.68%，推理成本降低 24%。
+- title: 'From Models to Products: LLMs for Recommendation at Spotify Scale'
+  url: https://research.atspotify.com/2026/8/from-models-to-products-llms-for-recommendation-at-spotify-scale
+  date: 2026-08
+  source: Spotify Research
+  lang: en
+  stage: retrieval
+  note: How Spotify takes Semantic-ID generative recommendation to production, including GLIDE for podcasts.
+- title: 'From User Sequences to Scaling Laws: A Multi-Stage Architecture for Meta''s Ads Ranking'
+  url: https://engineering.fb.com/2026/08/05/ml-applications/from-user-sequences-to-scaling-laws-a-multi-stage-architecture-for-metas-ads-ranking/
+  date: 2026-08
+  source: Engineering at Meta
+  lang: en
+  stage: ranking
+  note: Splits the ads sequence model into an offline long-history stage and an online real-time stage.
+- title: How LinkedIn Is Improving the Feed to Show More Relevant, Authentic Professional Content
+  url: https://news.linkedin.com/2026/ImprovingTheFeed
+  date: 2026-03
+  source: LinkedIn Newsroom
+  lang: en
+  stage: ranking
+  note: LinkedIn says feed ranking now uses larger sequence models it calls Generative Recommenders.
+- title: 破解集合价值建模与实时推理难题：生成式召回大模型的工业级落地实践
+  url: https://hub.baai.ac.cn/view/51060
+  date: 2025-12
+  source: 阿里妈妈技术（智源社区转载）
+  lang: zh
+  stage: ads
+  note: 阿里妈妈搜索广告的三种生成式召回方法（GFlowGR、NEZHA、VALUE），文中报告整体收入提升约 8%。
+- title: 'Meta''s Generative Ads Model (GEM): The Central Brain Accelerating Ads Recommendation AI Innovation'
+  url: https://engineering.fb.com/2025/11/10/ml-applications/metas-generative-ads-model-gem-the-central-brain-accelerating-ads-recommendation-ai-innovation/
+  date: 2025-11
+  source: Engineering at Meta
+  lang: en
+  stage: ads
+  note: GEM, an LLM-scale ads foundation model that transfers what it learns to downstream ranking models.
+- title: Semantic IDs for Generative Search and Recommendation
+  url: https://research.atspotify.com/2025/9/semantic-ids-for-generative-search-and-recommendation
+  date: 2025-09
+  source: Spotify Research
+  lang: en
+  stage: tokenization
+  note: Shows that IDs tuned for search or rec alone do poorly in a joint model and proposes shared IDs.
+- title: NVIDIA recsys-examples：生成式推荐系统大规模训练推理的高效实践（上篇）
+  url: https://developer.nvidia.cn/blog/nvidia-recsys-generative-recommenders-1
+  date: 2025-06
+  source: NVIDIA 技术博客
+  lang: zh
+  stage: training-serving
+  note: 介绍 recsys-examples 如何做大规模 GR 训练与推理，包括 HSTU 算子、混合并行和动态 embedding。
