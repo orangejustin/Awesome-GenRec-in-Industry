@@ -1,25 +1,30 @@
 <div align="center">
-
-# Awesome GenRec in Industry
-
-[English](README.md) | **简体中文**
-
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Website](https://img.shields.io/badge/website-live-4f46e5.svg)](https://orangejustin.github.io/Awesome-GenRec-in-Industry/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
+  <a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/"><img src="assets/logo.svg" width="128" height="128" alt="Awesome GenRec in Industry logo"></a>
+  <h1>Awesome GenRec in Industry</h1>
+  <h3>生成式推荐，看真正上线的。</h3>
+  <p><b>收录已经在线上跑起来的推荐、搜索和广告系统，以作者的报告为准，数字都取自原文。</b><br>
+  另附相关的论文、工程文章、数据集和代码。</p>
+<!-- BEGIN:badges -->
+  <p>
+    <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
+    <a href="#已上线系统"><img src="https://img.shields.io/badge/%E5%B7%B2%E4%B8%8A%E7%BA%BF%E7%B3%BB%E7%BB%9F-72-0f7b4f?style=flat" alt="72 个已上线系统"></a>
+    <a href="#已上线系统"><img src="https://img.shields.io/badge/%E5%85%AC%E5%8F%B8-19-7c3aed?style=flat" alt="19 家公司"></a>
+    <a href="#已上线系统"><img src="https://img.shields.io/badge/%E6%9C%80%E6%96%B0%E6%94%B6%E5%BD%95-2026--11-4f46e5?style=flat" alt="最新收录 2026-11"></a>
+    <a href="https://github.com/orangejustin/Awesome-GenRec-in-Industry/stargazers"><img src="https://img.shields.io/github/stars/orangejustin/Awesome-GenRec-in-Industry?style=flat&amp;logo=github&amp;label=stars&amp;color=db2777" alt="GitHub stars"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f59e0b?style=flat" alt="MIT license"></a>
+  </p>
+<!-- END:badges -->
+  <p>
+    <a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/"><b>网站</b></a> ·
+    <a href="#从哪里读起"><b>从哪里读起</b></a> ·
+    <a href="#已上线系统"><b>已上线系统</b></a> ·
+    <a href="CONTRIBUTING.md"><b>参与贡献</b></a> ·
+    <a href="README.md">English</a> ·
+    简体中文
+  </p>
 </div>
 
-> 收录已经上线的生成式推荐、搜索和广告系统。每个系统都有线上流量的说明，每个数字都取自原文。
-
-现有的生成式推荐（GR）列表大多按论文整理，这个列表按落地整理。每一条写清楚哪家公司、在链路哪一环上线了生成式模型，以及作者报告的线上收益。重点覆盖 2025 到 2026 年，更早但仍被大量沿用的工作放在[奠基工作](#奠基工作)。
-
-<!-- BEGIN:stats -->
-**72** 个已上线系统 · **19** 家公司 · **8** 篇论文 · **20** 篇工程文章 · **13** 个数据集 · **27** 个代码仓库 · 最新收录 2026-11
-<!-- END:stats -->
-
-**网站版：** [orangejustin.github.io/Awesome-GenRec-in-Industry](https://orangejustin.github.io/Awesome-GenRec-in-Industry/)，可以搜索、筛选，也能看链路图和各家公司的上线时间线。
+现有的生成式推荐（GR）列表大多按论文整理，这个列表按落地整理：哪家公司在链路哪一环上线了什么模型。重点覆盖 2025 到 2026 年，更早但仍被大量沿用的工作放在[奠基工作](#奠基工作)。[网站版](https://orangejustin.github.io/Awesome-GenRec-in-Industry/)可以搜索、筛选，也能看链路图和各家公司的上线时间线。
 
 ## 目录
 

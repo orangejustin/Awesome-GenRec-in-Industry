@@ -7,7 +7,14 @@
 <meta name="description" content="Generative recommendation, search and ads in production, 2025 to 2026: deployed systems with their reported online gains, plus papers, engineering articles, datasets and code.">
 <meta property="og:title" content="Awesome GenRec in Industry">
 <meta property="og:description" content="Generative recommendation in production: deployed systems, online gains, papers, datasets and code.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M8 22 L14 10 L18 18 L24 8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://orangejustin.github.io/Awesome-GenRec-in-Industry/">
+<meta property="og:image" content="https://orangejustin.github.io/Awesome-GenRec-in-Industry/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://orangejustin.github.io/Awesome-GenRec-in-Industry/social-preview.png">
 <style>
 :root{--bg:#fbfbfd;--fg:#14151a;--muted:#5d6170;--line:#e4e5ea;--card:#fff;--accent:#4f46e5;--accent-soft:#eef0ff;--good:#0f7b4f;--good-soft:#e7f6ee;--chip:#f1f2f6;--shadow:0 1px 2px rgba(16,18,27,.04),0 4px 16px rgba(16,18,27,.05)}
 [data-theme=dark]{--bg:#0e0f13;--fg:#e8e9ee;--muted:#9a9eae;--line:#262833;--card:#16171d;--accent:#8b86ff;--accent-soft:#1e1d3a;--good:#4ad295;--good-soft:#11291f;--chip:#1f2029;--shadow:none}
@@ -18,15 +25,30 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:18px;height:56px}
 .brand{font-weight:700;color:var(--fg);display:flex;align-items:center;gap:8px;white-space:nowrap}
-.brand i{width:22px;height:22px;border-radius:6px;background:var(--accent);display:inline-block}
+.brand img{width:24px;height:24px;border-radius:7px;display:block}
 nav.links{display:flex;gap:16px;margin-left:8px}nav.links a{color:var(--muted);font-size:14px}
 .sp{flex:1}
 .btn{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
 .btn:hover{border-color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.hero{padding:56px 0 28px}
-.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}
-.hero p.lead{font-size:18px;color:var(--muted);max-width:760px;margin:0 0 24px}
+.hero{position:relative;isolation:isolate;text-align:center;padding:64px 0 34px;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(640px 320px at 50% 130px,color-mix(in srgb,#7c3aed 20%,transparent),transparent 72%),radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--muted) 22%,transparent) 1px,transparent 0) 0 0/22px 22px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.hero .logo{width:112px;height:112px;border-radius:26px;display:block;margin:0 auto 22px;box-shadow:0 18px 48px -14px rgba(124,58,237,.6)}
+.news{display:inline-flex;align-items:center;gap:8px;max-width:100%;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 14px 4px 4px;font-size:13px;color:var(--muted);margin:0 0 18px;box-shadow:var(--shadow)}
+.news[hidden]{display:none}
+.news:hover{border-color:var(--accent);text-decoration:none}
+.news b{flex:none;background:var(--good);color:#fff;border-radius:999px;padding:2px 9px;font-size:12px}
+[data-theme=dark] .news b{color:#0e0f13}
+.news span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.news i{flex:none;font-style:normal}
+.hero h1{font-size:clamp(36px,6.4vw,62px);font-weight:800;line-height:1.06;letter-spacing:-.035em;margin:0 0 12px;background:linear-gradient(92deg,#6366f1,#7c3aed 50%,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme=dark] .hero h1{background-image:linear-gradient(92deg,#a5b4fc,#c4b5fd 50%,#f472b6)}
+.hero .tagline{font-size:clamp(19px,2.6vw,25px);font-weight:700;letter-spacing:-.01em;margin:0 0 12px}
+.hero p.lead{font-size:17px;color:var(--muted);max-width:660px;margin:0 auto 26px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn.lg{padding:10px 18px;font-size:15px;font-weight:600;border-radius:10px;text-decoration:none}
+.btn.lg:hover{text-decoration:none}
+.hero .stats{text-align:left;margin-top:40px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:26px 0 8px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);cursor:pointer}
 .stat b{display:block;font-size:26px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:13px}
@@ -92,7 +114,7 @@ footer ul{padding-left:18px;margin:8px 0}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#"><i></i>GenRec in Industry</a>
+  <a class="brand" href="#"><img src="logo.svg" alt="">GenRec in Industry</a>
   <nav class="links"><a href="#pipeline" data-i="nav.pipeline">Pipeline</a><a href="#deployed" data-i="nav.deployed">Deployed</a><a href="#timeline" data-i="nav.timeline">Timeline</a><a href="#explore" data-i="nav.explore">Explore</a></nav>
   <span class="sp"></span>
   <button class="btn" id="lang" title="Language">中文</button>
@@ -100,12 +122,20 @@ footer ul{padding-left:18px;margin:8px 0}
   <a class="btn primary" href="https://github.com/orangejustin/Awesome-GenRec-in-Industry" data-i="nav.star">★ GitHub</a>
 </div></header>
 
+<section class="hero"><div class="wrap">
+  <img class="logo" src="logo.svg" width="112" height="112" alt="Awesome GenRec in Industry logo">
+  <a class="news" id="news" href="#deployed" hidden></a>
+  <h1>Awesome GenRec in Industry</h1>
+  <p class="tagline" data-i="hero.tagline">Generative recommendation, as it ships.</p>
+  <p class="lead" data-i="hero.lead">Recommendation, search and ads systems whose authors report results on live traffic, with every number quoted from its source. Related papers, articles, datasets and code are listed too. The focus is 2025 to 2026.</p>
+  <div class="cta">
+    <a class="btn primary lg" href="#deployed" data-i="cta.browse">Browse deployed systems</a>
+    <a class="btn lg" href="https://github.com/orangejustin/Awesome-GenRec-in-Industry/blob/main/CONTRIBUTING.md" data-i="cta.add">Add an entry</a>
+  </div>
+  <div class="stats" id="stats"></div>
+</div></section>
+
 <main class="wrap">
-  <section class="hero">
-    <h1 data-i="hero.title">Generative recommendation, as it ships.</h1>
-    <p class="lead" data-i="hero.lead">Generative recommendation, search and ads in production, with the reports, papers, articles, datasets and code behind them. The focus is 2025 to 2026. Each deployed system lists where it runs and the online gain its authors report.</p>
-    <div class="stats" id="stats"></div>
-  </section>
 
   <section id="pipeline">
     <h2 data-i="pipe.title">Where generative models enter the pipeline</h2>
@@ -164,7 +194,8 @@ footer ul{padding-left:18px;margin:8px 0}
 const DATA=/*__DATA__*/null;
 const I18N={
  en:{"nav.pipeline":"Pipeline","nav.deployed":"Deployed","nav.timeline":"Timeline","nav.explore":"Explore","nav.star":"★ GitHub",
-  "hero.title":"Generative recommendation, as it ships.","hero.lead":"Generative recommendation, search and ads in production, with the reports, papers, articles, datasets and code behind them. The focus is 2025 to 2026. Each deployed system lists where it runs and the online gain its authors report.",
+  "hero.tagline":"Generative recommendation, as it ships.","hero.lead":"Recommendation, search and ads systems whose authors report results on live traffic, with every number quoted from its source. Related papers, articles, datasets and code are listed too. The focus is 2025 to 2026.",
+  "cta.browse":"Browse deployed systems","cta.add":"Add an entry",newest_:"Newest",newsLine:(e,sc)=>`${e.title} · ${e.org} · ${sc} · ${e.date}`,
   "pipe.title":"Where generative models enter the pipeline","pipe.sub":"Each entry is tagged by the stage it changes. Click a stage to see its entries.",
   "dep.title":"Deployed in industry","dep.sub":"Systems whose authors report live traffic, newest first. Gains are quoted from each paper. Metrics differ across companies, so compare within a card, not across cards.",
   "tl.title":"Who shipped what, when","tl.sub":"Deployed systems by company and first public date, filtered by the scenario picked above. Hover a dot for its gain and click to open the report.",
@@ -175,7 +206,8 @@ const I18N={
   results:n=>`${n} result${n==1?"":"s"}`,none:"Nothing matches. Try fewer filters.",online:"Online",code_:"Code",paper_:"Report",official:"official",built:d=>`Built ${d} from data/*.yaml.`,
   st:{tokenization:["Tokenization","Items as tokens: Semantic IDs, RQ-VAE"],retrieval:["Retrieval","Generate candidates instead of looking them up"],"pre-ranking":["Pre-ranking","Cheap scoring of many candidates"],ranking:["Ranking","Sequence-first, scaled models in place of DLRM"],"re-ranking":["Re-ranking","Generate the final list as a whole"],"one-model":["One model","Replace the cascade with one generative model"],"training-serving":["Training & serving","Latency, cost and infra"],search:["Search","Query-driven generative retrieval"],ads:["Ads","Generative models for advertising"]}},
  zh:{"nav.pipeline":"链路","nav.deployed":"已上线","nav.timeline":"时间线","nav.explore":"检索","nav.star":"★ GitHub",
-  "hero.title":"生成式推荐，看真正上线的。","hero.lead":"工业界已经上线的生成式推荐、搜索和广告，以及背后的技术报告、论文、文章、数据集和代码。重点收录 2025 到 2026 年的工作，每个已上线系统都写了部署场景和作者报告的线上收益。",
+  "hero.tagline":"生成式推荐，看真正上线的。","hero.lead":"收录已经在线上跑起来的推荐、搜索和广告系统，以作者的报告为准，数字都取自原文。另附相关的论文、文章、数据集和代码，重点覆盖 2025 到 2026 年。",
+  "cta.browse":"看已上线系统","cta.add":"添加条目",newest_:"最新",newsLine:(e,sc)=>`${e.title} · ${e.org} · ${sc} · ${e.date}`,
   "pipe.title":"生成式模型改动了链路的哪一环","pipe.sub":"每个条目按它改动的环节打标签，点一个环节看对应条目。",
   "dep.title":"已在工业界上线","dep.sub":"作者报告承接了真实流量的系统，按时间倒序。收益照抄各论文，各家指标不同，跨公司比较意义不大。",
   "tl.title":"谁在什么时候上线了什么","tl.sub":"已上线系统按公司和首次公开时间排开，跟着上面选的场景变化。鼠标停在圆点上能看到收益，点一下打开报告。",
@@ -197,6 +229,10 @@ const badge=e=>e.date&&e.date>=NEW?`<span class="pill new">${T("isNew")}</span>`
 function readHash(){const p=new URLSearchParams(location.hash.slice(1));for(const k of Object.keys(st)){if(p.has(k))st[k]=p.get(k)}}
 function writeHash(){const p=new URLSearchParams();for(const[k,v]of Object.entries(st)){if(v&&!(k=="type"&&v=="all")&&!(k=="sort"&&v=="newest"))p.set(k,v)}const h=p.toString();history.replaceState(null,"",h?"#"+h:location.pathname)}
 
+function news(){
+  const e=E.filter(e=>e.type=="report").sort((a,b)=>b.date.localeCompare(a.date))[0];if(!e){$("#news").hidden=true;return}
+  const n=$("#news");n.href=e.url;n.innerHTML=`<b>${T("newest_")}</b><span>${esc(T("newsLine")(e,T("sc")[e.scenario]||e.scenario))}</span><i aria-hidden="true">→</i>`;n.hidden=false;
+}
 function stats(){
   const c=t=>E.filter(e=>e.type==t).length,orgs=new Set(E.filter(e=>e.type=="report").map(e=>e.org));
   const items=[["report",c("report")],["companies",orgs.size],["paper",c("paper")],["article",c("article")],["dataset",c("dataset")],["code",c("code")]];
@@ -267,7 +303,7 @@ function go(){
   writeHash();document.querySelectorAll(".stage").forEach(s=>s.classList.toggle("on",s.dataset.s==st.stage));
 }
 function i18n(){document.documentElement.lang=lang=="zh"?"zh-CN":"en";document.querySelectorAll("[data-i]").forEach(n=>n.textContent=T(n.dataset.i));document.querySelectorAll("[data-ph]").forEach(n=>n.placeholder=T(n.dataset.ph));$("#lang").textContent=lang=="zh"?"EN":"中文";$("#built").textContent=T("built")(DATA.built)}
-function render(){i18n();stats();pipe();reports();timeline();controls()}
+function render(){i18n();news();stats();pipe();reports();timeline();controls()}
 function setTheme(t){document.documentElement.dataset.theme=t;localStorage.theme=t}
 setTheme(localStorage.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
 $("#theme").onclick=()=>setTheme(document.documentElement.dataset.theme=="dark"?"light":"dark");

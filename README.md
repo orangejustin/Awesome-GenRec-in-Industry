@@ -1,25 +1,30 @@
 <div align="center">
-
-# Awesome GenRec in Industry
-
-**English** | [简体中文](README.zh-CN.md)
-
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Website](https://img.shields.io/badge/website-live-4f46e5.svg)](https://orangejustin.github.io/Awesome-GenRec-in-Industry/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
+  <a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/"><img src="assets/logo.svg" width="128" height="128" alt="Awesome GenRec in Industry logo"></a>
+  <h1>Awesome GenRec in Industry</h1>
+  <h3>Generative recommendation, as it ships.</h3>
+  <p><b>Recommendation, search and ads systems whose authors report results on live traffic. Every number is quoted from its source.</b><br>
+  Related papers, engineering articles, datasets and code are listed too.</p>
+<!-- BEGIN:badges -->
+  <p>
+    <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
+    <a href="#deployed-systems"><img src="https://img.shields.io/badge/deployed%20systems-72-0f7b4f?style=flat" alt="72 deployed systems"></a>
+    <a href="#deployed-systems"><img src="https://img.shields.io/badge/companies-19-7c3aed?style=flat" alt="19 companies"></a>
+    <a href="#deployed-systems"><img src="https://img.shields.io/badge/newest%20entry-2026--11-4f46e5?style=flat" alt="newest entry 2026-11"></a>
+    <a href="https://github.com/orangejustin/Awesome-GenRec-in-Industry/stargazers"><img src="https://img.shields.io/github/stars/orangejustin/Awesome-GenRec-in-Industry?style=flat&amp;logo=github&amp;label=stars&amp;color=db2777" alt="GitHub stars"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f59e0b?style=flat" alt="MIT license"></a>
+  </p>
+<!-- END:badges -->
+  <p>
+    <a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/"><b>Website</b></a> ·
+    <a href="#where-to-start"><b>Where to start</b></a> ·
+    <a href="#deployed-systems"><b>Deployed systems</b></a> ·
+    <a href="CONTRIBUTING.md"><b>Contributing</b></a> ·
+    English ·
+    <a href="README.zh-CN.md">简体中文</a>
+  </p>
 </div>
 
-> Generative recommendation, search and ads in production. Every system listed here reports live traffic, and every number is quoted from its source.
-
-Most generative recommendation (GR) lists track papers. This one tracks deployments: which company shipped which generative model, at which stage of the pipeline, and what online gain the authors report. The focus is 2025 to 2026. Earlier work that the field still builds on sits in [Foundations](#foundations).
-
-<!-- BEGIN:stats -->
-**72** deployed systems · **19** companies · **8** papers · **20** engineering articles · **13** datasets · **27** code repos · newest entry 2026-11
-<!-- END:stats -->
-
-**Browse it as a website:** [orangejustin.github.io/Awesome-GenRec-in-Industry](https://orangejustin.github.io/Awesome-GenRec-in-Industry/) has search, filters, a pipeline map and a timeline of who shipped what.
+Most generative recommendation (GR) lists track papers. This one tracks deployments: which company shipped which model, and at which stage of the pipeline. The focus is 2025 to 2026. Earlier work that the field still builds on sits in [Foundations](#foundations). The [website](https://orangejustin.github.io/Awesome-GenRec-in-Industry/) adds search, filters, a pipeline map and a timeline of who shipped what.
 
 ## Contents
 

@@ -56,6 +56,8 @@ def main():
     (OUT / "index.html").write_text(html, encoding="utf-8")
     (OUT / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
+    for asset in ("logo.svg", "social-preview.png"):
+        shutil.copy(ROOT / "assets" / asset, OUT / asset)
     print(f"built _site/ with {len(data['entries'])} entries")
 
 

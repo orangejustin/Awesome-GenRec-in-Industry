@@ -8,6 +8,7 @@ to fail when a README is out of date.
 import re
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 import yaml
 
@@ -34,6 +35,12 @@ EMPTY = {"en": "_No entries yet. [Add one](CONTRIBUTING.md)._", "zh": "_暂无�
 
 def load(name):
     return yaml.safe_load((ROOT / "data" / f"{name}.yaml").read_text(encoding="utf-8")) or []
+
+
+def shield(label, message, color):
+    """A static shields.io badge URL. Dashes and underscores are escaped as shields.io expects."""
+    esc = lambda s: quote(str(s).replace("-", "--").replace("_", "__"), safe="")
+    return f"https://img.shields.io/badge/{esc(label)}-{esc(message)}-{color}?style=flat"
 
 
 def link(text, url):
@@ -88,17 +95,27 @@ def block(name, lang):
                  "✅" if e.get("official") else "", e.get("stars", "")]
                 for e in sorted(load("code"), key=lambda e: -int(e.get("stars") or 0))]
         return table("code", rows, lang)
-    if name == "stats":
+    if name == "badges":
         n_rep = len(reports)
         orgs = len({e["org"] for e in reports if e["org"] != "unknown"})
         latest = max(str(e["date"]) for e in reports)
-        if lang == "zh":
-            return (f"**{n_rep}** 个已上线系统 · **{orgs}** 家公司 · **{len(papers)}** 篇论文 · "
-                    f"**{len(load('articles'))}** 篇工程文章 · **{len(load('datasets'))}** 个数据集 · "
-                    f"**{len(load('code'))}** 个代码仓库 · 最新收录 {latest}")
-        return (f"**{n_rep}** deployed systems · **{orgs}** companies · **{len(papers)}** papers · "
-                f"**{len(load('articles'))}** engineering articles · **{len(load('datasets'))}** datasets · "
-                f"**{len(load('code'))}** code repos · newest entry {latest}")
+        zh = lang == "zh"
+        dep = "#已上线系统" if zh else "#deployed-systems"
+        repo = "orangejustin/Awesome-GenRec-in-Industry"
+        items = [
+            ("https://awesome.re", "https://awesome.re/badge.svg", "Awesome"),
+            (dep, shield("已上线系统" if zh else "deployed systems", n_rep, "0f7b4f"),
+             f"{n_rep} 个已上线系统" if zh else f"{n_rep} deployed systems"),
+            (dep, shield("公司" if zh else "companies", orgs, "7c3aed"),
+             f"{orgs} 家公司" if zh else f"{orgs} companies"),
+            (dep, shield("最新收录" if zh else "newest entry", latest, "4f46e5"),
+             f"最新收录 {latest}" if zh else f"newest entry {latest}"),
+            (f"https://github.com/{repo}/stargazers",
+             f"https://img.shields.io/github/stars/{repo}?style=flat&amp;logo=github&amp;label=stars&amp;color=db2777", "GitHub stars"),
+            ("LICENSE", "https://img.shields.io/badge/license-MIT-f59e0b?style=flat", "MIT license"),
+        ]
+        links = "\n".join(f'    <a href="{h}"><img src="{s}" alt="{a}"></a>' for h, s, a in items)
+        return f"  <p>\n{links}\n  </p>"
     raise KeyError(name)
 
 
