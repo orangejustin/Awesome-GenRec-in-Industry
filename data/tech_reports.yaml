@@ -90,7 +90,7 @@
 - system: GEAR
   title: Generative End-to-end Ad Retrieval at Douyin
   url: https://arxiv.org/abs/2609.39327
-  org: Douyin
+  org: ByteDance
   date: 2026-09
   scenario: ads
   stage: retrieval
@@ -604,6 +604,17 @@
   gain: No figure in abstract
   code: null
   checked: '2026-12-09'
+- system: EGA-V1
+  title: 'EGA-V1: Unifying Online Advertising with End-to-End Learning'
+  url: https://arxiv.org/abs/2505.19755
+  org: Meituan
+  date: 2025-05
+  scenario: ads
+  stage: one-model
+  online: One generative model replaces the multi-stage ads cascade; A/B test on a low-traffic Meituan ad slot
+  gain: CTR +5.2%, RPM +13.6%, ROI +3.1%
+  code: null
+  checked: '2026-12-09'
 - system: PinRec
   title: 'PinRec: Unified Generative Retrieval for Pinterest Recommender Systems'
   url: https://arxiv.org/abs/2504.10507
@@ -635,6 +646,17 @@
   stage: retrieval
   online: Online A/B tests in e-commerce search
   gain: No figure in abstract
+  code: null
+  checked: '2026-12-09'
+- system: Semantic ID (Meta Ads)
+  title: Enhancing Embedding Representation Stability in Recommendation Systems with Semantic ID
+  url: https://arxiv.org/abs/2504.02137
+  org: Meta
+  date: 2025-04
+  scenario: ads
+  stage: tokenization
+  online: Semantic ID features in Meta production Ads Ranking models
+  gain: Top-line online metric +0.15%
   code: null
   checked: '2026-12-09'
 - system: COBRA
@@ -690,6 +712,17 @@
   stage: ranking
   online: Deployed on NetEase Cloud Music
   gain: Overall lift +12.19%
+  code: null
+  checked: '2026-12-09'
+- system: SessionRec
+  title: 'SessionRec: Next Session Prediction Paradigm For Generative Sequential Recommendation'
+  url: https://arxiv.org/abs/2502.10157
+  org: Meituan
+  date: 2025-02
+  scenario: rec
+  stage: retrieval
+  online: Meituan app homepage recommendation, retrieval stage (replaces SASRec); 7-day A/B test
+  gain: Pay PV +0.603%, PVCTCVR +0.564%
   code: null
   checked: '2026-12-09'
 - system: KuaiFormer

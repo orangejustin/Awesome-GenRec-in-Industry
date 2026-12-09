@@ -16,7 +16,7 @@
 Most generative recommendation (GR) lists track papers. This one tracks deployments: which company shipped which generative model, at which stage of the pipeline, and what online gain the authors report. The focus is 2025 to 2026. Earlier work that the field still builds on sits in [Foundations](#foundations).
 
 <!-- BEGIN:stats -->
-**69** deployed systems · **20** companies · **8** papers · **20** engineering articles · **13** datasets · **27** code repos · newest entry 2026-11
+**72** deployed systems · **19** companies · **8** papers · **20** engineering articles · **13** datasets · **27** code repos · newest entry 2026-11
 <!-- END:stats -->
 
 **Browse it as a website:** [orangejustin.github.io/Awesome-GenRec-in-Industry](https://orangejustin.github.io/Awesome-GenRec-in-Industry/) has search, filters, a pipeline map and a timeline of who shipped what.
@@ -90,6 +90,7 @@ Systems whose authors report an online A/B test or production traffic, newest fi
 | 2025-02 | [OneRec (v1)](https://arxiv.org/abs/2502.18965) | Kuaishou | one-model | Main scene of Kuaishou | Watch time +1.6% |
 | 2025-02 | [LUM](https://arxiv.org/abs/2502.08309) | Alibaba | ranking | Deployed in an industrial application with A/B tests | No figure in abstract |
 | 2025-02 | [Climber](https://arxiv.org/abs/2502.09888) | NetEase Cloud Music | ranking | Deployed on NetEase Cloud Music | Overall lift +12.19% |
+| 2025-02 | [SessionRec](https://arxiv.org/abs/2502.10157) | Meituan | retrieval | Meituan app homepage recommendation, retrieval stage (replaces SASRec); 7-day A/B test | Pay PV +0.603%, PVCTCVR +0.564% |
 <!-- END:reports_rec -->
 
 ### Search
@@ -119,7 +120,7 @@ Systems whose authors report an online A/B test or production traffic, newest fi
 | 2026-11 | [TS-GEAR](https://arxiv.org/abs/2611.12180) | Taobao | retrieval | Taobao Shangou search ads, over 150 million queries a day (0.1B backbone) | Ad impressions +3.8%, ad revenue +4.2% |
 | 2026-11 | [TUGB](https://arxiv.org/abs/2611.09091) | JD | ads | Full deployment on JD Search Ads | Cost +2.32%, target cost +3.57% |
 | 2026-10 | [GR4AD-X](https://arxiv.org/abs/2610.38378) | Kuaishou | ads | Online A/B tests on Kuaishou ads against the deployed GR4AD | Revenue +3.07% over GR4AD |
-| 2026-09 | [GEAR](https://arxiv.org/abs/2609.39327) | Douyin | retrieval | Douyin Ads, hundreds of millions of daily active users; online A/B tests | No figure in abstract |
+| 2026-09 | [GEAR](https://arxiv.org/abs/2609.39327) | ByteDance | retrieval | Douyin Ads, hundreds of millions of daily active users; online A/B tests | No figure in abstract |
 | 2026-05 | [UniVA](https://arxiv.org/abs/2605.05803) | Tencent | ads | WeChat Channels ads, online A/B tests | GMV +1.5% |
 | 2026-04 | [JD-BP](https://arxiv.org/abs/2604.05845) | JD | ads | Online A/B tests on JD.com | Ad revenue +4.70%, target cost +6.48% |
 | 2026-03 | [OneRanker](https://arxiv.org/abs/2603.02999) | Tencent | one-model | Fully deployed on WeChat Channels ads | GMV +1.34% |
@@ -128,7 +129,9 @@ Systems whose authors report an online A/B test or production traffic, newest fi
 | 2025-11 | [GPR](https://arxiv.org/abs/2511.10138) | Tencent | one-model | Fully deployed in WeChat Channels ads | No figure in abstract; reports gains in GMV and CTCVR |
 | 2025-08 | [GRAD](https://arxiv.org/abs/2508.02002) | Meituan | ads | Several Meituan marketing scenarios | GMV +2.18%, ROI +10.68% |
 | 2025-07 | [GenCTR (JD)](https://arxiv.org/abs/2507.11246) | JD | ranking | In production on a large e-commerce platform's search ads | No figure in abstract |
+| 2025-05 | [EGA-V1](https://arxiv.org/abs/2505.19755) | Meituan | one-model | One generative model replaces the multi-stage ads cascade; A/B test on a low-traffic Meituan ad slot | CTR +5.2%, RPM +13.6%, ROI +3.1% |
 | 2025-04 | [RARE](https://arxiv.org/abs/2504.01304) | Tencent | retrieval | Real-world online sponsored search system | Consumption +5.04%, GMV +6.37%, CTR +1.28%, shallow conversions +5.29% |
+| 2025-04 | [Semantic ID (Meta Ads)](https://arxiv.org/abs/2504.02137) | Meta | tokenization | Semantic ID features in Meta production Ads Ranking models | Top-line online metric +0.15% |
 | 2025-03 | [COBRA](https://arxiv.org/abs/2503.02453) | Baidu | retrieval | Online A/B tests on an advertising platform with over 200 million daily users | No figure in abstract |
 | 2025-02 | [URM](https://arxiv.org/abs/2502.03041) | Alibaba | retrieval | Online advertising platform | Core online advertising metric +3% |
 <!-- END:reports_ads -->
