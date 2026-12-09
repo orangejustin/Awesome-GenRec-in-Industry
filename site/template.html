@@ -61,7 +61,7 @@ h2{font-size:24px;margin:0 0 6px;letter-spacing:-.01em}
 .more{margin-top:14px;text-align:center}.more .tab{padding:7px 16px}
 .tl text{fill:var(--muted);font-size:12px}.tl .lab{fill:var(--fg);font-size:12px;font-weight:600}
 .tl line{stroke:var(--line)}.tl line.row{stroke-dasharray:2 4;opacity:.6}.tl .hid{opacity:0}.tl a:hover .hid{opacity:1}.tl a:hover text{fill:var(--fg);font-weight:600}.tl svg{width:100%;height:auto;display:block}.tl circle{fill:var(--accent)}
-.tl a:hover circle{fill:var(--good)}
+.tl a:hover circle{fill:var(--good)}.tl a text{font-size:11px}
 /* explore */
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .search{flex:1;min-width:240px;position:relative}
@@ -228,11 +228,11 @@ function timeline(){
   const m=d=>{const[y,mo]=d.split("-").map(Number);return y*12+mo-1};
   const orgs=[...new Set(r.map(e=>e.org))];
   const lo=Math.floor(m(r[0].date)/3)*3-1,hi=Math.ceil((Math.max(...r.map(e=>m(e.date)))+2)/3)*3;
-  const W=1100,L=130,R=24,RH=40,TOP=14,H=TOP+orgs.length*RH+28,x=d=>L+(m(d)-lo)/(hi-lo)*(W-L-R),cw=6.6;
+  const W=1100,L=140,R=24,RH=44,TOP=14,H=TOP+orgs.length*RH+28,x=d=>L+(m(d)-lo)/(hi-lo)*(W-L-R),cw=6.2;
   let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMinYMin meet" role="img" aria-label="timeline">`;
   for(let k=lo;k<=hi;k++){if(k%3)continue;const X=L+(k-lo)/(hi-lo)*(W-L-R),y=Math.floor(k/12),mo=k%12;s+=`<line x1="${X}" y1="${TOP-6}" x2="${X}" y2="${H-24}"/><text x="${X}" y="${H-8}" text-anchor="middle">${y}-${String(mo+1).padStart(2,"0")}</text>`}
   orgs.forEach((o,i)=>{const Y=TOP+i*RH+RH/2;s+=`<line class="row" x1="${L}" y1="${Y}" x2="${W-R}" y2="${Y}"/><text class="lab" x="8" y="${Y+4}">${esc(o)}</text>`;
-    const lanes=[[-11,-1e9],[19,-1e9]];
+    const lanes=[[-10,-1e9],[18,-1e9]];
     r.filter(e=>e.org==o).forEach(e=>{const X=x(e.date),w=e.title.length*cw,a=X-w/2,b=X+w/2;
       const li=lanes.findIndex(l=>a>l[1]+6);let lab="";
       if(li>=0){lanes[li][1]=b;lab=`<text x="${X}" y="${Y+lanes[li][0]}" text-anchor="middle">${esc(e.title)}</text>`}
