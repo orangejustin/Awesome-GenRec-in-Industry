@@ -43,7 +43,7 @@ def load(name):
 def shield(label, message, color):
     """A static shields.io badge URL. Dashes and underscores are escaped as shields.io expects."""
     esc = lambda s: quote(str(s).replace("-", "--").replace("_", "__"), safe="")
-    return f"https://img.shields.io/badge/{esc(label)}-{esc(message)}-{color}?style=flat&labelColor=625e56"
+    return f"https://img.shields.io/badge/{esc(label)}-{esc(message)}-{color}?style=flat&labelColor=5a5a5a"
 
 
 def link(text, url):
@@ -105,10 +105,10 @@ def block(name, lang):
         gh = f"https://github.com/{repo}"
         badges = [
             ("Awesome", "https://awesome.re/badge.svg", "https://awesome.re"),
-            ("网站" if zh else "Website", shield("website", "live", "525789"), SITE),
+            ("网站" if zh else "Website", shield("website", "live", "cfe8f3"), SITE),
             ("CI", f"{gh}/actions/workflows/ci.yml/badge.svg", f"{gh}/actions/workflows/ci.yml"),
-            ("Stars", f"https://img.shields.io/github/stars/{repo}?style=flat&color=525789&labelColor=625e56", f"{gh}/stargazers"),
-            ("许可证" if zh else "License", shield("license", "MIT", "525789"), "LICENSE"),
+            ("Stars", f"https://img.shields.io/github/stars/{repo}?style=flat&color=fce5c7&labelColor=5a5a5a", f"{gh}/stargazers"),
+            ("许可证" if zh else "License", shield("license", "MIT", "d5ead8"), "LICENSE"),
         ]
         row1 = " ".join(f"[![{alt}]({src})]({href})" for alt, src, href in badges)
         orgs = len({e["org"] for e in reports if e["org"] != "unknown"})

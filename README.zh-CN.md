@@ -3,7 +3,7 @@
 <a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-  <img src="assets/logo.svg" width="112" alt="Logo：柔和的灰紫色圆角方块上，一份排序列表正在逐行生成">
+  <img src="assets/logo.svg" width="112" alt="Logo：白色圆角方块上，一份用柔和粉彩色绘制的排序列表正在逐行生成">
 </picture>
 </a>
 
@@ -16,7 +16,7 @@
 收益数字都取自原文。各家指标口径不同，不宜跨公司比较。
 
 <!-- BEGIN:badges -->
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![网站](https://img.shields.io/badge/website-live-525789?style=flat&labelColor=625e56)](https://orangejustin.github.io/Awesome-GenRec-in-Industry/) [![CI](https://github.com/orangejustin/Awesome-GenRec-in-Industry/actions/workflows/ci.yml/badge.svg)](https://github.com/orangejustin/Awesome-GenRec-in-Industry/actions/workflows/ci.yml) [![Stars](https://img.shields.io/github/stars/orangejustin/Awesome-GenRec-in-Industry?style=flat&color=525789&labelColor=625e56)](https://github.com/orangejustin/Awesome-GenRec-in-Industry/stargazers) [![许可证](https://img.shields.io/badge/license-MIT-525789?style=flat&labelColor=625e56)](LICENSE)<br>
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![网站](https://img.shields.io/badge/website-live-cfe8f3?style=flat&labelColor=5a5a5a)](https://orangejustin.github.io/Awesome-GenRec-in-Industry/) [![CI](https://github.com/orangejustin/Awesome-GenRec-in-Industry/actions/workflows/ci.yml/badge.svg)](https://github.com/orangejustin/Awesome-GenRec-in-Industry/actions/workflows/ci.yml) [![Stars](https://img.shields.io/github/stars/orangejustin/Awesome-GenRec-in-Industry?style=flat&color=fce5c7&labelColor=5a5a5a)](https://github.com/orangejustin/Awesome-GenRec-in-Industry/stargazers) [![许可证](https://img.shields.io/badge/license-MIT-d5ead8?style=flat&labelColor=5a5a5a)](LICENSE)<br>
 <sub>72 个已上线系统 · 19 家公司 · 8 篇论文 · 20 篇工程文章 · 13 个数据集 · 27 个开源仓库 · 最新收录 2026-12 · <a href="#how-entries-are-chosen">收录标准</a></sub>
 <!-- END:badges -->
 

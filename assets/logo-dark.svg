@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Awesome GenRec in Industry">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#34354a"/>
-      <stop offset="1" stop-color="#2a2b38"/>
+      <stop offset="0" stop-color="#2a2b2e"/>
+      <stop offset="1" stop-color="#222326"/>
     </linearGradient>
   </defs>
   <rect width="256" height="256" rx="58" fill="url(#bg)"/>
-  <rect x="2" y="2" width="252" height="252" rx="56" fill="none" stroke="#45465c" stroke-width="4"/>
+  <rect x="2" y="2" width="252" height="252" rx="56" fill="none" stroke="#45464a" stroke-width="4"/>
   <!-- a ranked list being generated, one token at a time -->
-  <g fill="#c9cbe8">
-    <rect x="52" y="70" width="28" height="28" rx="8"/>
-    <rect x="92" y="76" width="112" height="16" rx="8"/>
-    <rect x="52" y="114" width="28" height="28" rx="8" fill-opacity="0.76"/>
-    <rect x="92" y="120" width="84" height="16" rx="8" fill-opacity="0.76"/>
-    <rect x="52" y="158" width="28" height="28" rx="8" fill-opacity="0.56"/>
-    <rect x="92" y="164" width="44" height="16" rx="8" fill-opacity="0.56"/>
-    <rect x="146" y="158" width="8" height="28" rx="4"/>
+  <g stroke="#1a1b1d" stroke-width="5" stroke-linejoin="round">
+    <rect x="52" y="70" width="28" height="28" rx="8" fill="#e6c6c6"/>
+    <rect x="92" y="76" width="112" height="16" rx="8" fill="#b9d8e6"/>
+    <rect x="52" y="114" width="28" height="28" rx="8" fill="#ecd2ae"/>
+    <rect x="92" y="120" width="84" height="16" rx="8" fill="#bfdcc4"/>
+    <rect x="52" y="158" width="28" height="28" rx="8" fill="#e2e6b4"/>
+    <rect x="92" y="164" width="44" height="16" rx="8" fill="#e6c6c6"/>
   </g>
+  <rect x="146" y="158" width="8" height="28" rx="4" fill="#e8e8e6"/>
   <!-- spark: the generative step -->
-  <path fill="#c9cbe8" d="M196 140 C198 154 202 158 216 160 C202 162 198 166 196 180 C194 166 190 162 176 160 C190 158 194 154 196 140 Z"/>
+  <path fill="#e8e8e6" d="M196 140 C198 154 202 158 216 160 C202 162 198 166 196 180 C194 166 190 162 176 160 C190 158 194 154 196 140 Z"/>
 </svg>
