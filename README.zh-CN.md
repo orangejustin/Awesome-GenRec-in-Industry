@@ -16,7 +16,7 @@
 现有的生成式推荐（GR）列表大多按论文整理，这个列表按落地整理。每一条写清楚哪家公司、在链路哪一环上线了生成式模型，以及作者报告的线上收益。重点覆盖 2025 到 2026 年，更早但仍被大量沿用的工作放在[奠基工作](#奠基工作)。
 
 <!-- BEGIN:stats -->
-**49** 个已上线系统 · **18** 家公司 · **9** 篇论文 · **20** 篇工程文章 · **13** 个数据集 · **27** 个代码仓库 · 最新收录 2026-11
+**69** 个已上线系统 · **20** 家公司 · **8** 篇论文 · **20** 篇工程文章 · **13** 个数据集 · **27** 个代码仓库 · 最新收录 2026-11
 <!-- END:stats -->
 
 **网站版：** [orangejustin.github.io/Awesome-GenRec-in-Industry](https://orangejustin.github.io/Awesome-GenRec-in-Industry/)，可以搜索、筛选，也能看链路图和各家公司的上线时间线。
@@ -55,8 +55,8 @@
 | 时间 | 系统 | 公司 | 环节 | 上线情况 | 报告的线上收益 |
 |---|---|---|---|---|---|
 | 2026-11 | [RedMall](https://arxiv.org/abs/2611.08519) | Xiaohongshu | one-model | Online A/B tests in e-commerce recommendation and ads scenarios | ADVV +2.24%, CTR +0.59%, GMV +1.08%, daily active buyers +0.95% |
-| 2026-09 | [GRP v0.1](https://arxiv.org/abs/2609.36688) | unknown | one-model | Short-video surface; moved from an extra retrieval source to replacing sources and bypassing the early and late rankers | Retrieval only: view time +0.46%, shares +0.77%; with ranker bypass: view time +0.82%, shares +2.56% |
-| 2026-09 | [OneTrans-V2](https://arxiv.org/abs/2609.28589) | unknown | one-model | Deployed across retrieval, pre-ranking and ranking in a large industrial recommender | GMV +9.74%; 3.2x the throughput of the cascade it replaces on the same hardware |
+| 2026-09 | [GRP v0.1](https://arxiv.org/abs/2609.36688) | Snap | one-model | Short-video surface; moved from an extra retrieval source to replacing sources and bypassing the early and late rankers | Retrieval only: view time +0.46%, shares +0.77%; with ranker bypass: view time +0.82%, shares +2.56% |
+| 2026-09 | [OneTrans-V2](https://arxiv.org/abs/2609.28589) | ByteDance | one-model | Deployed across retrieval, pre-ranking and ranking in a large industrial recommender | GMV +9.74%; 3.2x the throughput of the cascade it replaces on the same hardware |
 | 2026-09 | [TGR](https://arxiv.org/abs/2609.00986) | Tencent | one-model | Several Tencent production surfaces (ranking, generative retrieval and reasoning modules) | CCFormer: CTR +3.57%, ad revenue +1.71%; HiGR: watch time up to +1.22%; TGR-Reason: effective consumption +1.75% |
 | 2026-08 | [OGR](https://arxiv.org/abs/2608.17613) | Kuaishou | one-model | Online A/B test on Kuaishou | Effective views +1.120% |
 | 2026-08 | [GenRec (Netflix)](https://arxiv.org/abs/2608.10257) | Netflix | ranking | Large-scale A/B test against the production ranker | No figure in abstract; reports significant offline and online gains |
@@ -78,8 +78,18 @@
 | 2025-08 | [OneRec-V2](https://arxiv.org/abs/2508.20900) | Kuaishou | one-model | Online A/B tests on Kuaishou | App Stay Time +0.467% / +0.741% |
 | 2025-07 | [RecGPT](https://arxiv.org/abs/2507.22879) | Taobao | retrieval | Fully deployed on the Taobao App | No figure in abstract; more diversity for users, more exposure and conversions for merchants |
 | 2025-07 | [RankMixer](https://arxiv.org/abs/2507.15551) | ByteDance | ranking | 1B dense-parameter model serving full traffic (recommendation and ads) | Active days +0.3%, in-app usage duration +1.08%; MFU 4.5% to 45% |
+| 2025-07 | [PinFM](https://arxiv.org/abs/2507.12704) | Pinterest | ranking | Pinterest, more than half a billion users | Engagement with new items +20% |
+| 2025-07 | [ARGUS](https://arxiv.org/abs/2507.15994) | Yandex | ranking | Large-scale music platform | Total listening time +2.26%, likelihood of likes +6.37% |
 | 2025-06 | [OneRec](https://arxiv.org/abs/2506.13695) | Kuaishou | one-model | 25% of total QPS (Kuaishou, Kuaishou Lite) | App Stay Time +0.54% / +1.24%; OPEX 10.6% of the cascade |
+| 2025-06 | [GPSD](https://arxiv.org/abs/2506.03699) | Alibaba | ranking | Online A/B tests | No figure in abstract |
 | 2025-05 | [MTGR](https://arxiv.org/abs/2505.18654) | Meituan | ranking | Serving main traffic (food delivery) | Largest offline and online gain in nearly two years (no figure in abstract); 65x FLOPs per sample vs. DLRM |
+| 2025-05 | [SORT-Gen](https://arxiv.org/abs/2505.07197) | Taobao | re-ranking | Multiple scenarios of the Taobao app | CLCK +4.13%, GMV +8.10% (Baiyibutie) |
+| 2025-05 | [GenRank](https://arxiv.org/abs/2505.04180) | Xiaohongshu | ranking | Online A/B tests on the Xiaohongshu Explore feed | No figure in abstract; reports better user satisfaction |
+| 2025-05 | [LONGER](https://arxiv.org/abs/2505.04421) | ByteDance | ranking | Fully deployed in more than 10 ByteDance scenarios | No figure in abstract |
+| 2025-04 | [PinRec](https://arxiv.org/abs/2504.10507) | Pinterest | retrieval | Built and deployed at Pinterest scale | Search saves +4% |
+| 2025-02 | [OneRec (v1)](https://arxiv.org/abs/2502.18965) | Kuaishou | one-model | Main scene of Kuaishou | Watch time +1.6% |
+| 2025-02 | [LUM](https://arxiv.org/abs/2502.08309) | Alibaba | ranking | Deployed in an industrial application with A/B tests | No figure in abstract |
+| 2025-02 | [Climber](https://arxiv.org/abs/2502.09888) | NetEase Cloud Music | ranking | Deployed on NetEase Cloud Music | Overall lift +12.19% |
 <!-- END:reports_rec -->
 
 ### 搜索
@@ -98,6 +108,7 @@
 | 2026-01 | [LEAPS](https://arxiv.org/abs/2601.05513) | Taobao | retrieval | Taobao AI Search since August 2025, hundreds of millions of users a month | No figure in abstract |
 | 2025-09 | [OneSearch](https://arxiv.org/abs/2509.03236) · [code](https://github.com/benchen4395/onesearch-family) | Kuaishou | search | Several Kuaishou search scenarios; online A/B | Item CTR +1.67%, buyers +2.40%, orders +3.22%; OPEX -75.40% |
 | 2025-06 | [OneSug](https://arxiv.org/abs/2506.06913) | Kuaishou | search | All traffic of Kuaishou e-commerce search for over a month | CTR +2.01%, orders +2.04%, revenue +1.69% |
+| 2025-04 | [GRAM](https://arxiv.org/abs/2504.01403) | JD | retrieval | Online A/B tests in e-commerce search | No figure in abstract |
 <!-- END:reports_search -->
 
 ### 广告
@@ -116,6 +127,10 @@
 | 2026-02 | [GRAB](https://arxiv.org/abs/2602.01865) | Baidu | ranking | Full online deployment in Baidu ads | Revenue +3.05%, CTR +3.49% |
 | 2025-11 | [GPR](https://arxiv.org/abs/2511.10138) | Tencent | one-model | Fully deployed in WeChat Channels ads | No figure in abstract; reports gains in GMV and CTCVR |
 | 2025-08 | [GRAD](https://arxiv.org/abs/2508.02002) | Meituan | ads | Several Meituan marketing scenarios | GMV +2.18%, ROI +10.68% |
+| 2025-07 | [GenCTR (JD)](https://arxiv.org/abs/2507.11246) | JD | ranking | In production on a large e-commerce platform's search ads | No figure in abstract |
+| 2025-04 | [RARE](https://arxiv.org/abs/2504.01304) | Tencent | retrieval | Real-world online sponsored search system | Consumption +5.04%, GMV +6.37%, CTR +1.28%, shallow conversions +5.29% |
+| 2025-03 | [COBRA](https://arxiv.org/abs/2503.02453) | Baidu | retrieval | Online A/B tests on an advertising platform with over 200 million daily users | No figure in abstract |
+| 2025-02 | [URM](https://arxiv.org/abs/2502.03041) | Alibaba | retrieval | Online advertising platform | Core online advertising metric +3% |
 <!-- END:reports_ads -->
 
 ## 论文
@@ -125,11 +140,11 @@
 <!-- BEGIN:papers -->
 | 时间 | 论文 | 机构 | 环节 | 内容 |
 |---|---|---|---|---|
-| 2026-08 | [GRACE: Generative Recommender Acceleration Engine for Real-Time Ads Retrieval](https://arxiv.org/abs/2608.00938) | unknown | training-serving | Serving engine for generative ad retrieval with eligibility-aware constrained decoding and wide-beam kernels; decoder latency down 11.1x on GH200. |
+| 2026-08 | [GRACE: Generative Recommender Acceleration Engine for Real-Time Ads Retrieval](https://arxiv.org/abs/2608.00938) | Meta | training-serving | Serving engine for generative ad retrieval with eligibility-aware constrained decoding and wide-beam kernels; decoder latency down 11.1x on GH200. |
 | 2026-06 | [OneReason Technical Report](https://arxiv.org/abs/2606.06260) | Kuaishou | one-model | Adds reasoning to OneRec-style models through item-token pre-training, a chain-of-thought SFT format and staged RL. |
 | 2026-04 | [MTServe: Efficient Serving for Generative Recommendation Models with Hierarchical Caches](https://arxiv.org/abs/2604.22881) | Meituan, NVIDIA | training-serving | Hierarchical GPU and host-memory KV cache for serving generative recommenders; over 3.5x faster than recomputation with a hit ratio above 98%. |
 | 2026-03 | [HierarchicalKV: A GPU Hash Table with Cache Semantics for Continuous Online Embedding Storage](https://arxiv.org/abs/2603.17168) | NVIDIA | training-serving | The GPU embedding store behind NVIDIA's DynamicEmb for large GR models; up to 3.9 billion key-value lookups per second on an H100 NVL. |
-| 2026-02 | [End-to-End Semantic ID Generation for Generative Advertisement Recommendation](https://arxiv.org/abs/2602.10445) | unknown | tokenization | UniSID learns ad embeddings and Semantic IDs jointly from raw ad data. |
+| 2026-02 | [End-to-End Semantic ID Generation for Generative Advertisement Recommendation](https://arxiv.org/abs/2602.10445) | Tencent | tokenization | UniSID learns ad embeddings and Semantic IDs jointly from raw ad data. |
 | 2025-12 | [OpenOneRec Technical Report](https://arxiv.org/abs/2512.24762) | Kuaishou | one-model | Open training pipeline, the RecIF-Bench benchmark and 1.7B and 8B OneRec foundation models. |
 <!-- END:papers -->
 
@@ -225,7 +240,11 @@
 <!-- BEGIN:foundations -->
 | 时间 | 工作 | 机构 | 环节 | 意义 |
 |---|---|---|---|---|
-| 2024-09 | [HLLM: Enhancing Sequential Recommendations via Hierarchical Large Language Models for Item and User Modeling](https://arxiv.org/abs/2409.12740) | ByteDance | retrieval | One LLM encodes item text, a second models the user sequence; online A/B gains reported without figures. |
+| 2024-11 | [KuaiFormer](https://arxiv.org/abs/2411.10057) | Kuaishou | retrieval | No figure in abstract; reports higher average daily usage time |
+| 2024-11 | [LEADRE](https://arxiv.org/abs/2411.13789) | Tencent | retrieval | GMV +1.57% and +1.17% for served users |
+| 2024-09 | [HLLM](https://arxiv.org/abs/2409.12740) | ByteDance | ranking | No figure in abstract |
+| 2024-05 | [LEARN](https://arxiv.org/abs/2405.03988) | Kuaishou | ranking | No figure in abstract |
+| 2024-05 | [LLM Interest Exploration](https://arxiv.org/abs/2405.16363) | Google | retrieval | No figure in abstract |
 | 2024-05 | [Learnable Item Tokenization for Generative Recommendation (LETTER)](https://arxiv.org/abs/2405.07314) | Academic | tokenization | Learnable tokenizer that adds collaborative signals and code diversity to Semantic IDs. |
 | 2024-02 | [HSTU](https://arxiv.org/abs/2402.17152) | Meta | ranking | Online A/B +12.4% (1.5T-parameter model); up to +65.8% NDCG offline |
 | 2023-05 | [Recommender Systems with Generative Retrieval (TIGER)](https://arxiv.org/abs/2305.05065) | Google | tokenization | RQ-VAE Semantic IDs plus a seq2seq model that decodes the next item's ID. |
@@ -257,7 +276,7 @@
 
 - **上线以作者的说法为准。** 只有摘要里写了线上 A/B 测试或生产流量，才放进“已上线系统”。本列表不做独立核实。
 - **数字取自原文。** 收益照抄所附论文的摘要。摘要没给数字的，条目会写 “No figure in abstract”。
-- **公司名取自论文。** 论文没写公司的，标为 `unknown`。
+- **公司名取自论文。** 看摘要、标题或首页的作者单位。
 - **数据只维护一份。** 所有条目都在 [`data/`](data) 下。[`scripts/render_readme.py`](scripts/render_readme.py) 生成上面的表格，[`scripts/build_site.py`](scripts/build_site.py) 生成网站。README 和数据对不上时 CI 会报错，每周还会自动更新 Stars 并检查链接。
 
 ## 参与贡献

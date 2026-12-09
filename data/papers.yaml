@@ -1,7 +1,7 @@
 # Papers that are not industrial tech reports. stage: tokenization|retrieval|pre-ranking|ranking|re-ranking|one-model|training-serving
 - title: 'GRACE: Generative Recommender Acceleration Engine for Real-Time Ads Retrieval'
   url: https://arxiv.org/abs/2608.00938
-  org: unknown
+  org: Meta
   date: 2026-08
   venue: arXiv
   stage: training-serving
@@ -33,7 +33,7 @@
   limit: Embedding infrastructure, not a GR model.
 - title: End-to-End Semantic ID Generation for Generative Advertisement Recommendation
   url: https://arxiv.org/abs/2602.10445
-  org: unknown
+  org: Tencent
   date: 2026-02
   venue: arXiv
   stage: tokenization
@@ -47,14 +47,6 @@
   stage: one-model
   note: Open training pipeline, the RecIF-Bench benchmark and 1.7B and 8B OneRec foundation models.
   limit: Offline results only; no deployment claim.
-- title: 'HLLM: Enhancing Sequential Recommendations via Hierarchical Large Language Models for Item and User Modeling'
-  url: https://arxiv.org/abs/2409.12740
-  org: ByteDance
-  date: 2024-09
-  venue: arXiv
-  stage: retrieval
-  note: One LLM encodes item text, a second models the user sequence; online A/B gains reported without figures.
-  limit: No online figures in the abstract.
 - title: Learnable Item Tokenization for Generative Recommendation (LETTER)
   url: https://arxiv.org/abs/2405.07314
   org: Academic

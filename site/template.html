@@ -60,7 +60,7 @@ h2{font-size:24px;margin:0 0 6px;letter-spacing:-.01em}
 .pill.new{background:var(--good);color:#fff;font-weight:600}.pill.old{background:var(--chip);color:var(--muted);font-style:italic}
 .more{margin-top:14px;text-align:center}.more .tab{padding:7px 16px}
 .tl text{fill:var(--muted);font-size:12px}.tl .lab{fill:var(--fg);font-size:12px;font-weight:600}
-.tl line{stroke:var(--line)}.tl circle{fill:var(--accent)}
+.tl line{stroke:var(--line)}.tl line.row{stroke-dasharray:2 4;opacity:.6}.tl .hid{opacity:0}.tl a:hover .hid{opacity:1}.tl a:hover text{fill:var(--fg);font-weight:600}.tl svg{width:100%;height:auto;display:block}.tl circle{fill:var(--accent)}
 .tl a:hover circle{fill:var(--good)}
 /* explore */
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
@@ -124,7 +124,7 @@ footer ul{padding-left:18px;margin:8px 0}
 
   <section id="timeline">
     <h2 data-i="tl.title">Who shipped what, when</h2>
-    <p class="sub" data-i="tl.sub">Deployed systems by company and first public date. Click a dot to open the report.</p>
+    <p class="sub" data-i="tl.sub">Deployed systems by company and first public date, filtered by the scenario picked above. Hover a dot for its gain and click to open the report.</p>
     <div class="tl" id="tl"></div>
   </section>
 
@@ -167,7 +167,7 @@ const I18N={
   "hero.title":"Generative recommendation, as it ships.","hero.lead":"Generative recommendation, search and ads in production, with the reports, papers, articles, datasets and code behind them. The focus is 2025 to 2026. Each deployed system lists where it runs and the online gain its authors report.",
   "pipe.title":"Where generative models enter the pipeline","pipe.sub":"Each entry is tagged by the stage it changes. Click a stage to see its entries.",
   "dep.title":"Deployed in industry","dep.sub":"Systems whose authors report live traffic, newest first. Gains are quoted from each paper. Metrics differ across companies, so compare within a card, not across cards.",
-  "tl.title":"Who shipped what, when","tl.sub":"Deployed systems by company and first public date. Click a dot to open the report.",
+  "tl.title":"Who shipped what, when","tl.sub":"Deployed systems by company and first public date, filtered by the scenario picked above. Hover a dot for its gain and click to open the report.",
   "ex.title":"Explore everything","ex.sub":"Search across reports, papers, articles, datasets and code. Filters are kept in the URL, so you can share a view.","ex.ph":"Search titles, companies, notes…",
   "ft.how":"How this list is curated","ft.1":"Every number comes from the linked report or paper. If the abstract gives none, the entry says so.","ft.2":"“Deployed” means the authors say the system serves live traffic. The list does not verify it independently.","ft.3":"The site and README are built from the same YAML files, and links and stars are checked weekly.","ft.contrib":"Contribute","ft.add":"Add an entry",
   short:{report:"Report",paper:"Paper",article:"Article",dataset:"Dataset",code:"Code"},report:"Tech reports",paper:"Papers",article:"Articles",dataset:"Datasets",code:"Code",companies:"Companies",all:"All",sc:{rec:"Recommendation",search:"Search",ads:"Advertising"},anySc:"All scenarios",isNew:"New",found:"Foundation",showAll:n=>`Show all ${n}`,showLess:"Show fewer",
@@ -178,7 +178,7 @@ const I18N={
   "hero.title":"生成式推荐，看真正上线的。","hero.lead":"工业界已经上线的生成式推荐、搜索和广告，以及背后的技术报告、论文、文章、数据集和代码。重点收录 2025 到 2026 年的工作，每个已上线系统都写了部署场景和作者报告的线上收益。",
   "pipe.title":"生成式模型改动了链路的哪一环","pipe.sub":"每个条目按它改动的环节打标签，点一个环节看对应条目。",
   "dep.title":"已在工业界上线","dep.sub":"作者报告承接了真实流量的系统，按时间倒序。收益照抄各论文，各家指标不同，跨公司比较意义不大。",
-  "tl.title":"谁在什么时候上线了什么","tl.sub":"已上线系统按公司和首次公开时间排开，点圆点打开报告。",
+  "tl.title":"谁在什么时候上线了什么","tl.sub":"已上线系统按公司和首次公开时间排开，跟着上面选的场景变化。鼠标停在圆点上能看到收益，点一下打开报告。",
   "ex.title":"检索全部条目","ex.sub":"在技术报告、论文、文章、数据集和代码中搜索。筛选条件会写进链接，可以直接分享。","ex.ph":"搜索标题、公司、说明…",
   "ft.how":"收录原则","ft.1":"数字都取自所附报告或论文。摘要没给数字的，条目会写明。","ft.2":"“已上线”以作者的说法为准，本列表不做独立核实。","ft.3":"网站和 README 由同一套 YAML 生成，链接和 Stars 每周检查。","ft.contrib":"参与贡献","ft.add":"添加条目",
   short:{report:"报告",paper:"论文",article:"文章",dataset:"数据集",code:"代码"},report:"技术报告",paper:"论文",article:"文章",dataset:"数据集",code:"代码",companies:"公司",all:"全部",sc:{rec:"推荐",search:"搜索",ads:"广告"},anySc:"全部场景",isNew:"新",found:"奠基工作",showAll:n=>`展开全部 ${n} 个`,showLess:"收起",
@@ -212,7 +212,7 @@ function pipe(){
 function reports(){
   const all=E.filter(e=>e.type=="report").sort((a,b)=>b.date.localeCompare(a.date));
   $("#sc").innerHTML=["","rec","search","ads"].map(k=>{const n=k?all.filter(e=>e.scenario==k).length:all.length;return `<button class="tab ${dsc==k?"on":""}" data-k="${k}">${k?T("sc")[k]:T("all")} <small>${n}</small></button>`}).join("");
-  document.querySelectorAll("#sc .tab").forEach(b=>b.onclick=()=>{dsc=b.dataset.k;dall=false;reports()});
+  document.querySelectorAll("#sc .tab").forEach(b=>b.onclick=()=>{dsc=b.dataset.k;dall=false;reports();timeline()});
   const r=all.filter(e=>!dsc||e.scenario==dsc),LIM=12,shown=dall?r:r.slice(0,LIM);
   $("#reports").innerHTML=shown.map(e=>`<article class="card">
     <div class="row"><span class="pill org">${esc(e.org)}</span>${e.scenario?`<span class="pill">${esc(T("sc")[e.scenario]||e.scenario)}</span>`:""}<span class="pill">${esc(T("st")[e.stage]?.[0]||e.stage)}</span><span class="pill">${esc(e.date)}</span>${badge(e)}</div>
@@ -224,15 +224,20 @@ function reports(){
   if(r.length>LIM)$("#morebtn").onclick=()=>{dall=!dall;reports();if(!dall)$("#deployed").scrollIntoView()};
 }
 function timeline(){
-  const r=E.filter(e=>e.type=="report");if(!r.length)return;
+  const r=E.filter(e=>e.type=="report"&&(!dsc||e.scenario==dsc)).sort((a,b)=>a.date.localeCompare(b.date));if(!r.length){$("#tl").innerHTML="";return}
   const m=d=>{const[y,mo]=d.split("-").map(Number);return y*12+mo-1};
-  const orgs=[...new Set(r.sort((a,b)=>a.date.localeCompare(b.date)).map(e=>e.org))];
-  const lo=m(r[0].date)-1,hi=Math.max(...r.map(e=>m(e.date)))+2;
-  const L=110,W=Math.max(720,(hi-lo)*34+L+20),RH=46,H=orgs.length*RH+40,x=d=>L+(m(d)-lo)/(hi-lo)*(W-L-20);
-  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="timeline">`;
-  for(let k=lo;k<=hi;k++){const y=Math.floor(k/12),mo=k%12;if(mo%3==0){const X=L+(k-lo)/(hi-lo)*(W-L-20);s+=`<line x1="${X}" y1="10" x2="${X}" y2="${H-24}"/><text x="${X}" y="${H-8}" text-anchor="middle">${y}-${String(mo+1).padStart(2,"0")}</text>`}}
-  orgs.forEach((o,i)=>{const Y=28+i*RH;s+=`<text class="lab" x="8" y="${Y+4}">${esc(o)}</text>`;
-    const items=r.filter(e=>e.org==o);items.forEach((e,j)=>{const X=x(e.date);s+=`<a href="${esc(e.url)}"><title>${esc(e.title)} · ${esc(e.date)} · ${esc(e.gain)}</title><circle cx="${X}" cy="${Y}" r="7"/><text x="${X}" y="${Y-(j%2?-20:12)}" text-anchor="middle">${esc(e.title)}</text></a>`})});
+  const orgs=[...new Set(r.map(e=>e.org))];
+  const lo=Math.floor(m(r[0].date)/3)*3-1,hi=Math.ceil((Math.max(...r.map(e=>m(e.date)))+2)/3)*3;
+  const W=1100,L=130,R=24,RH=40,TOP=14,H=TOP+orgs.length*RH+28,x=d=>L+(m(d)-lo)/(hi-lo)*(W-L-R),cw=6.6;
+  let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMinYMin meet" role="img" aria-label="timeline">`;
+  for(let k=lo;k<=hi;k++){if(k%3)continue;const X=L+(k-lo)/(hi-lo)*(W-L-R),y=Math.floor(k/12),mo=k%12;s+=`<line x1="${X}" y1="${TOP-6}" x2="${X}" y2="${H-24}"/><text x="${X}" y="${H-8}" text-anchor="middle">${y}-${String(mo+1).padStart(2,"0")}</text>`}
+  orgs.forEach((o,i)=>{const Y=TOP+i*RH+RH/2;s+=`<line class="row" x1="${L}" y1="${Y}" x2="${W-R}" y2="${Y}"/><text class="lab" x="8" y="${Y+4}">${esc(o)}</text>`;
+    const lanes=[[-11,-1e9],[19,-1e9]];
+    r.filter(e=>e.org==o).forEach(e=>{const X=x(e.date),w=e.title.length*cw,a=X-w/2,b=X+w/2;
+      const li=lanes.findIndex(l=>a>l[1]+6);let lab="";
+      if(li>=0){lanes[li][1]=b;lab=`<text x="${X}" y="${Y+lanes[li][0]}" text-anchor="middle">${esc(e.title)}</text>`}
+      else lab=`<text class="hid" x="${X}" y="${Y-11}" text-anchor="middle">${esc(e.title)}</text>`;
+      s+=`<a href="${esc(e.url)}"><title>${esc(e.title)} · ${esc(e.date)} · ${esc(e.gain)}</title><circle cx="${X}" cy="${Y}" r="6"/>${lab}</a>`})});
   $("#tl").innerHTML=s+"</svg>";
 }
 function controls(){

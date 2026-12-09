@@ -57,7 +57,7 @@
 - system: GRP v0.1
   title: GRP v0.1 Technical Report
   url: https://arxiv.org/abs/2609.36688
-  org: unknown
+  org: Snap
   date: 2026-09
   scenario: rec
   stage: one-model
@@ -68,7 +68,7 @@
 - system: OneTrans-V2
   title: 'OneTrans-V2: Unifying Retrieval, Pre-rank, and Fine-rank with One Transformer in Industrial Recommender'
   url: https://arxiv.org/abs/2609.28589
-  org: unknown
+  org: ByteDance
   date: 2026-09
   scenario: rec
   stage: one-model
@@ -494,6 +494,39 @@
   gain: Active days +0.3%, in-app usage duration +1.08%; MFU 4.5% to 45%
   code: null
   checked: 2026-12-08
+- system: PinFM
+  title: 'PinFM: Foundation Model for User Activity Sequences at a Billion-scale Visual Discovery Platform'
+  url: https://arxiv.org/abs/2507.12704
+  org: Pinterest
+  date: 2025-07
+  scenario: rec
+  stage: ranking
+  online: Pinterest, more than half a billion users
+  gain: Engagement with new items +20%
+  code: null
+  checked: '2026-12-09'
+- system: ARGUS
+  title: Scaling Recommender Transformers to One Billion Parameters
+  url: https://arxiv.org/abs/2507.15994
+  org: Yandex
+  date: 2025-07
+  scenario: rec
+  stage: ranking
+  online: Large-scale music platform
+  gain: Total listening time +2.26%, likelihood of likes +6.37%
+  code: null
+  checked: '2026-12-09'
+- system: GenCTR (JD)
+  title: Generative Click-through Rate Prediction with Applications to Search Advertising
+  url: https://arxiv.org/abs/2507.11246
+  org: JD
+  date: 2025-07
+  scenario: ads
+  stage: ranking
+  online: In production on a large e-commerce platform's search ads
+  gain: No figure in abstract
+  code: null
+  checked: '2026-12-09'
 - system: OneRec
   title: OneRec Technical Report
   url: https://arxiv.org/abs/2506.13695
@@ -516,6 +549,17 @@
   gain: CTR +2.01%, orders +2.04%, revenue +1.69%
   code: null
   checked: 2026-12-08
+- system: GPSD
+  title: Scaling Transformers for Discriminative Recommendation via Generative Pretraining
+  url: https://arxiv.org/abs/2506.03699
+  org: Alibaba
+  date: 2025-06
+  scenario: rec
+  stage: ranking
+  online: Online A/B tests
+  gain: No figure in abstract
+  code: null
+  checked: '2026-12-09'
 - system: MTGR
   title: 'MTGR: Industrial-Scale Generative Recommendation Framework in Meituan'
   url: https://arxiv.org/abs/2505.18654
@@ -527,6 +571,182 @@
   gain: Largest offline and online gain in nearly two years (no figure in abstract); 65x FLOPs per sample vs. DLRM
   code: null
   checked: 2026-12-08
+- system: SORT-Gen
+  title: A Generative Re-ranking Model for List-level Multi-objective Optimization at Taobao
+  url: https://arxiv.org/abs/2505.07197
+  org: Taobao
+  date: 2025-05
+  scenario: rec
+  stage: re-ranking
+  online: Multiple scenarios of the Taobao app
+  gain: CLCK +4.13%, GMV +8.10% (Baiyibutie)
+  code: null
+  checked: '2026-12-09'
+- system: GenRank
+  title: Towards Large-scale Generative Ranking
+  url: https://arxiv.org/abs/2505.04180
+  org: Xiaohongshu
+  date: 2025-05
+  scenario: rec
+  stage: ranking
+  online: Online A/B tests on the Xiaohongshu Explore feed
+  gain: No figure in abstract; reports better user satisfaction
+  code: null
+  checked: '2026-12-09'
+- system: LONGER
+  title: 'LONGER: Scaling Up Long Sequence Modeling in Industrial Recommenders'
+  url: https://arxiv.org/abs/2505.04421
+  org: ByteDance
+  date: 2025-05
+  scenario: rec
+  stage: ranking
+  online: Fully deployed in more than 10 ByteDance scenarios
+  gain: No figure in abstract
+  code: null
+  checked: '2026-12-09'
+- system: PinRec
+  title: 'PinRec: Unified Generative Retrieval for Pinterest Recommender Systems'
+  url: https://arxiv.org/abs/2504.10507
+  org: Pinterest
+  date: 2025-04
+  scenario: rec
+  stage: retrieval
+  online: Built and deployed at Pinterest scale
+  gain: Search saves +4%
+  code: null
+  checked: '2026-12-09'
+- system: RARE
+  title: Real-time Ad retrieval via LLM-generative Commercial Intention for Sponsored Search Advertising
+  url: https://arxiv.org/abs/2504.01304
+  org: Tencent
+  date: 2025-04
+  scenario: ads
+  stage: retrieval
+  online: Real-world online sponsored search system
+  gain: Consumption +5.04%, GMV +6.37%, CTR +1.28%, shallow conversions +5.29%
+  code: null
+  checked: '2026-12-09'
+- system: GRAM
+  title: 'Generative Retrieval and Alignment Model: A New Paradigm for E-commerce Retrieval'
+  url: https://arxiv.org/abs/2504.01403
+  org: JD
+  date: 2025-04
+  scenario: search
+  stage: retrieval
+  online: Online A/B tests in e-commerce search
+  gain: No figure in abstract
+  code: null
+  checked: '2026-12-09'
+- system: COBRA
+  title: 'Sparse Meets Dense: Unified Generative Recommendations with Cascaded Sparse-Dense Representations'
+  url: https://arxiv.org/abs/2503.02453
+  org: Baidu
+  date: 2025-03
+  scenario: ads
+  stage: retrieval
+  online: Online A/B tests on an advertising platform with over 200 million daily users
+  gain: No figure in abstract
+  code: null
+  checked: '2026-12-09'
+- system: OneRec (v1)
+  title: 'OneRec: Unifying Retrieve and Rank with Generative Recommender and Iterative Preference Alignment'
+  url: https://arxiv.org/abs/2502.18965
+  org: Kuaishou
+  date: 2025-02
+  scenario: rec
+  stage: one-model
+  online: Main scene of Kuaishou
+  gain: Watch time +1.6%
+  code: null
+  checked: '2026-12-09'
+- system: URM
+  title: Large Language Model as Universal Retriever in Industrial-Scale Recommender System
+  url: https://arxiv.org/abs/2502.03041
+  org: Alibaba
+  date: 2025-02
+  scenario: ads
+  stage: retrieval
+  online: Online advertising platform
+  gain: Core online advertising metric +3%
+  code: null
+  checked: '2026-12-09'
+- system: LUM
+  title: Unlocking Scaling Law in Industrial Recommendation Systems with a Three-step Paradigm based Large User Model
+  url: https://arxiv.org/abs/2502.08309
+  org: Alibaba
+  date: 2025-02
+  scenario: rec
+  stage: ranking
+  online: Deployed in an industrial application with A/B tests
+  gain: No figure in abstract
+  code: null
+  checked: '2026-12-09'
+- system: Climber
+  title: 'Climber: Toward Efficient Scaling Laws for Large Recommendation Models'
+  url: https://arxiv.org/abs/2502.09888
+  org: NetEase Cloud Music
+  date: 2025-02
+  scenario: rec
+  stage: ranking
+  online: Deployed on NetEase Cloud Music
+  gain: Overall lift +12.19%
+  code: null
+  checked: '2026-12-09'
+- system: KuaiFormer
+  title: 'KuaiFormer: Transformer-Based Retrieval at Kuaishou'
+  url: https://arxiv.org/abs/2411.10057
+  org: Kuaishou
+  date: 2024-11
+  scenario: rec
+  stage: retrieval
+  online: Kuaishou short-video recommendation since May 2024
+  gain: No figure in abstract; reports higher average daily usage time
+  code: null
+  checked: '2026-12-09'
+- system: LEADRE
+  title: 'LEADRE: Multi-Faceted Knowledge Enhanced LLM Empowered Display Advertisement Recommender System'
+  url: https://arxiv.org/abs/2411.13789
+  org: Tencent
+  date: 2024-11
+  scenario: ads
+  stage: retrieval
+  online: WeChat Channels and Moments ads
+  gain: GMV +1.57% and +1.17% for served users
+  code: null
+  checked: '2026-12-09'
+- system: HLLM
+  title: 'HLLM: Enhancing Sequential Recommendations via Hierarchical Large Language Models for Item and User Modeling'
+  url: https://arxiv.org/abs/2409.12740
+  org: ByteDance
+  date: 2024-09
+  scenario: rec
+  stage: ranking
+  online: Online A/B tests
+  gain: No figure in abstract
+  code: https://github.com/bytedance/HLLM
+  checked: '2026-12-09'
+- system: LEARN
+  title: 'LEARN: Knowledge Adaptation from Large Language Model to Recommendation for Practical Industrial Application'
+  url: https://arxiv.org/abs/2405.03988
+  org: Kuaishou
+  date: 2024-05
+  scenario: rec
+  stage: ranking
+  online: Online A/B tests at Kuaishou
+  gain: No figure in abstract
+  code: null
+  checked: '2026-12-09'
+- system: LLM Interest Exploration
+  title: LLMs for User Interest Exploration in Large-scale Recommendation Systems
+  url: https://arxiv.org/abs/2405.16363
+  org: Google
+  date: 2024-05
+  scenario: rec
+  stage: retrieval
+  online: Live experiments on a platform serving billions of users
+  gain: No figure in abstract
+  code: null
+  checked: '2026-12-09'
 - system: HSTU
   title: 'Actions Speak Louder than Words: Trillion-Parameter Sequential Transducers for Generative Recommendations'
   url: https://arxiv.org/abs/2402.17152
