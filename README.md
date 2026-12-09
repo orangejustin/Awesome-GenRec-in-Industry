@@ -1,6 +1,11 @@
 <div align="center">
 
-<a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/"><img src="assets/logo.svg" width="112" alt="Logo: a ranked list being written out line by line, on a violet tile"></a>
+<a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+  <img src="assets/logo.svg" width="112" alt="Logo: a ranked list being written out line by line, on a soft lavender-gray tile">
+</picture>
+</a>
 
 # Awesome GenRec in Industry
 
@@ -11,7 +16,7 @@ See who shipped which model, where it sits in the pipeline, and what it changed 
 Gains are quoted from each source and are not comparable across companies.
 
 <!-- BEGIN:badges -->
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Website](https://img.shields.io/badge/website-live-111111?style=flat)](https://orangejustin.github.io/Awesome-GenRec-in-Industry/) [![CI](https://github.com/orangejustin/Awesome-GenRec-in-Industry/actions/workflows/ci.yml/badge.svg)](https://github.com/orangejustin/Awesome-GenRec-in-Industry/actions/workflows/ci.yml) [![Stars](https://img.shields.io/github/stars/orangejustin/Awesome-GenRec-in-Industry?style=flat&color=111111)](https://github.com/orangejustin/Awesome-GenRec-in-Industry/stargazers) [![License](https://img.shields.io/badge/license-MIT-111111?style=flat)](LICENSE)<br>
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Website](https://img.shields.io/badge/website-live-525789?style=flat&labelColor=625e56)](https://orangejustin.github.io/Awesome-GenRec-in-Industry/) [![CI](https://github.com/orangejustin/Awesome-GenRec-in-Industry/actions/workflows/ci.yml/badge.svg)](https://github.com/orangejustin/Awesome-GenRec-in-Industry/actions/workflows/ci.yml) [![Stars](https://img.shields.io/github/stars/orangejustin/Awesome-GenRec-in-Industry?style=flat&color=525789&labelColor=625e56)](https://github.com/orangejustin/Awesome-GenRec-in-Industry/stargazers) [![License](https://img.shields.io/badge/license-MIT-525789?style=flat&labelColor=625e56)](LICENSE)<br>
 <sub>72 deployed systems · 19 companies · 8 papers · 20 articles · 13 datasets · 27 code repos · newest entry 2026-12 · <a href="#how-entries-are-chosen">how entries are chosen</a></sub>
 <!-- END:badges -->
 

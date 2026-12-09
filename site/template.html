@@ -16,8 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://orangejustin.github.io/Awesome-GenRec-in-Industry/social-preview.png">
 <style>
-:root{--bg:#fbfbfd;--fg:#14151a;--muted:#5d6170;--line:#e4e5ea;--card:#fff;--accent:#4f46e5;--accent-soft:#eef0ff;--good:#0f7b4f;--good-soft:#e7f6ee;--chip:#f1f2f6;--shadow:0 1px 2px rgba(16,18,27,.04),0 4px 16px rgba(16,18,27,.05)}
-[data-theme=dark]{--bg:#0e0f13;--fg:#e8e9ee;--muted:#9a9eae;--line:#262833;--card:#16171d;--accent:#8b86ff;--accent-soft:#1e1d3a;--good:#4ad295;--good-soft:#11291f;--chip:#1f2029;--shadow:none}
+:root{color-scheme:light;--bg:#f7f5f0;--fg:#1f1e1b;--muted:#625e56;--line:#e3dfd5;--card:#fcfbf8;--accent:#525789;--accent-soft:#ebeaf3;--good:#46664b;--good-soft:#e6ece2;--chip:#efece5;--on:#fff;--glow:#b9b6d8;--mark:#f1e4ac;--shadow:0 1px 2px rgba(40,36,28,.04),0 6px 18px rgba(40,36,28,.04)}
+[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--fg:#ebe8e1;--muted:#a7a296;--line:#34322d;--card:#232220;--accent:#adb0d8;--accent-soft:#2c2d38;--good:#a3c19c;--good-soft:#273024;--chip:#2c2b27;--on:#1b1a18;--glow:#4a4b66;--mark:#5c5124;--shadow:none}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
@@ -28,25 +28,24 @@ header.top .wrap{display:flex;align-items:center;gap:18px;height:56px}
 .brand img{width:24px;height:24px;border-radius:7px;display:block}
 nav.links{display:flex;gap:16px;margin-left:8px}nav.links a{color:var(--muted);font-size:14px}
 .sp{flex:1}
-.btn{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
 .btn:hover{border-color:var(--accent)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
 .hero{position:relative;isolation:isolate;text-align:center;padding:64px 0 34px;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(640px 320px at 50% 130px,color-mix(in srgb,#7c3aed 20%,transparent),transparent 72%),radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--muted) 22%,transparent) 1px,transparent 0) 0 0/22px 22px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
-.hero .logo{width:112px;height:112px;border-radius:26px;display:block;margin:0 auto 22px;box-shadow:0 18px 48px -14px rgba(124,58,237,.6)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(640px 320px at 50% 130px,color-mix(in srgb,var(--glow) 38%,transparent),transparent 72%),radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--muted) 14%,transparent) 1px,transparent 0) 0 0/22px 22px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+[data-theme=dark] .lg-l,:root:not([data-theme=dark]) .lg-d{display:none!important}
+.hero .logo{width:112px;height:112px;border-radius:26px;display:block;margin:0 auto 22px;box-shadow:0 14px 36px -16px rgba(60,58,96,.35)}
 .news{display:inline-flex;align-items:center;gap:8px;max-width:100%;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 14px 4px 4px;font-size:13px;color:var(--muted);margin:0 0 18px;box-shadow:var(--shadow)}
 .news[hidden]{display:none}
 .news:hover{border-color:var(--accent);text-decoration:none}
-.news b{flex:none;background:var(--good);color:#fff;border-radius:999px;padding:2px 9px;font-size:12px}
-[data-theme=dark] .news b{color:#0e0f13}
+.news b{flex:none;background:var(--good);color:var(--on);border-radius:999px;padding:2px 9px;font-size:12px}
 .news span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .news i{flex:none;font-style:normal}
-.hero h1{font-size:clamp(36px,6.4vw,62px);font-weight:800;line-height:1.06;letter-spacing:-.035em;margin:0 0 12px;background:linear-gradient(92deg,#6366f1,#7c3aed 50%,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
-[data-theme=dark] .hero h1{background-image:linear-gradient(92deg,#a5b4fc,#c4b5fd 50%,#f472b6)}
+.hero h1{font-size:clamp(36px,6.4vw,62px);font-weight:800;line-height:1.06;letter-spacing:-.035em;margin:0 0 12px;color:var(--fg)}
 .hero .tagline{font-size:clamp(19px,2.6vw,25px);font-weight:700;letter-spacing:-.01em;margin:0 0 12px}
 .hero p.lead{font-size:17px;color:var(--muted);max-width:660px;margin:0 auto 26px}
 .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.btn.lg{padding:10px 18px;font-size:15px;font-weight:600;border-radius:10px;text-decoration:none}
+.btn.lg{padding:10px 20px;font-size:15px;font-weight:600;border-radius:999px;text-decoration:none}
 .btn.lg:hover{text-decoration:none}
 .hero .stats{text-align:left;margin-top:40px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:26px 0 8px}
@@ -79,7 +78,7 @@ h2{font-size:24px;margin:0 0 6px;letter-spacing:-.01em}
 /* timeline */
 .tl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto}
 .tl svg{display:block;min-width:720px}
-.pill.new{background:var(--good);color:#fff;font-weight:600}.pill.old{background:var(--chip);color:var(--muted);font-style:italic}
+.pill.new{background:var(--good);color:var(--on);font-weight:600}.pill.old{background:var(--chip);color:var(--muted);font-style:italic}
 .more{margin-top:14px;text-align:center}.more .tab{padding:7px 16px}
 .tl text{fill:var(--muted);font-size:12px}.tl .lab{fill:var(--fg);font-size:12px;font-weight:600}
 .tl line{stroke:var(--line)}.tl line.row{stroke-dasharray:2 4;opacity:.6}.tl .hid{opacity:0}.tl a:hover .hid{opacity:1}.tl a:hover text{fill:var(--fg);font-weight:600}.tl svg{width:100%;height:auto;display:block}.tl circle{fill:var(--accent)}
@@ -103,8 +102,7 @@ select{padding:9px 10px;border-radius:10px;border:1px solid var(--line);backgrou
 .type{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;padding:3px 8px;border-radius:6px;text-align:center;background:var(--chip);color:var(--muted)}
 .type.report{background:var(--good-soft);color:var(--good)}.type.paper{background:var(--accent-soft);color:var(--accent)}
 .empty{padding:28px;text-align:center;color:var(--muted)}
-mark{background:#ffe58a;color:inherit;border-radius:2px}
-[data-theme=dark] mark{background:#6b5a00}
+mark{background:var(--mark);color:var(--fg);border-radius:2px}
 .count{color:var(--muted);font-size:13px;margin:-4px 0 10px}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:30px 0 50px;color:var(--muted);font-size:14px}
 footer .cols{display:grid;grid-template-columns:2fr 1fr;gap:30px}
@@ -114,7 +112,7 @@ footer ul{padding-left:18px;margin:8px 0}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#"><img src="logo.svg" alt="">GenRec in Industry</a>
+  <a class="brand" href="#"><img class="lg-l" src="logo.svg" alt=""><img class="lg-d" src="logo-dark.svg" alt="">GenRec in Industry</a>
   <nav class="links"><a href="#pipeline" data-i="nav.pipeline">Pipeline</a><a href="#deployed" data-i="nav.deployed">Deployed</a><a href="#timeline" data-i="nav.timeline">Timeline</a><a href="#explore" data-i="nav.explore">Explore</a></nav>
   <span class="sp"></span>
   <button class="btn" id="lang" title="Language">中文</button>
@@ -123,7 +121,7 @@ footer ul{padding-left:18px;margin:8px 0}
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <img class="logo" src="logo.svg" width="112" height="112" alt="Awesome GenRec in Industry logo">
+  <img class="logo lg-l" src="logo.svg" width="112" height="112" alt="Awesome GenRec in Industry logo"><img class="logo lg-d" src="logo-dark.svg" width="112" height="112" alt="Awesome GenRec in Industry logo">
   <a class="news" id="news" href="#deployed" hidden></a>
   <h1>Awesome GenRec in Industry</h1>
   <p class="tagline" data-i="hero.tagline">Generative recommendation, as it ships.</p>
