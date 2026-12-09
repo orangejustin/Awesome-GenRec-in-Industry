@@ -2,8 +2,8 @@
   <a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/"><img src="assets/logo.svg" width="128" height="128" alt="Awesome GenRec in Industry logo"></a>
   <h1>Awesome GenRec in Industry</h1>
   <h3>Generative recommendation, as it ships.</h3>
-  <p><b>Recommendation, search and ads systems whose authors report results on live traffic. Every number is quoted from its source.</b><br>
-  Related papers, engineering articles, datasets and code are listed too.</p>
+  <p><b>Recommendation, search and ads systems whose authors report results on live traffic.</b><br>
+  Every number is quoted from its source. Related papers, engineering articles, datasets and code are listed too.</p>
 <!-- BEGIN:badges -->
   <p>
     <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>

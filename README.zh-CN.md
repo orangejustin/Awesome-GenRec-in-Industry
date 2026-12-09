@@ -2,8 +2,8 @@
   <a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/"><img src="assets/logo.svg" width="128" height="128" alt="Awesome GenRec in Industry logo"></a>
   <h1>Awesome GenRec in Industry</h1>
   <h3>生成式推荐，看真正上线的。</h3>
-  <p><b>收录已经在线上跑起来的推荐、搜索和广告系统，以作者的报告为准，数字都取自原文。</b><br>
-  另附相关的论文、工程文章、数据集和代码。</p>
+  <p><b>收录已经在线上跑起来的推荐、搜索和广告系统，以作者的报告为准。</b><br>
+  数字都取自原文，另附相关的论文、工程文章、数据集和代码。</p>
 <!-- BEGIN:badges -->
   <p>
     <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
