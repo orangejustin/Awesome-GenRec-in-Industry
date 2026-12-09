@@ -52,7 +52,7 @@ nav.links{display:flex;gap:16px;margin-left:8px}nav.links a{color:var(--muted);f
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:26px 0 8px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);cursor:pointer}
 .stat b{display:block;font-size:26px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:13px}
-section{padding:34px 0}
+section{padding:34px 0;scroll-margin-top:56px}
 h2{font-size:24px;margin:0 0 6px;letter-spacing:-.01em}
 .sub{color:var(--muted);margin:0 0 20px;max-width:780px}
 /* pipeline */
@@ -127,7 +127,7 @@ footer ul{padding-left:18px;margin:8px 0}
   <a class="news" id="news" href="#deployed" hidden></a>
   <h1>Awesome GenRec in Industry</h1>
   <p class="tagline" data-i="hero.tagline">Generative recommendation, as it ships.</p>
-  <p class="lead" data-i="hero.lead">Recommendation, search and ads systems whose authors report results on live traffic, with every number quoted from its source. Related papers, articles, datasets and code are listed too. The focus is 2025 to 2026.</p>
+  <p class="lead" data-i="hero.lead">Recommendation, search and ads systems running on live traffic at Kuaishou, ByteDance, Meta, Tencent, Taobao, Google and others. See who shipped which model, where it sits in the pipeline, and what it changed online. Gains are quoted from each source and are not comparable across companies. The focus is 2025 to 2026.</p>
   <div class="cta">
     <a class="btn primary lg" href="#deployed" data-i="cta.browse">Browse deployed systems</a>
     <a class="btn lg" href="https://github.com/orangejustin/Awesome-GenRec-in-Industry/blob/main/CONTRIBUTING.md" data-i="cta.add">Add an entry</a>
@@ -146,7 +146,7 @@ footer ul{padding-left:18px;margin:8px 0}
 
   <section id="deployed">
     <h2 data-i="dep.title">Deployed in industry</h2>
-    <p class="sub" data-i="dep.sub">Systems whose authors report live traffic, newest first. Gains are quoted from each paper. Metrics differ across companies, so compare within a card, not across cards.</p>
+    <p class="sub" data-i="dep.sub">Systems whose authors report live traffic, newest first. Gains are quoted from each paper. Read each gain against that paper's own baseline; figures on different cards are not comparable.</p>
     <div class="tabs" id="sc"></div>
     <div class="grid" id="reports"></div>
     <div class="more" id="more"></div>
@@ -176,7 +176,7 @@ footer ul{padding-left:18px;margin:8px 0}
 
 <footer><div class="wrap cols">
   <div>
-    <b data-i="ft.how">How this list is curated</b>
+    <b data-i="ft.how">How entries are chosen</b>
     <ul>
       <li data-i="ft.1">Every number comes from the linked report or paper. If the abstract gives none, the entry says so.</li>
       <li data-i="ft.2">“Deployed” means the authors say the system serves live traffic. The list does not verify it independently.</li>
@@ -194,26 +194,26 @@ footer ul{padding-left:18px;margin:8px 0}
 const DATA=/*__DATA__*/null;
 const I18N={
  en:{"nav.pipeline":"Pipeline","nav.deployed":"Deployed","nav.timeline":"Timeline","nav.explore":"Explore","nav.star":"★ GitHub",
-  "hero.tagline":"Generative recommendation, as it ships.","hero.lead":"Recommendation, search and ads systems whose authors report results on live traffic, with every number quoted from its source. Related papers, articles, datasets and code are listed too. The focus is 2025 to 2026.",
-  "cta.browse":"Browse deployed systems","cta.add":"Add an entry",newest_:"Newest",newsLine:(e,sc)=>`${e.title} · ${e.org} · ${sc} · ${e.date}`,
+  "hero.tagline":"Generative recommendation, as it ships.","hero.lead":"Recommendation, search and ads systems running on live traffic at Kuaishou, ByteDance, Meta, Tencent, Taobao, Google and others. See who shipped which model, where it sits in the pipeline, and what it changed online. Gains are quoted from each source and are not comparable across companies. The focus is 2025 to 2026.",
+  "cta.browse":"Browse deployed systems","cta.add":"Add an entry",newest_:"Newest report",newsLine:(e,sc)=>`${e.title} · ${e.org} · ${sc} · ${e.date}`,
   "pipe.title":"Where generative models enter the pipeline","pipe.sub":"Each entry is tagged by the stage it changes. Click a stage to see its entries.",
-  "dep.title":"Deployed in industry","dep.sub":"Systems whose authors report live traffic, newest first. Gains are quoted from each paper. Metrics differ across companies, so compare within a card, not across cards.",
+  "dep.title":"Deployed in industry","dep.sub":"Systems whose authors report live traffic, newest first. Gains are quoted from each paper. Read each gain against that paper's own baseline; figures on different cards are not comparable.",
   "tl.title":"Who shipped what, when","tl.sub":"Deployed systems by company and first public date, filtered by the scenario picked above. Hover a dot for its gain and click to open the report.",
   "ex.title":"Explore everything","ex.sub":"Search across reports, papers, articles, datasets and code. Filters are kept in the URL, so you can share a view.","ex.ph":"Search titles, companies, notes…",
-  "ft.how":"How this list is curated","ft.1":"Every number comes from the linked report or paper. If the abstract gives none, the entry says so.","ft.2":"“Deployed” means the authors say the system serves live traffic. The list does not verify it independently.","ft.3":"The site and README are built from the same YAML files, and links and stars are checked weekly.","ft.contrib":"Contribute","ft.add":"Add an entry",
-  short:{report:"Report",paper:"Paper",article:"Article",dataset:"Dataset",code:"Code"},report:"Tech reports",paper:"Papers",article:"Articles",dataset:"Datasets",code:"Code",companies:"Companies",all:"All",sc:{rec:"Recommendation",search:"Search",ads:"Advertising"},anySc:"All scenarios",isNew:"New",found:"Foundation",showAll:n=>`Show all ${n}`,showLess:"Show fewer",
+  "ft.how":"How entries are chosen","ft.1":"Every number comes from the linked report or paper. If the abstract gives none, the entry says so.","ft.2":"“Deployed” means the authors say the system serves live traffic. The list does not verify it independently.","ft.3":"The site and README are built from the same YAML files, and links and stars are checked weekly.","ft.contrib":"Contribute","ft.add":"Add an entry",
+  short:{report:"Report",paper:"Paper",article:"Article",dataset:"Dataset",code:"Code"},report:"Deployed systems",paper:"Papers",article:"Articles",dataset:"Datasets",code:"Code",companies:"Companies",all:"All",sc:{rec:"Recommendation",search:"Search",ads:"Advertising"},anySc:"All scenarios",isNew:"New",found:"Foundation",showAll:n=>`Show all ${n}`,showLess:"Show fewer",
   anyStage:"All stages",anyOrg:"All companies / sources",newest:"Newest first",oldest:"Oldest first",stars:"Most stars",az:"A to Z",
   results:n=>`${n} result${n==1?"":"s"}`,none:"Nothing matches. Try fewer filters.",online:"Online",code_:"Code",paper_:"Report",official:"official",built:d=>`Built ${d} from data/*.yaml.`,
   st:{tokenization:["Tokenization","Items as tokens: Semantic IDs, RQ-VAE"],retrieval:["Retrieval","Generate candidates instead of looking them up"],"pre-ranking":["Pre-ranking","Cheap scoring of many candidates"],ranking:["Ranking","Sequence-first, scaled models in place of DLRM"],"re-ranking":["Re-ranking","Generate the final list as a whole"],"one-model":["One model","Replace the cascade with one generative model"],"training-serving":["Training & serving","Latency, cost and infra"],search:["Search","Query-driven generative retrieval"],ads:["Ads","Generative models for advertising"]}},
  zh:{"nav.pipeline":"链路","nav.deployed":"已上线","nav.timeline":"时间线","nav.explore":"检索","nav.star":"★ GitHub",
-  "hero.tagline":"生成式推荐，看真正上线的。","hero.lead":"收录已经在线上跑起来的推荐、搜索和广告系统，以作者的报告为准，数字都取自原文。另附相关的论文、文章、数据集和代码，重点覆盖 2025 到 2026 年。",
-  "cta.browse":"看已上线系统","cta.add":"添加条目",newest_:"最新",newsLine:(e,sc)=>`${e.title} · ${e.org} · ${sc} · ${e.date}`,
+  "hero.tagline":"生成式推荐，只看已上线的。","hero.lead":"快手、字节跳动、Meta、腾讯、淘宝、Google 等公司已在线上运行的推荐、搜索和广告系统。看清谁上线了哪个模型、放在链路哪一环、线上带来了什么变化。收益数字都取自原文，各家指标口径不同，不宜跨公司比较。重点覆盖 2025 到 2026 年。",
+  "cta.browse":"看已上线系统","cta.add":"添加条目",newest_:"最新报告",newsLine:(e,sc)=>`${e.title} · ${e.org} · ${sc} · ${e.date}`,
   "pipe.title":"生成式模型改动了链路的哪一环","pipe.sub":"每个条目按它改动的环节打标签，点一个环节看对应条目。",
-  "dep.title":"已在工业界上线","dep.sub":"作者报告承接了真实流量的系统，按时间倒序。收益照抄各论文，各家指标不同，跨公司比较意义不大。",
+  "dep.title":"已在工业界上线","dep.sub":"作者报告承接了真实流量的系统，按时间倒序。收益直接引自各论文，每个数字只对照该论文自己的基线，不同卡片之间不能直接比较。",
   "tl.title":"谁在什么时候上线了什么","tl.sub":"已上线系统按公司和首次公开时间排开，跟着上面选的场景变化。鼠标停在圆点上能看到收益，点一下打开报告。",
   "ex.title":"检索全部条目","ex.sub":"在技术报告、论文、文章、数据集和代码中搜索。筛选条件会写进链接，可以直接分享。","ex.ph":"搜索标题、公司、说明…",
   "ft.how":"收录原则","ft.1":"数字都取自所附报告或论文。摘要没给数字的，条目会写明。","ft.2":"“已上线”以作者的说法为准，本列表不做独立核实。","ft.3":"网站和 README 由同一套 YAML 生成，链接和 Stars 每周检查。","ft.contrib":"参与贡献","ft.add":"添加条目",
-  short:{report:"报告",paper:"论文",article:"文章",dataset:"数据集",code:"代码"},report:"技术报告",paper:"论文",article:"文章",dataset:"数据集",code:"代码",companies:"公司",all:"全部",sc:{rec:"推荐",search:"搜索",ads:"广告"},anySc:"全部场景",isNew:"新",found:"奠基工作",showAll:n=>`展开全部 ${n} 个`,showLess:"收起",
+  short:{report:"报告",paper:"论文",article:"文章",dataset:"数据集",code:"代码"},report:"已上线系统",paper:"论文",article:"文章",dataset:"数据集",code:"代码",companies:"公司",all:"全部",sc:{rec:"推荐",search:"搜索",ads:"广告"},anySc:"全部场景",isNew:"新",found:"奠基工作",showAll:n=>`展开全部 ${n} 个`,showLess:"收起",
   anyStage:"全部环节",anyOrg:"全部公司 / 来源",newest:"最新优先",oldest:"最早优先",stars:"Stars 最多",az:"按名称",
   results:n=>`共 ${n} 条`,none:"没有匹配的条目，试试减少筛选条件。",online:"线上",code_:"代码",paper_:"报告",official:"官方",built:d=>`${d} 由 data/*.yaml 生成。`,
   st:{tokenization:["Tokenization","物品如何变成 token：Semantic ID、RQ-VAE"],retrieval:["召回","直接生成候选，不再查向量库"],"pre-ranking":["粗排","低成本地给大量候选打分"],ranking:["精排","用序列模型和更大的模型替换 DLRM"],"re-ranking":["重排","整体生成最终列表"],"one-model":["单模型","用一个生成式模型替代整条级联"],"training-serving":["训练与推理","时延、成本和基础设施"],search:["搜索","由 query 驱动的生成式检索"],ads:["广告","生成式模型用于广告"]}}

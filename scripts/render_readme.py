@@ -21,16 +21,19 @@ HEAD = {
                 "zh": "| 时间 | 系统 | 公司 | 环节 | 上线情况 | 报告的线上收益 |"},
     "papers": {"en": "| Date | Paper | Org | Stage | What it does |",
                "zh": "| 时间 | 论文 | 机构 | 环节 | 内容 |"},
-    "foundations": {"en": "| Date | Work | Org | Stage | Why it matters |",
-                    "zh": "| 时间 | 工作 | 机构 | 环节 | 意义 |"},
-    "articles": {"en": "| Date | Article | Source | Lang |",
-                 "zh": "| 时间 | 文章 | 来源 | 语言 |"},
+    "foundations": {"en": "| Date | Work | Org | Stage | Note |",
+                    "zh": "| 时间 | 工作 | 机构 | 环节 | 说明 |"},
+    "articles": {"en": "| Date | Article | Source | Lang | Note |",
+                 "zh": "| 时间 | 文章 | 来源 | 语言 | 说明 |"},
     "datasets": {"en": "| Dataset | Domain | Good for |",
                  "zh": "| 数据集 | 领域 | 适合研究 |"},
     "code": {"en": "| Repo | Implements | Official | Stars |",
              "zh": "| 仓库 | 内容 | 官方 | Stars |"},
 }
 EMPTY = {"en": "_No entries yet. [Add one](CONTRIBUTING.md)._", "zh": "_暂无条目，[欢迎补充](CONTRIBUTING.md)。_"}
+
+
+SITE = "https://orangejustin.github.io/Awesome-GenRec-in-Industry/"
 
 
 def load(name):
@@ -86,7 +89,7 @@ def block(name, lang):
         old += [(e["date"], link(e["title"], e["url"]), e.get("org", ""), e["stage"], e.get("note", "")) for e in papers if not recent(e)]
         return table("foundations", sorted(old, key=lambda r: str(r[0]), reverse=True), lang)
     if name == "articles":
-        rows = [[e["date"], link(e["title"], e["url"]), e.get("source", ""), e.get("lang", "")] for e in newest(load("articles"))]
+        rows = [[e["date"], link(e["title"], e["url"]), e.get("source", ""), e.get("lang", ""), e.get("note", "")] for e in newest(load("articles"))]
         return table("articles", rows, lang)
     if name == "datasets":
         return table("datasets", [[link(e["name"], e["url"]), e["domain"], e["good_for"]] for e in load("datasets")], lang)
@@ -96,26 +99,31 @@ def block(name, lang):
                 for e in sorted(load("code"), key=lambda e: -int(e.get("stars") or 0))]
         return table("code", rows, lang)
     if name == "badges":
-        n_rep = len(reports)
-        orgs = len({e["org"] for e in reports if e["org"] != "unknown"})
-        latest = max(str(e["date"]) for e in reports)
+        # Row 1: status and trust, one neutral color. Row 2: counts, generated from data/.
         zh = lang == "zh"
-        dep = "#已上线系统" if zh else "#deployed-systems"
         repo = "orangejustin/Awesome-GenRec-in-Industry"
-        items = [
-            ("https://awesome.re", "https://awesome.re/badge.svg", "Awesome"),
-            (dep, shield("已上线系统" if zh else "deployed systems", n_rep, "0f7b4f"),
-             f"{n_rep} 个已上线系统" if zh else f"{n_rep} deployed systems"),
-            (dep, shield("公司" if zh else "companies", orgs, "7c3aed"),
-             f"{orgs} 家公司" if zh else f"{orgs} companies"),
-            (dep, shield("最新收录" if zh else "newest entry", latest, "4f46e5"),
-             f"最新收录 {latest}" if zh else f"newest entry {latest}"),
-            (f"https://github.com/{repo}/stargazers",
-             f"https://img.shields.io/github/stars/{repo}?style=flat&amp;logo=github&amp;label=stars&amp;color=db2777", "GitHub stars"),
-            ("LICENSE", "https://img.shields.io/badge/license-MIT-f59e0b?style=flat", "MIT license"),
+        gh = f"https://github.com/{repo}"
+        badges = [
+            ("Awesome", "https://awesome.re/badge.svg", "https://awesome.re"),
+            ("网站" if zh else "Website", shield("website", "live", "111111"), SITE),
+            ("CI", f"{gh}/actions/workflows/ci.yml/badge.svg", f"{gh}/actions/workflows/ci.yml"),
+            ("Stars", f"https://img.shields.io/github/stars/{repo}?style=flat&color=111111", f"{gh}/stargazers"),
+            ("许可证" if zh else "License", shield("license", "MIT", "111111"), "LICENSE"),
         ]
-        links = "\n".join(f'    <a href="{h}"><img src="{s}" alt="{a}"></a>' for h, s, a in items)
-        return f"  <p>\n{links}\n  </p>"
+        row1 = " ".join(f"[![{alt}]({src})]({href})" for alt, src, href in badges)
+        orgs = len({e["org"] for e in reports if e["org"] != "unknown"})
+        latest = max(str(e["date"]) for e in [*reports, *papers, *load("articles")])
+        n = {"rep": len(reports), "org": orgs, "pap": len(papers), "art": len(load("articles")),
+             "ds": len(load("datasets")), "code": len(load("code"))}
+        if zh:
+            parts = [f"{n['rep']} 个已上线系统", f"{n['org']} 家公司", f"{n['pap']} 篇论文", f"{n['art']} 篇工程文章",
+                     f"{n['ds']} 个数据集", f"{n['code']} 个开源仓库", f"最新收录 {latest}",
+                     '<a href="#how-entries-are-chosen">收录标准</a>']
+        else:
+            parts = [f"{n['rep']} deployed systems", f"{n['org']} companies", f"{n['pap']} papers", f"{n['art']} articles",
+                     f"{n['ds']} datasets", f"{n['code']} code repos", f"newest entry {latest}",
+                     '<a href="#how-entries-are-chosen">how entries are chosen</a>']
+        return f"{row1}<br>\n<sub>{' · '.join(parts)}</sub>"
     raise KeyError(name)
 
 

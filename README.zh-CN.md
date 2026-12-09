@@ -1,45 +1,43 @@
 <div align="center">
-  <a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/"><img src="assets/logo.svg" width="128" height="128" alt="Awesome GenRec in Industry logo"></a>
-  <h1>Awesome GenRec in Industry</h1>
-  <h3>生成式推荐，看真正上线的。</h3>
-  <p><b>收录已经在线上跑起来的推荐、搜索和广告系统，以作者的报告为准。</b><br>
-  数字都取自原文，另附相关的论文、工程文章、数据集和代码。</p>
+
+<a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/"><img src="assets/logo.svg" width="112" alt="Logo：紫色圆角方块上，一份排序列表正在逐行生成"></a>
+
+# Awesome GenRec in Industry
+
+### <a name="generative-recommendation-as-it-ships"></a>生成式推荐，只看已上线的。
+
+**快手、字节跳动、Meta、腾讯、淘宝、Google 等公司已在线上运行的推荐、搜索和广告系统。**<br>
+看清谁上线了哪个模型、放在链路哪一环、线上带来了什么变化。<br>
+收益数字都取自原文。各家指标口径不同，不宜跨公司比较。
+
 <!-- BEGIN:badges -->
-  <p>
-    <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
-    <a href="#已上线系统"><img src="https://img.shields.io/badge/%E5%B7%B2%E4%B8%8A%E7%BA%BF%E7%B3%BB%E7%BB%9F-72-0f7b4f?style=flat" alt="72 个已上线系统"></a>
-    <a href="#已上线系统"><img src="https://img.shields.io/badge/%E5%85%AC%E5%8F%B8-19-7c3aed?style=flat" alt="19 家公司"></a>
-    <a href="#已上线系统"><img src="https://img.shields.io/badge/%E6%9C%80%E6%96%B0%E6%94%B6%E5%BD%95-2026--11-4f46e5?style=flat" alt="最新收录 2026-11"></a>
-    <a href="https://github.com/orangejustin/Awesome-GenRec-in-Industry/stargazers"><img src="https://img.shields.io/github/stars/orangejustin/Awesome-GenRec-in-Industry?style=flat&amp;logo=github&amp;label=stars&amp;color=db2777" alt="GitHub stars"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f59e0b?style=flat" alt="MIT license"></a>
-  </p>
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![网站](https://img.shields.io/badge/website-live-111111?style=flat)](https://orangejustin.github.io/Awesome-GenRec-in-Industry/) [![CI](https://github.com/orangejustin/Awesome-GenRec-in-Industry/actions/workflows/ci.yml/badge.svg)](https://github.com/orangejustin/Awesome-GenRec-in-Industry/actions/workflows/ci.yml) [![Stars](https://img.shields.io/github/stars/orangejustin/Awesome-GenRec-in-Industry?style=flat&color=111111)](https://github.com/orangejustin/Awesome-GenRec-in-Industry/stargazers) [![许可证](https://img.shields.io/badge/license-MIT-111111?style=flat)](LICENSE)<br>
+<sub>72 个已上线系统 · 19 家公司 · 8 篇论文 · 20 篇工程文章 · 13 个数据集 · 27 个开源仓库 · 最新收录 2026-12 · <a href="#how-entries-are-chosen">收录标准</a></sub>
 <!-- END:badges -->
-  <p>
-    <a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/"><b>网站</b></a> ·
-    <a href="#从哪里读起"><b>从哪里读起</b></a> ·
-    <a href="#已上线系统"><b>已上线系统</b></a> ·
-    <a href="CONTRIBUTING.md"><b>参与贡献</b></a> ·
-    <a href="README.md">English</a> ·
-    简体中文
-  </p>
+
+**[网站](https://orangejustin.github.io/Awesome-GenRec-in-Industry/)** &nbsp;·&nbsp; **[从哪里读起](#where-to-start)** &nbsp;·&nbsp; **[已上线系统](#deployed-systems)** &nbsp;·&nbsp; **[目录](#contents)** &nbsp;·&nbsp; **[参与贡献](CONTRIBUTING.md)** &nbsp;·&nbsp; [English](README.md) · **简体中文**
+
+<br>
+
+<a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.png">
+  <img src="assets/timeline-light.png" width="880" alt="网站上的时间线：每个点是一个已上线系统，按公司和报告发布月份排开，覆盖 2024 到 2026 年">
+</picture>
+</a>
+
 </div>
 
-现有的生成式推荐（GR）列表大多按论文整理，这个列表按落地整理：哪家公司在链路哪一环上线了什么模型。重点覆盖 2025 到 2026 年，更早但仍被大量沿用的工作放在[奠基工作](#奠基工作)。[网站版](https://orangejustin.github.io/Awesome-GenRec-in-Industry/)可以搜索、筛选，也能看链路图和各家公司的上线时间线。
+现有的生成式推荐（GR）列表大多按论文整理，这个列表只收已经落地的系统，重点覆盖 2025 到 2026 年。更早但仍被大量沿用的工作放在[奠基工作](#foundations)。
 
-## 目录
+- **看线上在跑什么**：每个已上线系统都写明公司、链路环节、流量范围，以及作者报告的线上收益（如有）。
+- **知道先读哪篇**：[从哪里读起](#where-to-start)按问题各推荐一两篇。
+- **找能跑的代码和数据**：开源实现和公开数据集各有一张表，有代码的报告会在行内附链接。
+- **在[网站](https://orangejustin.github.io/Awesome-GenRec-in-Industry/)上搜索、筛选**：按公司、场景和环节筛，还有链路图和各家的上线时间线。
 
-- [从哪里读起](#从哪里读起)
-- [已上线系统](#已上线系统)：[推荐](#推荐)、[搜索](#搜索)、[广告](#广告)
-- [论文](#论文)
-- [工程文章](#工程文章)
-- [数据集](#数据集)
-- [开源代码](#开源代码)
-- [奠基工作](#奠基工作)
-- [链路环节标签](#链路环节标签)
-- [相关列表](#相关列表)
-- [收录标准](#收录标准)
-- [参与贡献](#参与贡献)
+如果你更想找论文而不是落地案例，[相关列表](#related-lists)里的项目收得更全。
 
+<a name="where-to-start"></a>
 ## 从哪里读起
 
 | 想了解 | 建议阅读 |
@@ -50,10 +48,27 @@
 | 广告里的生成式模型 | [GR4AD](https://arxiv.org/abs/2602.22732)（快手，2026）和 [GPR](https://arxiv.org/abs/2511.10138)（腾讯，2025） |
 | 能直接跑的代码 | [generative-recommenders](https://github.com/meta-recsys/generative-recommenders)、[MiniOneRec](https://github.com/AkaliKong/MiniOneRec)、[OpenOneRec](https://github.com/Kuaishou-OneRec/OpenOneRec) |
 
+<a name="contents"></a>
+## 目录
+
+- [从哪里读起](#where-to-start)
+- [已上线系统](#deployed-systems)：[推荐](#recommendation) · [搜索](#search) · [广告](#advertising)
+- [论文](#papers)
+- [工程文章](#engineering-articles)
+- [数据集](#datasets)
+- [开源代码](#open-source-code)
+- [奠基工作](#foundations)
+- [链路环节标签](#pipeline-stages)
+- [收录标准](#how-entries-are-chosen)
+- [相关列表](#related-lists)
+- [参与贡献](#contributing)
+
+<a name="deployed-systems"></a>
 ## 已上线系统
 
-作者报告做过线上 A/B 测试或已承接生产流量的系统，按时间倒序排列。收益数字照抄各论文摘要。各家的指标和基线不同，同一行内可以比，跨行比意义不大。
+作者报告做过线上 A/B 测试或已承接生产流量的系统，按时间倒序排列。收益数字直接引自各论文摘要。每个数字只对照该论文自己的基线，不同行之间不能直接比较。表中的上线情况和收益保留论文原文，方便对照摘要。
 
+<a name="recommendation"></a>
 ### 推荐
 
 <!-- BEGIN:reports_rec -->
@@ -98,6 +113,7 @@
 | 2025-02 | [SessionRec](https://arxiv.org/abs/2502.10157) | Meituan | retrieval | Meituan app homepage recommendation, retrieval stage (replaces SASRec); 7-day A/B test | Pay PV +0.603%, PVCTCVR +0.564% |
 <!-- END:reports_rec -->
 
+<a name="search"></a>
 ### 搜索
 
 <!-- BEGIN:reports_search -->
@@ -117,6 +133,7 @@
 | 2025-04 | [GRAM](https://arxiv.org/abs/2504.01403) | JD | retrieval | Online A/B tests in e-commerce search | No figure in abstract |
 <!-- END:reports_search -->
 
+<a name="advertising"></a>
 ### 广告
 
 <!-- BEGIN:reports_ads -->
@@ -141,6 +158,7 @@
 | 2025-02 | [URM](https://arxiv.org/abs/2502.03041) | Alibaba | retrieval | Online advertising platform | Core online advertising metric +3% |
 <!-- END:reports_ads -->
 
+<a name="papers"></a>
 ## 论文
 
 摘要里没有线上结果的近期工作，包括 benchmark、开源模型、推理引擎和 tokenizer。
@@ -156,35 +174,37 @@
 | 2025-12 | [OpenOneRec Technical Report](https://arxiv.org/abs/2512.24762) | Kuaishou | one-model | Open training pipeline, the RecIF-Bench benchmark and 1.7B and 8B OneRec foundation models. |
 <!-- END:papers -->
 
+<a name="engineering-articles"></a>
 ## 工程文章
 
 在生产环境落地 GR 的团队写的文章和分享。说明里的数字由发布方给出。
 
 <!-- BEGIN:articles -->
-| 时间 | 文章 | 来源 | 语言 |
-|---|---|---|---|
-| 2026-12 | [Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling](https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/) | Engineering at Meta | en |
-| 2026-10 | [GenRecs Tokenization: Transforming Ads Recommendation at Meta with Stable Model Vocabulary](https://engineering.fb.com/2026/10/19/ml-applications/genrecs-tokenization-transforming-ads-recommendation-at-meta-with-stable-model-vocabulary/) | Engineering at Meta | en |
-| 2026-10 | [Meta's Generative Ads Model (GEM): Scaling the Central Model and Compute Engine for Frontier Ads AI](https://engineering.fb.com/2026/10/13/ml-applications/generative-ads-model-gem-scaling-frontier-ads-ai/) | Engineering at Meta | en |
-| 2026-10 | [Advancing Generative Recommendation Inference: our collaboration with NVIDIA on TensorRT LLM](https://engineering.atspotify.com/2026/10/advancing-generative-recommendation-inference-our-collaboration-with-nvidia-on-tensorrt-llm) | Spotify Engineering | en |
-| 2026-09 | [MTFM：美团统一推荐基座大模型在外卖多业务场景的落地实践](https://tech.meituan.com/2026/09/22/Meituan-Foundation-Model-for-Recommendation.html) | 美团技术团队 | zh |
-| 2026-09 | [Deploying an HSTU Generative Recommender with NVIDIA Dynamo-Triton](https://developer.nvidia.com/blog/deploying-an-hstu-generative-recommender-with-nvidia-dynamo-triton/) | NVIDIA Technical Blog | en |
-| 2026-09 | [GR-Inference：面向生成式推荐的推理系统设计与性能评估](https://developer.nvidia.cn/blog/gr-inference-generative-recommendation-inference-system-design-performance-evaluation/) | NVIDIA 技术博客 | zh |
-| 2026-08 | [From Models to Products: LLMs for Recommendation at Spotify Scale](https://research.atspotify.com/2026/8/from-models-to-products-llms-for-recommendation-at-spotify-scale) | Spotify Research | en |
-| 2026-08 | [From User Sequences to Scaling Laws: A Multi-Stage Architecture for Meta's Ads Ranking](https://engineering.fb.com/2026/08/05/ml-applications/from-user-sequences-to-scaling-laws-a-multi-stage-architecture-for-metas-ads-ranking/) | Engineering at Meta | en |
-| 2026-08 | [How Generative Recommenders Are Redefining RecSys at Scale](https://developer.nvidia.com/blog/how-generative-recommenders-are-redefining-recsys-at-scale/) | NVIDIA Technical Blog | en |
-| 2026-06 | [From Scoring to Spelling: Rebuilding Ads Retrieval at Instacart](https://tech.instacart.com/from-scoring-to-spelling-rebuilding-ads-retrieval-at-instacart-cf36b4e8d1bb) | Instacart Tech | en |
-| 2026-04 | [NVIDIA Platform Delivers Lowest Token Cost Enabled by Extreme Co-Design](https://developer.nvidia.com/blog/nvidia-platform-delivers-lowest-token-cost-enabled-by-extreme-co-design) | NVIDIA Technical Blog | en |
-| 2026-03 | [How LinkedIn Is Improving the Feed to Show More Relevant, Authentic Professional Content](https://news.linkedin.com/2026/ImprovingTheFeed) | LinkedIn Newsroom | en |
-| 2026-03 | [Build Industrial-Scale Generative Recommenders with GPU-Optimized Retrieval and Training (GTC 2026, S81689)](https://www.nvidia.com/en-us/on-demand/session/gtc26-s81689/) | NVIDIA GTC | en |
-| 2026-03 | [基于 NVIDIA HPC 打造端到端生成式推荐 OneRec 训练 (GTC 2026, S81984)](https://www.nvidia.com/en-us/on-demand/session/gtc26-s81984/) | NVIDIA GTC | zh |
-| 2025-12 | [破解集合价值建模与实时推理难题：生成式召回大模型的工业级落地实践](https://hub.baai.ac.cn/view/51060) | 阿里妈妈技术（智源社区转载） | zh |
-| 2025-11 | [Meta's Generative Ads Model (GEM): The Central Brain Accelerating Ads Recommendation AI Innovation](https://engineering.fb.com/2025/11/10/ml-applications/metas-generative-ads-model-gem-the-central-brain-accelerating-ads-recommendation-ai-innovation/) | Engineering at Meta | en |
-| 2025-09 | [Semantic IDs for Generative Search and Recommendation](https://research.atspotify.com/2025/9/semantic-ids-for-generative-search-and-recommendation) | Spotify Research | en |
-| 2025-06 | [NVIDIA recsys-examples：生成式推荐系统大规模训练推理的高效实践（上篇）](https://developer.nvidia.cn/blog/nvidia-recsys-generative-recommenders-1) | NVIDIA 技术博客 | zh |
-| 2025-01 | [NVIDIA TensorRT-LLM 在推荐广告及搜索广告的生成式召回的加速实践](https://developer.nvidia.cn/blog/nvidia-tensorrt-llm-ad-generation/) | NVIDIA 技术博客 | zh |
+| 时间 | 文章 | 来源 | 语言 | 说明 |
+|---|---|---|---|---|
+| 2026-12 | [Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling](https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/) | Engineering at Meta | en | Retrieves the relevant parts of very long user histories for ads ranking instead of feeding longer sequences. |
+| 2026-10 | [GenRecs Tokenization: Transforming Ads Recommendation at Meta with Stable Model Vocabulary](https://engineering.fb.com/2026/10/19/ml-applications/genrecs-tokenization-transforming-ads-recommendation-at-meta-with-stable-model-vocabulary/) | Engineering at Meta | en | Replaces unique ad and product IDs with shared semantic tokens to help cold-start and long-tail items. |
+| 2026-10 | [Meta's Generative Ads Model (GEM): Scaling the Central Model and Compute Engine for Frontier Ads AI](https://engineering.fb.com/2026/10/13/ml-applications/generative-ads-model-gem-scaling-frontier-ads-ai/) | Engineering at Meta | en | Merges ads models into one central foundation model; Meta reports +18.9% conversions and +12% CTR. |
+| 2026-10 | [Advancing Generative Recommendation Inference: our collaboration with NVIDIA on TensorRT LLM](https://engineering.atspotify.com/2026/10/advancing-generative-recommendation-inference-our-collaboration-with-nvidia-on-tensorrt-llm) | Spotify Engineering | en | Extends TensorRT LLM for GR beam search and scoring to cut inference cost. |
+| 2026-09 | [MTFM：美团统一推荐基座大模型在外卖多业务场景的落地实践](https://tech.meituan.com/2026/09/22/Meituan-Foundation-Model-for-Recommendation.html) | 美团技术团队 | zh | 在 MTGR 基础上做成覆盖外卖多业务的统一排序基座，文中报告订单提升 2.06% 到 6.68%，推理成本降低 24%。 |
+| 2026-09 | [Deploying an HSTU Generative Recommender with NVIDIA Dynamo-Triton](https://developer.nvidia.com/blog/deploying-an-hstu-generative-recommender-with-nvidia-dynamo-triton/) | NVIDIA Technical Blog | en | Takes HSTU from PyTorch to production serving with AOTInductor and a FlexKV cache; up to 5.93x faster for the eight-layer model. |
+| 2026-09 | [GR-Inference：面向生成式推荐的推理系统设计与性能评估](https://developer.nvidia.cn/blog/gr-inference-generative-recommendation-inference-system-design-performance-evaluation/) | NVIDIA 技术博客 | zh | Semantic ID 生成式推荐的 beam search 推理系统，拆分 KV cache、GPU 上做 SID 前缀树；吞吐是 SGLang 的 1.50 到 2.53 倍，已在小红书和唯品会上线。 |
+| 2026-08 | [From Models to Products: LLMs for Recommendation at Spotify Scale](https://research.atspotify.com/2026/8/from-models-to-products-llms-for-recommendation-at-spotify-scale) | Spotify Research | en | How Spotify takes Semantic-ID generative recommendation to production, including GLIDE for podcasts. |
+| 2026-08 | [From User Sequences to Scaling Laws: A Multi-Stage Architecture for Meta's Ads Ranking](https://engineering.fb.com/2026/08/05/ml-applications/from-user-sequences-to-scaling-laws-a-multi-stage-architecture-for-metas-ads-ranking/) | Engineering at Meta | en | Splits the ads sequence model into an offline long-history stage and an online real-time stage. |
+| 2026-08 | [How Generative Recommenders Are Redefining RecSys at Scale](https://developer.nvidia.com/blog/how-generative-recommenders-are-redefining-recsys-at-scale/) | NVIDIA Technical Blog | en | NVIDIA's recsys-examples and embedding cache for HSTU and Semantic-ID models; training MFU 31.40% vs 7.65% on two DGX H100 nodes. |
+| 2026-06 | [From Scoring to Spelling: Rebuilding Ads Retrieval at Instacart](https://tech.instacart.com/from-scoring-to-spelling-rebuilding-ads-retrieval-at-instacart-cf36b4e8d1bb) | Instacart Tech | en | Generative Semantic-ID ad retrieval replaced an encoder scorer; Instacart reports +5% CTR and +34% add-to-carts in an A/B test. |
+| 2026-04 | [NVIDIA Platform Delivers Lowest Token Cost Enabled by Extreme Co-Design](https://developer.nvidia.com/blog/nvidia-platform-delivers-lowest-token-cost-enabled-by-extreme-co-design) | NVIDIA Technical Blog | en | MLPerf Inference v6.0 adds DLRMv3, a generative recommendation benchmark; NVIDIA's submission on recsys-examples reaches 99,997 queries per second. |
+| 2026-03 | [How LinkedIn Is Improving the Feed to Show More Relevant, Authentic Professional Content](https://news.linkedin.com/2026/ImprovingTheFeed) | LinkedIn Newsroom | en | LinkedIn says feed ranking now uses larger sequence models it calls Generative Recommenders. |
+| 2026-03 | [Build Industrial-Scale Generative Recommenders with GPU-Optimized Retrieval and Training (GTC 2026, S81689)](https://www.nvidia.com/en-us/on-demand/session/gtc26-s81689/) | NVIDIA GTC | en | GTC talk on lessons from large GR deployments that merge retrieval and ranking. |
+| 2026-03 | [基于 NVIDIA HPC 打造端到端生成式推荐 OneRec 训练 (GTC 2026, S81984)](https://www.nvidia.com/en-us/on-demand/session/gtc26-s81984/) | NVIDIA GTC | zh | 快手 OneRec 团队讲 OneRec 训练在英伟达 GPU 上的单机算力和多机 RDMA 联合优化。 |
+| 2025-12 | [破解集合价值建模与实时推理难题：生成式召回大模型的工业级落地实践](https://hub.baai.ac.cn/view/51060) | 阿里妈妈技术（智源社区转载） | zh | 阿里妈妈搜索广告的三种生成式召回方法（GFlowGR、NEZHA、VALUE），文中报告整体收入提升约 8%。 |
+| 2025-11 | [Meta's Generative Ads Model (GEM): The Central Brain Accelerating Ads Recommendation AI Innovation](https://engineering.fb.com/2025/11/10/ml-applications/metas-generative-ads-model-gem-the-central-brain-accelerating-ads-recommendation-ai-innovation/) | Engineering at Meta | en | GEM, an LLM-scale ads foundation model that transfers what it learns to downstream ranking models. |
+| 2025-09 | [Semantic IDs for Generative Search and Recommendation](https://research.atspotify.com/2025/9/semantic-ids-for-generative-search-and-recommendation) | Spotify Research | en | Shows that IDs tuned for search or rec alone do poorly in a joint model and proposes shared IDs. |
+| 2025-06 | [NVIDIA recsys-examples：生成式推荐系统大规模训练推理的高效实践（上篇）](https://developer.nvidia.cn/blog/nvidia-recsys-generative-recommenders-1) | NVIDIA 技术博客 | zh | 介绍 recsys-examples 如何做大规模 GR 训练与推理，包括 HSTU 算子、混合并行和动态 embedding。 |
+| 2025-01 | [NVIDIA TensorRT-LLM 在推荐广告及搜索广告的生成式召回的加速实践](https://developer.nvidia.cn/blog/nvidia-tensorrt-llm-ad-generation/) | NVIDIA 技术博客 | zh | 京东和英伟达合写，京东广告的大模型生成式召回用 TensorRT-LLM 部署，100 ms 时延内吞吐超过基线 5 倍。 |
 <!-- END:articles -->
 
+<a name="datasets"></a>
 ## 数据集
 
 <!-- BEGIN:datasets -->
@@ -205,6 +225,7 @@
 | [Amazon Reviews 2023](https://github.com/hyp1231/AmazonReviews2023) | E-commerce | Processing scripts and BLaIR checkpoints for the most common GR benchmark data |
 <!-- END:datasets -->
 
+<a name="open-source-code"></a>
 ## 开源代码
 
 ✅ 表示由论文作者或其所在机构发布。Stars 每周自动更新。
@@ -241,12 +262,13 @@
 | [Jamesding000/MemGen-GR](https://github.com/Jamesding000/MemGen-GR) | How Well Does Generative Recommendation Generalize? (KDD 2026 oral) | ✅ | 52 |
 <!-- END:code -->
 
+<a name="foundations"></a>
 ## 奠基工作
 
 2025 年以前的工作，上面多数系统都建立在它们之上。
 
 <!-- BEGIN:foundations -->
-| 时间 | 工作 | 机构 | 环节 | 意义 |
+| 时间 | 工作 | 机构 | 环节 | 说明 |
 |---|---|---|---|---|
 | 2024-11 | [KuaiFormer](https://arxiv.org/abs/2411.10057) | Kuaishou | retrieval | No figure in abstract; reports higher average daily usage time |
 | 2024-11 | [LEADRE](https://arxiv.org/abs/2411.13789) | Tencent | retrieval | GMV +1.57% and +1.17% for served users |
@@ -258,6 +280,7 @@
 | 2023-05 | [Recommender Systems with Generative Retrieval (TIGER)](https://arxiv.org/abs/2305.05065) | Google | tokenization | RQ-VAE Semantic IDs plus a seq2seq model that decodes the next item's ID. |
 <!-- END:foundations -->
 
+<a name="pipeline-stages"></a>
 ## 链路环节标签
 
 每个条目带一个环节标签。
@@ -272,6 +295,15 @@
 | `training-serving` | 训练系统、推理引擎、时延和成本 |
 | `search` / `ads` | 覆盖整条搜索或广告链路的端到端系统，包括出价 |
 
+<a name="how-entries-are-chosen"></a>
+## 收录标准
+
+- **上线以作者的说法为准。** 只有摘要里写了线上 A/B 测试或生产流量，才放进“已上线系统”。本列表不做独立核实。
+- **数字取自原文。** 收益直接引自所附论文的摘要。摘要没给数字的，条目会写“No figure in abstract”。
+- **公司名取自论文。** 看摘要、标题或首页的作者单位。淘宝、天猫和阿里巴巴按论文的写法分开列，公司数也按三家算。
+- **数据只维护一份。** 所有条目都在 [`data/`](data) 下。[`scripts/render_readme.py`](scripts/render_readme.py) 生成上面的表格，[`scripts/build_site.py`](scripts/build_site.py) 生成网站。README 和数据对不上时 CI 会报错，每周还会自动更新 Stars 并检查链接。
+
+<a name="related-lists"></a>
 ## 相关列表
 
 - [Doragd/Algorithm-Practice-in-Industry](https://github.com/Doragd/Algorithm-Practice-in-Industry)：工业界搜广推文章合集，以中文为主。
@@ -280,17 +312,12 @@
 - [WLiK/LLM4Rec-Awesome-Papers](https://github.com/WLiK/LLM4Rec-Awesome-Papers) 和 [CHIANGEL/Awesome-LLM-for-RecSys](https://github.com/CHIANGEL/Awesome-LLM-for-RecSys)：大模型用于推荐。
 - [gabriben/awesome-generative-information-retrieval](https://github.com/gabriben/awesome-generative-information-retrieval)：生成式信息检索与搜索。
 
-## 收录标准
-
-- **上线以作者的说法为准。** 只有摘要里写了线上 A/B 测试或生产流量，才放进“已上线系统”。本列表不做独立核实。
-- **数字取自原文。** 收益照抄所附论文的摘要。摘要没给数字的，条目会写 “No figure in abstract”。
-- **公司名取自论文。** 看摘要、标题或首页的作者单位。
-- **数据只维护一份。** 所有条目都在 [`data/`](data) 下。[`scripts/render_readme.py`](scripts/render_readme.py) 生成上面的表格，[`scripts/build_site.py`](scripts/build_site.py) 生成网站。README 和数据对不上时 CI 会报错，每周还会自动更新 Stars 并检查链接。
-
+<a name="contributing"></a>
 ## 参与贡献
 
 在 [`data/`](data) 下对应的文件里加一条，运行 `python scripts/render_readme.py`，再提交 PR。字段说明见 [CONTRIBUTING.md](CONTRIBUTING.md)。不想改文件的话，可以用 **Add an entry** 模板开一个 issue。
 
+<a name="license"></a>
 ## 许可证
 
 [MIT](LICENSE)

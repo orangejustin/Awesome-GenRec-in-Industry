@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Weekly link and star check"]
+    types: [completed]
 permissions:
   contents: read
   pages: write

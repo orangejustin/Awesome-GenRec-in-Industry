@@ -1,44 +1,41 @@
 <div align="center">
-  <a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/"><img src="assets/logo.svg" width="128" height="128" alt="Awesome GenRec in Industry logo"></a>
-  <h1>Awesome GenRec in Industry</h1>
-  <h3>Generative recommendation, as it ships.</h3>
-  <p><b>Recommendation, search and ads systems whose authors report results on live traffic.</b><br>
-  Every number is quoted from its source. Related papers, engineering articles, datasets and code are listed too.</p>
+
+<a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/"><img src="assets/logo.svg" width="112" alt="Logo: a ranked list being written out line by line, on a violet tile"></a>
+
+# Awesome GenRec in Industry
+
+### Generative recommendation, as it ships.
+
+**Recommendation, search and ads systems running on live traffic at Kuaishou, ByteDance, Meta, Tencent, Taobao, Google and others.**<br>
+See who shipped which model, where it sits in the pipeline, and what it changed online.<br>
+Gains are quoted from each source and are not comparable across companies.
+
 <!-- BEGIN:badges -->
-  <p>
-    <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
-    <a href="#deployed-systems"><img src="https://img.shields.io/badge/deployed%20systems-72-0f7b4f?style=flat" alt="72 deployed systems"></a>
-    <a href="#deployed-systems"><img src="https://img.shields.io/badge/companies-19-7c3aed?style=flat" alt="19 companies"></a>
-    <a href="#deployed-systems"><img src="https://img.shields.io/badge/newest%20entry-2026--11-4f46e5?style=flat" alt="newest entry 2026-11"></a>
-    <a href="https://github.com/orangejustin/Awesome-GenRec-in-Industry/stargazers"><img src="https://img.shields.io/github/stars/orangejustin/Awesome-GenRec-in-Industry?style=flat&amp;logo=github&amp;label=stars&amp;color=db2777" alt="GitHub stars"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f59e0b?style=flat" alt="MIT license"></a>
-  </p>
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Website](https://img.shields.io/badge/website-live-111111?style=flat)](https://orangejustin.github.io/Awesome-GenRec-in-Industry/) [![CI](https://github.com/orangejustin/Awesome-GenRec-in-Industry/actions/workflows/ci.yml/badge.svg)](https://github.com/orangejustin/Awesome-GenRec-in-Industry/actions/workflows/ci.yml) [![Stars](https://img.shields.io/github/stars/orangejustin/Awesome-GenRec-in-Industry?style=flat&color=111111)](https://github.com/orangejustin/Awesome-GenRec-in-Industry/stargazers) [![License](https://img.shields.io/badge/license-MIT-111111?style=flat)](LICENSE)<br>
+<sub>72 deployed systems · 19 companies · 8 papers · 20 articles · 13 datasets · 27 code repos · newest entry 2026-12 · <a href="#how-entries-are-chosen">how entries are chosen</a></sub>
 <!-- END:badges -->
-  <p>
-    <a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/"><b>Website</b></a> ·
-    <a href="#where-to-start"><b>Where to start</b></a> ·
-    <a href="#deployed-systems"><b>Deployed systems</b></a> ·
-    <a href="CONTRIBUTING.md"><b>Contributing</b></a> ·
-    English ·
-    <a href="README.zh-CN.md">简体中文</a>
-  </p>
+
+**[Website](https://orangejustin.github.io/Awesome-GenRec-in-Industry/)** &nbsp;·&nbsp; **[Where to start](#where-to-start)** &nbsp;·&nbsp; **[Deployed systems](#deployed-systems)** &nbsp;·&nbsp; **[Contents](#contents)** &nbsp;·&nbsp; **[Contributing](CONTRIBUTING.md)** &nbsp;·&nbsp; **English** · [简体中文](README.zh-CN.md)
+
+<br>
+
+<a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.png">
+  <img src="assets/timeline-light.png" width="880" alt="Timeline from the website: each dot is a deployed system, placed by company and by the month its report came out, 2024 to 2026">
+</picture>
+</a>
+
 </div>
 
-Most generative recommendation (GR) lists track papers. This one tracks deployments: which company shipped which model, and at which stage of the pipeline. The focus is 2025 to 2026. Earlier work that the field still builds on sits in [Foundations](#foundations). The [website](https://orangejustin.github.io/Awesome-GenRec-in-Industry/) adds search, filters, a pipeline map and a timeline of who shipped what.
+Most generative recommendation (GR) lists track papers. This one tracks deployments, with a focus on 2025 to 2026. Earlier work that the field still builds on is in [Foundations](#foundations).
 
-## Contents
+- **Know what runs in production**: each deployed system with its company, pipeline stage, traffic and any online gain its authors report.
+- **Know what to read first**: [Where to start](#where-to-start) gives one or two reports per question.
+- **Get code and data to try**: open-source implementations and public datasets have their own tables, and a report links its code when there is one.
+- **Search and filter on the [website](https://orangejustin.github.io/Awesome-GenRec-in-Industry/)**: by company, scenario and stage, with a pipeline map and a timeline of launches.
 
-- [Where to start](#where-to-start)
-- [Deployed systems](#deployed-systems): [recommendation](#recommendation), [search](#search), [advertising](#advertising)
-- [Papers](#papers)
-- [Engineering articles](#engineering-articles)
-- [Datasets](#datasets)
-- [Open-source code](#open-source-code)
-- [Foundations](#foundations)
-- [Pipeline stages](#pipeline-stages)
-- [Related lists](#related-lists)
-- [How entries are chosen](#how-entries-are-chosen)
-- [Contributing](#contributing)
+If you are after papers rather than deployments, the [related lists](#related-lists) are more complete.
 
 ## Where to start
 
@@ -48,11 +45,25 @@ Most generative recommendation (GR) lists track papers. This one tracks deployme
 | One model in place of the cascade | [OneRec](https://arxiv.org/abs/2506.13695) and [OneRec-V2](https://arxiv.org/abs/2508.20900) (Kuaishou, 2025) |
 | Generative retrieval in e-commerce search | [OneSearch](https://arxiv.org/abs/2509.03236) (Kuaishou, 2025) and [TSGR](https://arxiv.org/abs/2607.18796) (Taobao, 2026) |
 | Generative models in advertising | [GR4AD](https://arxiv.org/abs/2602.22732) (Kuaishou, 2026) and [GPR](https://arxiv.org/abs/2511.10138) (Tencent, 2025) |
-| Code you can run today | [generative-recommenders](https://github.com/meta-recsys/generative-recommenders), [MiniOneRec](https://github.com/AkaliKong/MiniOneRec), [OpenOneRec](https://github.com/Kuaishou-OneRec/OpenOneRec) |
+| Runnable code | [generative-recommenders](https://github.com/meta-recsys/generative-recommenders), [MiniOneRec](https://github.com/AkaliKong/MiniOneRec), [OpenOneRec](https://github.com/Kuaishou-OneRec/OpenOneRec) |
+
+## Contents
+
+- [Where to start](#where-to-start)
+- [Deployed systems](#deployed-systems): [recommendation](#recommendation) · [search](#search) · [advertising](#advertising)
+- [Papers](#papers)
+- [Engineering articles](#engineering-articles)
+- [Datasets](#datasets)
+- [Open-source code](#open-source-code)
+- [Foundations](#foundations)
+- [Pipeline stages](#pipeline-stages)
+- [How entries are chosen](#how-entries-are-chosen)
+- [Related lists](#related-lists)
+- [Contributing](#contributing)
 
 ## Deployed systems
 
-Systems whose authors report an online A/B test or production traffic, newest first. Gains are copied from each paper's abstract. Metrics and baselines differ across companies, so compare within a row, not across rows.
+Systems whose authors report an online A/B test or production traffic, newest first. Gains are quoted from each paper's abstract. Read each gain against that paper's own baseline; figures in different rows are not comparable.
 
 ### Recommendation
 
@@ -161,28 +172,28 @@ Recent work without an online claim in the abstract: benchmarks, open models, se
 Posts and talks from teams that run GR in production. Figures in the notes are the publisher's own.
 
 <!-- BEGIN:articles -->
-| Date | Article | Source | Lang |
-|---|---|---|---|
-| 2026-12 | [Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling](https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/) | Engineering at Meta | en |
-| 2026-10 | [GenRecs Tokenization: Transforming Ads Recommendation at Meta with Stable Model Vocabulary](https://engineering.fb.com/2026/10/19/ml-applications/genrecs-tokenization-transforming-ads-recommendation-at-meta-with-stable-model-vocabulary/) | Engineering at Meta | en |
-| 2026-10 | [Meta's Generative Ads Model (GEM): Scaling the Central Model and Compute Engine for Frontier Ads AI](https://engineering.fb.com/2026/10/13/ml-applications/generative-ads-model-gem-scaling-frontier-ads-ai/) | Engineering at Meta | en |
-| 2026-10 | [Advancing Generative Recommendation Inference: our collaboration with NVIDIA on TensorRT LLM](https://engineering.atspotify.com/2026/10/advancing-generative-recommendation-inference-our-collaboration-with-nvidia-on-tensorrt-llm) | Spotify Engineering | en |
-| 2026-09 | [MTFM：美团统一推荐基座大模型在外卖多业务场景的落地实践](https://tech.meituan.com/2026/09/22/Meituan-Foundation-Model-for-Recommendation.html) | 美团技术团队 | zh |
-| 2026-09 | [Deploying an HSTU Generative Recommender with NVIDIA Dynamo-Triton](https://developer.nvidia.com/blog/deploying-an-hstu-generative-recommender-with-nvidia-dynamo-triton/) | NVIDIA Technical Blog | en |
-| 2026-09 | [GR-Inference：面向生成式推荐的推理系统设计与性能评估](https://developer.nvidia.cn/blog/gr-inference-generative-recommendation-inference-system-design-performance-evaluation/) | NVIDIA 技术博客 | zh |
-| 2026-08 | [From Models to Products: LLMs for Recommendation at Spotify Scale](https://research.atspotify.com/2026/8/from-models-to-products-llms-for-recommendation-at-spotify-scale) | Spotify Research | en |
-| 2026-08 | [From User Sequences to Scaling Laws: A Multi-Stage Architecture for Meta's Ads Ranking](https://engineering.fb.com/2026/08/05/ml-applications/from-user-sequences-to-scaling-laws-a-multi-stage-architecture-for-metas-ads-ranking/) | Engineering at Meta | en |
-| 2026-08 | [How Generative Recommenders Are Redefining RecSys at Scale](https://developer.nvidia.com/blog/how-generative-recommenders-are-redefining-recsys-at-scale/) | NVIDIA Technical Blog | en |
-| 2026-06 | [From Scoring to Spelling: Rebuilding Ads Retrieval at Instacart](https://tech.instacart.com/from-scoring-to-spelling-rebuilding-ads-retrieval-at-instacart-cf36b4e8d1bb) | Instacart Tech | en |
-| 2026-04 | [NVIDIA Platform Delivers Lowest Token Cost Enabled by Extreme Co-Design](https://developer.nvidia.com/blog/nvidia-platform-delivers-lowest-token-cost-enabled-by-extreme-co-design) | NVIDIA Technical Blog | en |
-| 2026-03 | [How LinkedIn Is Improving the Feed to Show More Relevant, Authentic Professional Content](https://news.linkedin.com/2026/ImprovingTheFeed) | LinkedIn Newsroom | en |
-| 2026-03 | [Build Industrial-Scale Generative Recommenders with GPU-Optimized Retrieval and Training (GTC 2026, S81689)](https://www.nvidia.com/en-us/on-demand/session/gtc26-s81689/) | NVIDIA GTC | en |
-| 2026-03 | [基于 NVIDIA HPC 打造端到端生成式推荐 OneRec 训练 (GTC 2026, S81984)](https://www.nvidia.com/en-us/on-demand/session/gtc26-s81984/) | NVIDIA GTC | zh |
-| 2025-12 | [破解集合价值建模与实时推理难题：生成式召回大模型的工业级落地实践](https://hub.baai.ac.cn/view/51060) | 阿里妈妈技术（智源社区转载） | zh |
-| 2025-11 | [Meta's Generative Ads Model (GEM): The Central Brain Accelerating Ads Recommendation AI Innovation](https://engineering.fb.com/2025/11/10/ml-applications/metas-generative-ads-model-gem-the-central-brain-accelerating-ads-recommendation-ai-innovation/) | Engineering at Meta | en |
-| 2025-09 | [Semantic IDs for Generative Search and Recommendation](https://research.atspotify.com/2025/9/semantic-ids-for-generative-search-and-recommendation) | Spotify Research | en |
-| 2025-06 | [NVIDIA recsys-examples：生成式推荐系统大规模训练推理的高效实践（上篇）](https://developer.nvidia.cn/blog/nvidia-recsys-generative-recommenders-1) | NVIDIA 技术博客 | zh |
-| 2025-01 | [NVIDIA TensorRT-LLM 在推荐广告及搜索广告的生成式召回的加速实践](https://developer.nvidia.cn/blog/nvidia-tensorrt-llm-ad-generation/) | NVIDIA 技术博客 | zh |
+| Date | Article | Source | Lang | Note |
+|---|---|---|---|---|
+| 2026-12 | [Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling](https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/) | Engineering at Meta | en | Retrieves the relevant parts of very long user histories for ads ranking instead of feeding longer sequences. |
+| 2026-10 | [GenRecs Tokenization: Transforming Ads Recommendation at Meta with Stable Model Vocabulary](https://engineering.fb.com/2026/10/19/ml-applications/genrecs-tokenization-transforming-ads-recommendation-at-meta-with-stable-model-vocabulary/) | Engineering at Meta | en | Replaces unique ad and product IDs with shared semantic tokens to help cold-start and long-tail items. |
+| 2026-10 | [Meta's Generative Ads Model (GEM): Scaling the Central Model and Compute Engine for Frontier Ads AI](https://engineering.fb.com/2026/10/13/ml-applications/generative-ads-model-gem-scaling-frontier-ads-ai/) | Engineering at Meta | en | Merges ads models into one central foundation model; Meta reports +18.9% conversions and +12% CTR. |
+| 2026-10 | [Advancing Generative Recommendation Inference: our collaboration with NVIDIA on TensorRT LLM](https://engineering.atspotify.com/2026/10/advancing-generative-recommendation-inference-our-collaboration-with-nvidia-on-tensorrt-llm) | Spotify Engineering | en | Extends TensorRT LLM for GR beam search and scoring to cut inference cost. |
+| 2026-09 | [MTFM：美团统一推荐基座大模型在外卖多业务场景的落地实践](https://tech.meituan.com/2026/09/22/Meituan-Foundation-Model-for-Recommendation.html) | 美团技术团队 | zh | 在 MTGR 基础上做成覆盖外卖多业务的统一排序基座，文中报告订单提升 2.06% 到 6.68%，推理成本降低 24%。 |
+| 2026-09 | [Deploying an HSTU Generative Recommender with NVIDIA Dynamo-Triton](https://developer.nvidia.com/blog/deploying-an-hstu-generative-recommender-with-nvidia-dynamo-triton/) | NVIDIA Technical Blog | en | Takes HSTU from PyTorch to production serving with AOTInductor and a FlexKV cache; up to 5.93x faster for the eight-layer model. |
+| 2026-09 | [GR-Inference：面向生成式推荐的推理系统设计与性能评估](https://developer.nvidia.cn/blog/gr-inference-generative-recommendation-inference-system-design-performance-evaluation/) | NVIDIA 技术博客 | zh | Semantic ID 生成式推荐的 beam search 推理系统，拆分 KV cache、GPU 上做 SID 前缀树；吞吐是 SGLang 的 1.50 到 2.53 倍，已在小红书和唯品会上线。 |
+| 2026-08 | [From Models to Products: LLMs for Recommendation at Spotify Scale](https://research.atspotify.com/2026/8/from-models-to-products-llms-for-recommendation-at-spotify-scale) | Spotify Research | en | How Spotify takes Semantic-ID generative recommendation to production, including GLIDE for podcasts. |
+| 2026-08 | [From User Sequences to Scaling Laws: A Multi-Stage Architecture for Meta's Ads Ranking](https://engineering.fb.com/2026/08/05/ml-applications/from-user-sequences-to-scaling-laws-a-multi-stage-architecture-for-metas-ads-ranking/) | Engineering at Meta | en | Splits the ads sequence model into an offline long-history stage and an online real-time stage. |
+| 2026-08 | [How Generative Recommenders Are Redefining RecSys at Scale](https://developer.nvidia.com/blog/how-generative-recommenders-are-redefining-recsys-at-scale/) | NVIDIA Technical Blog | en | NVIDIA's recsys-examples and embedding cache for HSTU and Semantic-ID models; training MFU 31.40% vs 7.65% on two DGX H100 nodes. |
+| 2026-06 | [From Scoring to Spelling: Rebuilding Ads Retrieval at Instacart](https://tech.instacart.com/from-scoring-to-spelling-rebuilding-ads-retrieval-at-instacart-cf36b4e8d1bb) | Instacart Tech | en | Generative Semantic-ID ad retrieval replaced an encoder scorer; Instacart reports +5% CTR and +34% add-to-carts in an A/B test. |
+| 2026-04 | [NVIDIA Platform Delivers Lowest Token Cost Enabled by Extreme Co-Design](https://developer.nvidia.com/blog/nvidia-platform-delivers-lowest-token-cost-enabled-by-extreme-co-design) | NVIDIA Technical Blog | en | MLPerf Inference v6.0 adds DLRMv3, a generative recommendation benchmark; NVIDIA's submission on recsys-examples reaches 99,997 queries per second. |
+| 2026-03 | [How LinkedIn Is Improving the Feed to Show More Relevant, Authentic Professional Content](https://news.linkedin.com/2026/ImprovingTheFeed) | LinkedIn Newsroom | en | LinkedIn says feed ranking now uses larger sequence models it calls Generative Recommenders. |
+| 2026-03 | [Build Industrial-Scale Generative Recommenders with GPU-Optimized Retrieval and Training (GTC 2026, S81689)](https://www.nvidia.com/en-us/on-demand/session/gtc26-s81689/) | NVIDIA GTC | en | GTC talk on lessons from large GR deployments that merge retrieval and ranking. |
+| 2026-03 | [基于 NVIDIA HPC 打造端到端生成式推荐 OneRec 训练 (GTC 2026, S81984)](https://www.nvidia.com/en-us/on-demand/session/gtc26-s81984/) | NVIDIA GTC | zh | 快手 OneRec 团队讲 OneRec 训练在英伟达 GPU 上的单机算力和多机 RDMA 联合优化。 |
+| 2025-12 | [破解集合价值建模与实时推理难题：生成式召回大模型的工业级落地实践](https://hub.baai.ac.cn/view/51060) | 阿里妈妈技术（智源社区转载） | zh | 阿里妈妈搜索广告的三种生成式召回方法（GFlowGR、NEZHA、VALUE），文中报告整体收入提升约 8%。 |
+| 2025-11 | [Meta's Generative Ads Model (GEM): The Central Brain Accelerating Ads Recommendation AI Innovation](https://engineering.fb.com/2025/11/10/ml-applications/metas-generative-ads-model-gem-the-central-brain-accelerating-ads-recommendation-ai-innovation/) | Engineering at Meta | en | GEM, an LLM-scale ads foundation model that transfers what it learns to downstream ranking models. |
+| 2025-09 | [Semantic IDs for Generative Search and Recommendation](https://research.atspotify.com/2025/9/semantic-ids-for-generative-search-and-recommendation) | Spotify Research | en | Shows that IDs tuned for search or rec alone do poorly in a joint model and proposes shared IDs. |
+| 2025-06 | [NVIDIA recsys-examples：生成式推荐系统大规模训练推理的高效实践（上篇）](https://developer.nvidia.cn/blog/nvidia-recsys-generative-recommenders-1) | NVIDIA 技术博客 | zh | 介绍 recsys-examples 如何做大规模 GR 训练与推理，包括 HSTU 算子、混合并行和动态 embedding。 |
+| 2025-01 | [NVIDIA TensorRT-LLM 在推荐广告及搜索广告的生成式召回的加速实践](https://developer.nvidia.cn/blog/nvidia-tensorrt-llm-ad-generation/) | NVIDIA 技术博客 | zh | 京东和英伟达合写，京东广告的大模型生成式召回用 TensorRT-LLM 部署，100 ms 时延内吞吐超过基线 5 倍。 |
 <!-- END:articles -->
 
 ## Datasets
@@ -243,10 +254,10 @@ Posts and talks from teams that run GR in production. Figures in the notes are t
 
 ## Foundations
 
-Work from before 2025 that most of the systems above build on.
+Work from before 2025 that later systems build on.
 
 <!-- BEGIN:foundations -->
-| Date | Work | Org | Stage | Why it matters |
+| Date | Work | Org | Stage | Note |
 |---|---|---|---|---|
 | 2024-11 | [KuaiFormer](https://arxiv.org/abs/2411.10057) | Kuaishou | retrieval | No figure in abstract; reports higher average daily usage time |
 | 2024-11 | [LEADRE](https://arxiv.org/abs/2411.13789) | Tencent | retrieval | GMV +1.57% and +1.17% for served users |
@@ -272,6 +283,13 @@ Each entry carries one stage tag.
 | `training-serving` | Training systems, inference engines, latency and cost |
 | `search` / `ads` | End-to-end systems that span a whole search or ads pipeline, including bidding |
 
+## How entries are chosen
+
+- **Deployed means the authors say so.** A system goes under Deployed systems only if its abstract reports an online A/B test or production traffic. The list does not verify this independently.
+- **Numbers come from the source.** Each gain is quoted from the linked abstract. When the abstract gives no figure, the entry says "No figure in abstract".
+- **Company names come from the paper.** The abstract, the title or the author affiliations on the first page. Taobao, Tmall and Alibaba stay separate when a paper names them that way, so the company count treats them as three.
+- **One source of truth.** All entries live in [`data/`](data). [`scripts/render_readme.py`](scripts/render_readme.py) builds the tables above and [`scripts/build_site.py`](scripts/build_site.py) builds the website. CI fails if the README and the data disagree, and a weekly job refreshes stars and checks links.
+
 ## Related lists
 
 - [Doragd/Algorithm-Practice-in-Industry](https://github.com/Doragd/Algorithm-Practice-in-Industry): industrial search, ads and recommendation articles, mostly in Chinese.
@@ -279,13 +297,6 @@ Each entry carries one stage tag.
 - [HaFred/awesome-generative-recsys](https://github.com/HaFred/awesome-generative-recsys): daily arXiv feed of GR papers.
 - [WLiK/LLM4Rec-Awesome-Papers](https://github.com/WLiK/LLM4Rec-Awesome-Papers) and [CHIANGEL/Awesome-LLM-for-RecSys](https://github.com/CHIANGEL/Awesome-LLM-for-RecSys): LLMs for recommendation.
 - [gabriben/awesome-generative-information-retrieval](https://github.com/gabriben/awesome-generative-information-retrieval): generative IR and search.
-
-## How entries are chosen
-
-- **Deployed means the authors say so.** A system goes under Deployed systems only if its abstract reports an online A/B test or production traffic. The list does not verify this independently.
-- **Numbers come from the source.** Each gain is quoted from the linked abstract. When the abstract gives no figure, the entry says "No figure in abstract".
-- **Company names come from the paper.** The abstract, the title or the author affiliations on the first page.
-- **One source of truth.** All entries live in [`data/`](data). [`scripts/render_readme.py`](scripts/render_readme.py) builds the tables above and [`scripts/build_site.py`](scripts/build_site.py) builds the website. CI fails if the README and the data disagree, and a weekly job refreshes stars and checks links.
 
 ## Contributing
 
