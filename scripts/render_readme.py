@@ -107,7 +107,6 @@ def block(name, lang):
             ("Awesome", "https://awesome.re/badge.svg", "https://awesome.re"),
             ("网站" if zh else "Website", shield("website", "live", "cfe8f3"), SITE),
             ("CI", f"{gh}/actions/workflows/ci.yml/badge.svg", f"{gh}/actions/workflows/ci.yml"),
-            ("Stars", f"https://img.shields.io/github/stars/{repo}?style=flat&color=fce5c7&labelColor=5a5a5a", f"{gh}/stargazers"),
             ("许可证" if zh else "License", shield("license", "MIT", "d5ead8"), "LICENSE"),
         ]
         row1 = " ".join(f"[![{alt}]({src})]({href})" for alt, src, href in badges)
