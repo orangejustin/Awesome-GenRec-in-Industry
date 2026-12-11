@@ -17,7 +17,7 @@
 
 <!-- BEGIN:badges -->
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![网站](https://img.shields.io/badge/website-live-cfe8f3?style=flat&labelColor=5a5a5a)](https://orangejustin.github.io/Awesome-GenRec-in-Industry/) [![CI](https://github.com/orangejustin/Awesome-GenRec-in-Industry/actions/workflows/ci.yml/badge.svg)](https://github.com/orangejustin/Awesome-GenRec-in-Industry/actions/workflows/ci.yml) [![许可证](https://img.shields.io/badge/license-MIT-d5ead8?style=flat&labelColor=5a5a5a)](LICENSE)<br>
-<sub>72 个已上线系统 · 19 家公司 · 8 篇论文 · 20 篇工程文章 · 13 个数据集 · 27 个开源仓库 · 最新收录 2026-12 · <a href="#how-entries-are-chosen">收录标准</a></sub>
+<sub>73 个已上线系统 · 19 家公司 · 8 篇论文 · 20 篇工程文章 · 13 个数据集 · 27 个开源仓库 · 最新收录 2026-12 · <a href="#how-entries-are-chosen">收录标准</a></sub>
 <!-- END:badges -->
 
 **[网站](https://orangejustin.github.io/Awesome-GenRec-in-Industry/)** &nbsp;·&nbsp; **[从哪里读起](#where-to-start)** &nbsp;·&nbsp; **[已上线系统](#deployed-systems)** &nbsp;·&nbsp; **[目录](#contents)** &nbsp;·&nbsp; **[参与贡献](CONTRIBUTING.md)** &nbsp;·&nbsp; [English](README.md) · **简体中文**
@@ -79,6 +79,7 @@
 <!-- BEGIN:reports_rec -->
 | 时间 | 系统 | 公司 | 环节 | 上线情况 | 报告的线上收益 |
 |---|---|---|---|---|---|
+| 2026-12 | [SCENE](https://arxiv.org/abs/2612.10396) | Meta | retrieval | I2I retrieval on Meta's short-video platform; MLLM embedding service for cold-start videos, reasoning used in training only | Watch time +31.5% on I2I retrieval traffic, +3.6% overall |
 | 2026-11 | [RedMall](https://arxiv.org/abs/2611.08519) | Xiaohongshu | one-model | Online A/B tests in e-commerce recommendation and ads scenarios | ADVV +2.24%, CTR +0.59%, GMV +1.08%, daily active buyers +0.95% |
 | 2026-09 | [GRP v0.1](https://arxiv.org/abs/2609.36688) | Snap | one-model | Short-video surface; moved from an extra retrieval source to replacing sources and bypassing the early and late rankers | Retrieval only: view time +0.46%, shares +0.77%; with ranker bypass: view time +0.82%, shares +2.56% |
 | 2026-09 | [OneTrans-V2](https://arxiv.org/abs/2609.28589) | ByteDance | one-model | Deployed across retrieval, pre-ranking and ranking in a large industrial recommender | GMV +9.74%; 3.2x the throughput of the cascade it replaces on the same hardware |
