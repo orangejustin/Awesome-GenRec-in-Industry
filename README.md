@@ -17,7 +17,7 @@ Gains are quoted from each source and are not comparable across companies.
 
 <!-- BEGIN:badges -->
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Website](https://img.shields.io/badge/website-live-cfe8f3?style=flat&labelColor=5a5a5a)](https://orangejustin.github.io/Awesome-GenRec-in-Industry/) [![CI](https://github.com/orangejustin/Awesome-GenRec-in-Industry/actions/workflows/ci.yml/badge.svg)](https://github.com/orangejustin/Awesome-GenRec-in-Industry/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-MIT-d5ead8?style=flat&labelColor=5a5a5a)](LICENSE)<br>
-<sub>72 deployed systems · 19 companies · 8 papers · 20 articles · 13 datasets · 27 code repos · newest entry 2026-12 · <a href="#how-entries-are-chosen">how entries are chosen</a></sub>
+<sub>73 deployed systems · 19 companies · 8 papers · 20 articles · 13 datasets · 27 code repos · newest entry 2026-12 · <a href="#how-entries-are-chosen">how entries are chosen</a></sub>
 <!-- END:badges -->
 
 **[Website](https://orangejustin.github.io/Awesome-GenRec-in-Industry/)** &nbsp;·&nbsp; **[Where to start](#where-to-start)** &nbsp;·&nbsp; **[Deployed systems](#deployed-systems)** &nbsp;·&nbsp; **[Contents](#contents)** &nbsp;·&nbsp; **[Contributing](CONTRIBUTING.md)** &nbsp;·&nbsp; **English** · [简体中文](README.zh-CN.md)
@@ -75,6 +75,7 @@ Systems whose authors report an online A/B test or production traffic, newest fi
 <!-- BEGIN:reports_rec -->
 | Date | System | Company | Stage | Deployment | Reported online gain |
 |---|---|---|---|---|---|
+| 2026-12 | [SCENE](https://arxiv.org/abs/2612.10396) | Meta | retrieval | I2I retrieval on Meta's short-video platform; MLLM embedding service for cold-start videos, reasoning used in training only | Watch time +31.5% on I2I retrieval traffic, +3.6% overall |
 | 2026-11 | [RedMall](https://arxiv.org/abs/2611.08519) | Xiaohongshu | one-model | Online A/B tests in e-commerce recommendation and ads scenarios | ADVV +2.24%, CTR +0.59%, GMV +1.08%, daily active buyers +0.95% |
 | 2026-09 | [GRP v0.1](https://arxiv.org/abs/2609.36688) | Snap | one-model | Short-video surface; moved from an extra retrieval source to replacing sources and bypassing the early and late rankers | Retrieval only: view time +0.46%, shares +0.77%; with ranker bypass: view time +0.82%, shares +2.56% |
 | 2026-09 | [OneTrans-V2](https://arxiv.org/abs/2609.28589) | ByteDance | one-model | Deployed across retrieval, pre-ranking and ranking in a large industrial recommender | GMV +9.74%; 3.2x the throughput of the cascade it replaces on the same hardware |

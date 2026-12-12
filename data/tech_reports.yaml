@@ -1,4 +1,15 @@
 # Industrial tech reports and deployed systems. One entry per system version.
+- system: SCENE
+  title: Learning Semantic and Co-engagement Aware Embedding for Item-to-Item Recommendation
+  url: https://arxiv.org/abs/2612.10396
+  org: Meta
+  date: 2026-12
+  scenario: rec
+  stage: retrieval
+  online: I2I retrieval on Meta's short-video platform; MLLM embedding service for cold-start videos, reasoning used in training only
+  gain: Watch time +31.5% on I2I retrieval traffic, +3.6% overall
+  code: null
+  checked: '2026-12-11'
 - system: RedMall
   title: 'RedMall: Generative Recommendation for Large-Scale E-commerce'
   url: https://arxiv.org/abs/2611.08519
