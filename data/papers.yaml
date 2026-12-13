@@ -1,4 +1,20 @@
 # Papers that are not industrial tech reports. stage: tokenization|retrieval|pre-ranking|ranking|re-ranking|one-model|training-serving
+- title: Efficient Wide-Beam Generative Retrieval with Model-Native Trie Decoding and Shared-Context Attention
+  url: https://arxiv.org/abs/2611.22309
+  org: LinkedIn
+  date: 2026-11
+  venue: arXiv
+  stage: training-serving
+  note: Moves trie-constrained decoding into the model and shares context attention across beams; up to 5.57x throughput for wide-beam generative retrieval.
+  limit: Measured on production-derived replays; no online A/B test.
+- title: 'RecoGEM: A Serving System for Production-Scale Generative Recommendation'
+  url: https://arxiv.org/abs/2611.12296
+  org: Kuaishou
+  date: 2026-11
+  venue: arXiv
+  stage: training-serving
+  note: Serving system for generative recommendation, in production at Kuaishou for over nine months; peak 60,000 QPS at under 80 ms P99.
+  limit: A systems paper; no online A/B metrics.
 - title: 'GRACE: Generative Recommender Acceleration Engine for Real-Time Ads Retrieval'
   url: https://arxiv.org/abs/2608.00938
   org: Meta
@@ -15,6 +31,14 @@
   stage: one-model
   note: Adds reasoning to OneRec-style models through item-token pre-training, a chain-of-thought SFT format and staged RL.
   limit: Gains are on internal benchmarks; no online A/B figures in the abstract.
+- title: Versioned Late Materialization for Ultra-Long Sequence Training in Recommendation Systems at Scale
+  url: https://arxiv.org/abs/2604.24806
+  org: Meta
+  date: 2026-04
+  venue: arXiv
+  stage: training-serving
+  note: Training-data infrastructure that materializes user sequences late, so HSTU-style models can train on much longer histories.
+  limit: Data infrastructure, not a GR model; the reported online gains come from the longer sequences it enables.
 - title: 'MTServe: Efficient Serving for Generative Recommendation Models with Hierarchical Caches'
   url: https://arxiv.org/abs/2604.22881
   org: Meituan, NVIDIA

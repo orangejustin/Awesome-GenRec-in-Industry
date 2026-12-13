@@ -1,4 +1,8 @@
 # Public datasets and benchmarks useful for GR. Scale fields are filled only after reading the dataset card.
+- name: KuaiRecV2
+  url: https://github.com/cxli2333/KuaiRecV2
+  domain: Short video (Kuaishou, 2026)
+  good_for: A month of logs from 124K users with 8-level Semantic IDs and multimodal embeddings, built for continual-learning and multi-task benchmarks
 - name: VK-LSVD
   url: https://huggingface.co/datasets/deepvk/VK-LSVD
   domain: Short video (VK, 2026)

@@ -134,3 +134,8 @@
   implements: How Well Does Generative Recommendation Generalize? (KDD 2026 oral)
   stars: 52
   pushed: 2026-10-25
+- repo: Gabriel-reina/ReSID
+  official: true
+  implements: ReSID long-tail generative retrieval (Alibaba)
+  stars: 20
+  pushed: '2026-12-12'

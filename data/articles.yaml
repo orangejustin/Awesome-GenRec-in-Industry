@@ -6,6 +6,13 @@
   lang: en
   stage: ranking
   note: Retrieves the relevant parts of very long user histories for ads ranking instead of feeding longer sequences.
+- title: Shopify's generative discovery model
+  url: https://shopify.engineering/generative-discovery
+  date: 2026-11
+  source: Shopify Engineering
+  lang: en
+  stage: retrieval
+  note: One generative model trained on both search and recommendation data produces product candidates as three-token Semantic IDs; companion post to the SID-LLM report.
 - title: 'GenRecs Tokenization: Transforming Ads Recommendation at Meta with Stable Model Vocabulary'
   url: https://engineering.fb.com/2026/10/19/ml-applications/genrecs-tokenization-transforming-ads-recommendation-at-meta-with-stable-model-vocabulary/
   date: 2026-10
@@ -69,6 +76,13 @@
   lang: en
   stage: training-serving
   note: NVIDIA's recsys-examples and embedding cache for HSTU and Semantic-ID models; training MFU 31.40% vs 7.65% on two DGX H100 nodes.
+- title: 'GenRec: Towards LLM-Native Recommendation at Netflix'
+  url: https://netflixtechblog.com/genrec-towards-llm-native-recommendation-at-netflix-f20be6f643e3
+  date: 2026-07
+  source: Netflix Technology Blog
+  lang: en
+  stage: ranking
+  note: How Netflix post-trains its foundation model into an LLM-backed ranker and serves it; blog companion to the GenRec paper.
 - title: 'From Scoring to Spelling: Rebuilding Ads Retrieval at Instacart'
   url: https://tech.instacart.com/from-scoring-to-spelling-rebuilding-ads-retrieval-at-instacart-cf36b4e8d1bb
   date: 2026-06
@@ -104,6 +118,13 @@
   lang: zh
   stage: training-serving
   note: 快手 OneRec 团队讲 OneRec 训练在英伟达 GPU 上的单机算力和多机 RDMA 联合优化。
+- title: The generative recommender behind Shopify's commerce engine
+  url: https://shopify.engineering/generative-recommendations
+  date: 2026-02
+  source: Shopify Engineering
+  lang: en
+  stage: retrieval
+  note: An HSTU-based autoregressive recommender over raw buyer event sequences, serving Shopify storefronts and the Shop app.
 - title: 破解集合价值建模与实时推理难题：生成式召回大模型的工业级落地实践
   url: https://hub.baai.ac.cn/view/51060
   date: 2025-12
