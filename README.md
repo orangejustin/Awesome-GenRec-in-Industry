@@ -255,31 +255,31 @@ Posts and talks from teams that run GR in production. Figures in the notes are t
 <!-- BEGIN:code -->
 | Repo | Implements | Official | Stars |
 |---|---|---|---|
-| [meta-recsys/generative-recommenders](https://github.com/meta-recsys/generative-recommenders) | HSTU (Meta) | ✅ | 2041 |
-| [AkaliKong/MiniOneRec](https://github.com/AkaliKong/MiniOneRec) | Minimal OneRec reproduction |  | 2006 |
+| [meta-recsys/generative-recommenders](https://github.com/meta-recsys/generative-recommenders) | HSTU (Meta) | ✅ | 2047 |
+| [AkaliKong/MiniOneRec](https://github.com/AkaliKong/MiniOneRec) | Minimal OneRec reproduction |  | 2014 |
 | [datawhalechina/torch-rechub](https://github.com/datawhalechina/torch-rechub) | PyTorch recommendation framework with HSTU, HLLM and TIGER implementations |  | 1249 |
-| [Kuaishou-OneRec/OpenOneRec](https://github.com/Kuaishou-OneRec/OpenOneRec) | Open GR foundation model and benchmark (Kuaishou) | ✅ | 993 |
-| [EdoardoBotta/RQ-VAE-Recommender](https://github.com/EdoardoBotta/RQ-VAE-Recommender) | TIGER (RQ-VAE Semantic IDs, generative retrieval) |  | 862 |
-| [snap-research/GRID](https://github.com/snap-research/GRID) | GR framework with Semantic IDs (Snap) | ✅ | 775 |
-| [bytedance/HLLM](https://github.com/bytedance/HLLM) | Hierarchical LLMs for item and user modeling (ByteDance) | ✅ | 621 |
-| [alibaba/TorchEasyRec](https://github.com/alibaba/TorchEasyRec) | Alibaba recsys framework with HSTU, ULTRA-HSTU, HSTU-OneRank and HSTU-Match models | ✅ | 498 |
-| [NVIDIA/recsys-examples](https://github.com/NVIDIA/recsys-examples) | NVIDIA reference for HSTU training and inference (TorchRec, Megatron-Core, paged KV cache) and a Semantic-ID GR example | ✅ | 372 |
+| [Kuaishou-OneRec/OpenOneRec](https://github.com/Kuaishou-OneRec/OpenOneRec) | Open GR foundation model and benchmark (Kuaishou) | ✅ | 996 |
+| [EdoardoBotta/RQ-VAE-Recommender](https://github.com/EdoardoBotta/RQ-VAE-Recommender) | TIGER (RQ-VAE Semantic IDs, generative retrieval) |  | 861 |
+| [snap-research/GRID](https://github.com/snap-research/GRID) | GR framework with Semantic IDs (Snap) | ✅ | 776 |
+| [bytedance/HLLM](https://github.com/bytedance/HLLM) | Hierarchical LLMs for item and user modeling (ByteDance) | ✅ | 620 |
+| [alibaba/TorchEasyRec](https://github.com/alibaba/TorchEasyRec) | Alibaba recsys framework with HSTU, ULTRA-HSTU, HSTU-OneRank and HSTU-Match models | ✅ | 501 |
+| [NVIDIA/recsys-examples](https://github.com/NVIDIA/recsys-examples) | NVIDIA reference for HSTU training and inference (TorchRec, Megatron-Core, paged KV cache) and a Semantic-ID GR example | ✅ | 374 |
 | [wangshy31/OneRec-Think](https://github.com/wangshy31/OneRec-Think) | OneRec-Think | ✅ | 289 |
-| [XiaoLongtaoo/TIGER](https://github.com/XiaoLongtaoo/TIGER) | TIGER in PyTorch (RQ-VAE Semantic IDs plus seq2seq) |  | 271 |
+| [XiaoLongtaoo/TIGER](https://github.com/XiaoLongtaoo/TIGER) | TIGER in PyTorch (RQ-VAE Semantic IDs plus seq2seq) |  | 272 |
+| [vllm-project/vllm-gr](https://github.com/vllm-project/vllm-gr) | Efficient inference for GR models | ✅ | 254 |
 | [selous123/al_sid](https://github.com/selous123/al_sid) | FORGE: Semantic IDs for industrial generative retrieval (KDD 2026) | ✅ | 246 |
-| [vllm-project/vllm-gr](https://github.com/vllm-project/vllm-gr) | Efficient inference for GR models | ✅ | 243 |
-| [kaipengm2/2025-tencent-advertising-algorithm-competition-finalist](https://github.com/kaipengm2/2025-tencent-advertising-algorithm-competition-finalist) | Finalist solution, 2025 Tencent Advertising Algorithm Competition (all-modality GR) |  | 214 |
+| [kaipengm2/2025-tencent-advertising-algorithm-competition-finalist](https://github.com/kaipengm2/2025-tencent-advertising-algorithm-competition-finalist) | Finalist solution, 2025 Tencent Advertising Algorithm Competition (all-modality GR) |  | 213 |
 | [NVIDIA-Merlin/HierarchicalKV](https://github.com/NVIDIA-Merlin/HierarchicalKV) | NVIDIA GPU hash table for embeddings, used by DynamicEmb in recsys-examples (HierarchicalKV paper) | ✅ | 211 |
 | [HonghuiBao2000/LETTER](https://github.com/HonghuiBao2000/LETTER) | Learnable item tokenization (CIKM 2024) | ✅ | 198 |
 | [snailma0229/GR](https://github.com/snailma0229/GR) | Generative regression for watch-time prediction (WWW 2026) | ✅ | 198 |
-| [benchen4395/onesearch-family](https://github.com/benchen4395/onesearch-family) | OneSearch and OneSearch-V2, Kuaishou's end-to-end generative e-commerce search | ✅ | 181 |
+| [benchen4395/onesearch-family](https://github.com/benchen4395/onesearch-family) | OneSearch and OneSearch-V2, Kuaishou's end-to-end generative e-commerce search | ✅ | 182 |
 | [AMAP-ML/DreamX-Rec](https://github.com/AMAP-ML/DreamX-Rec) | DreamX-Rec series of GR models (Amap) | ✅ | 179 |
 | [eugeneyan/semantic-ids-llm](https://github.com/eugeneyan/semantic-ids-llm) | Tutorial code for an LLM-recommender hybrid on Semantic IDs |  | 150 |
 | [facebookresearch/RPG_KDD2025](https://github.com/facebookresearch/RPG_KDD2025) | RPG (KDD 2025): parallel generation of long Semantic IDs | ✅ | 149 |
-| [phonism/genrec](https://github.com/phonism/genrec) | PyTorch GR toolkit with RQ-VAE Semantic IDs, Transformer retrieval and distributed training |  | 146 |
+| [phonism/genrec](https://github.com/phonism/genrec) | PyTorch GR toolkit with RQ-VAE Semantic IDs, Transformer retrieval and distributed training |  | 149 |
 | [WestbrookLong/OneTrans_Pytorch](https://github.com/WestbrookLong/OneTrans_Pytorch) | OneTrans in PyTorch |  | 125 |
 | [sohu-mptc/FlashRec](https://github.com/sohu-mptc/FlashRec) | CUDA-graph inference engine for wide beam search over Semantic IDs (Sohu) | ✅ | 83 |
-| [junchen-fu/DIGER](https://github.com/junchen-fu/DIGER) | Differentiable Semantic IDs, an end-to-end learnable tokenizer | ✅ | 71 |
+| [junchen-fu/DIGER](https://github.com/junchen-fu/DIGER) | Differentiable Semantic IDs, an end-to-end learnable tokenizer | ✅ | 72 |
 | [cynthia-shengjia/Generative-Recommendation-Benchmark](https://github.com/cynthia-shengjia/Generative-Recommendation-Benchmark) | Generative recommendation benchmark (ZLST-Project) | ✅ | 69 |
 | [Jamesding000/MemGen-GR](https://github.com/Jamesding000/MemGen-GR) | How Well Does Generative Recommendation Generalize? (KDD 2026 oral) | ✅ | 52 |
 | [Gabriel-reina/ReSID](https://github.com/Gabriel-reina/ReSID) | ReSID long-tail generative retrieval (Alibaba) | ✅ | 20 |
