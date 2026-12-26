@@ -1,4 +1,59 @@
 # Industrial tech reports and deployed systems. One entry per system version.
+- system: S2T-PO
+  title: 'From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation'
+  url: https://arxiv.org/abs/2612.35210
+  org: Kuaishou
+  date: 2026-12
+  scenario: ads
+  stage: retrieval
+  online: Fully deployed since September 2026 as the generative retrieval policy in several Kuaishou ad scenarios, over 300M ad retrieval requests per day; 7-day A/B test in two of them
+  gain: 'Mini-games: advertiser value (ADVV) +2.56%, cost +0.54%; novel reader: ADVV +9.36%, cost +0.62%'
+  code: null
+  checked: '2026-12-26'
+- system: GCR
+  title: 'Generative Contextual Ranking: Request-Level Global Optimization of Recommendation Slates'
+  url: https://arxiv.org/abs/2612.25623
+  org: Meta
+  date: 2026-12
+  scenario: rec
+  stage: re-ranking
+  online: A/B test as a re-ranker on a large short-video platform (not named); traffic share and full launch not stated
+  gain: Watch time +0.60%, views +0.23%, reshares +2.84%, follows +4.85% (figures lightly perturbed by the authors)
+  code: null
+  checked: '2026-12-26'
+- system: FiGen
+  title: 'FiGen: Fine-Grained Generation for Interaction-Enhanced Pre-Ranking in Short-Video Search'
+  url: https://arxiv.org/abs/2612.22932
+  org: Kuaishou
+  date: 2026-12
+  scenario: search
+  stage: pre-ranking
+  online: Deployed in Kuaishou Search pre-ranking; 7-day A/B test on 20% of search traffic, split between the two arms. The generator produces embeddings for late interaction, and scoring stays discriminative
+  gain: Query reformulation rate -0.151% (lower is better), video playback duration +0.232%, share of page views with strongly relevant top-4 results +0.143%
+  code: null
+  checked: '2026-12-26'
+- system: TopoSID
+  title: 'TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation'
+  url: https://arxiv.org/abs/2612.20909
+  org: Alibaba
+  date: 2026-12
+  scenario: ads
+  stage: tokenization
+  online: Large e-commerce advertising platform (not named); 10-day A/B test on 10% of live traffic, full rollout not stated
+  gain: Ad revenue +1.77%, ROI +2.90%, GMV +4.64%
+  code: null
+  checked: '2026-12-26'
+- system: CEMA
+  title: 'CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP'
+  url: https://arxiv.org/abs/2612.18101
+  org: Alibaba
+  date: 2026-12
+  scenario: rec
+  stage: retrieval
+  online: Amap homepage feeds, full traffic for three months; 5-day A/B test with 9% of traffic per arm. A multimodal LLM embedding that adds one retrieval channel; it does not generate items
+  gain: Card CTR +2.94% (PV) and +2.25% (UV), card clicks per user +2.51%, feed DAU +2.39%
+  code: null
+  checked: '2026-12-26'
 - system: OPERA
   title: OPERA Technical Report
   url: https://arxiv.org/abs/2612.12810
@@ -54,6 +109,17 @@
   gain: Watch time +31.5% on I2I retrieval traffic, +3.6% overall
   code: null
   checked: '2026-12-11'
+- system: REM
+  title: 'From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search'
+  url: https://arxiv.org/abs/2611.35508
+  org: Taobao
+  date: 2026-11
+  scenario: search
+  stage: re-ranking
+  online: Taobao visual search, staged rollout across 5,600+ categories; two-week A/B tests with 5% of traffic per treatment. LLMs supply product and query attributes, and a rule-based fusion re-orders the results
+  gain: CTR +1.19%, CVR +1.87%, transactions +2.16%, GMV +4.11% against weighted-score re-ranking
+  code: null
+  checked: '2026-12-26'
 - system: MT-STAR
   title: 'MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan''s Local-Life Services'
   url: https://arxiv.org/abs/2611.36946
@@ -208,6 +274,83 @@
   gain: Cost +2.32%, target cost +3.57%
   code: null
   checked: 2026-12-08
+- system: WeSearch
+  title: 'WeSearch: A Unified Model-Centric Retrieval Framework for WeChat Search'
+  url: https://arxiv.org/abs/2611.00530
+  org: Tencent
+  date: 2026-10
+  scenario: search
+  stage: retrieval
+  online: WeChat Search, 100% of production traffic; one-month A/B test. Retrieves by query-relevant cluster and drops fixed Semantic IDs, so it does not generate items
+  gain: CTR +0.68%, SERP dwell time +0.71%, article clicks per user +2.27%; retrieval resource cost -41%
+  code: null
+  checked: '2026-12-26'
+- system: Refiner
+  title: Latent Residual Reasoning for Ranking in Generative Recommendation
+  url: https://arxiv.org/abs/2610.36890
+  org: Meituan
+  date: 2026-10
+  scenario: rec
+  stage: ranking
+  online: Runs on top of the production MTGR ranker at Meituan; 7-day A/B test on 1% of traffic, full rollout not stated
+  gain: PV-CTR +0.75%, UV-CTR +0.12%, orders +0.19%, GMV +0.46%
+  code: null
+  checked: '2026-12-26'
+- system: OneLatent
+  title: 'OneLatent: Latent Reasoning for Efficient Foundation Recommendation Models'
+  url: https://arxiv.org/abs/2610.30675
+  org: Kuaishou
+  date: 2026-10
+  scenario: ads
+  stage: retrieval
+  online: One sub-scenario of Kuaishou local-services ads, rolled out to all production traffic; 7-day A/B test with 5% of traffic per group, as an added retrieval channel with asynchronous inference
+  gain: Impressions +2.566%, ad spend +5.157%; revenue +9.6% is an estimate, not a direct measurement
+  code: null
+  checked: '2026-12-26'
+- system: SPAR
+  title: 'SPAR: Stepwise Personalized Autoregressive Recommendation with Prefix-Balanced Semantic IDs'
+  url: https://arxiv.org/abs/2610.27898
+  org: Alibaba
+  date: 2026-10
+  scenario: rec
+  stage: retrieval
+  online: Youku homepage recommendation; 7-day A/B test with about 10% of traffic per bucket, full rollout not stated
+  gain: Play conversion rate +3.38%, time spent per user +3.95%, total time spent +3.98%
+  code: null
+  checked: '2026-12-26'
+- system: AGR
+  title: 'AGR: Agentic Generative Retrieval with Tool-Augmented Search'
+  url: https://arxiv.org/abs/2610.26831
+  org: Kuaishou
+  date: 2026-10
+  scenario: search
+  stage: retrieval
+  online: Kuaishou Search; 7-day A/B test with 10% of users per arm, full rollout not stated
+  gain: Relevance +0.205%, query reformulation rate -0.690% (lower is better), search penetration +0.060%
+  code: null
+  checked: '2026-12-26'
+- system: TransX
+  title: 'TransX Technical Report: Scaling Sequence Transduction for Recommendation'
+  url: https://arxiv.org/abs/2610.20913
+  org: LinkedIn
+  date: 2026-10
+  scenario: rec
+  stage: ranking
+  online: LinkedIn, about 20K requests per second; three separate A/B tests with about 20% of eligible traffic per arm. The online versions are discriminative; the Semantic-ID and generative slate variants are offline only
+  gain: 'Click ranking: CTR +6.02%, conversion +4.45%; retrieval: CTR +2.96%; notification slate ranking: conversion +1.33%'
+  code: null
+  checked: '2026-12-26'
+- system: WeGR
+  title: 'WeGR: Towards Unified Generative Retrieval via Behavior-aware Tokenization and Preference Alignment'
+  url: https://arxiv.org/abs/2610.16979
+  org: Tencent
+  date: 2026-10
+  scenario: search
+  stage: retrieval
+  online: WeChat e-commerce search (named in v1 of the paper only); A/B test from June 22 to August 4, traffic share not disclosed
+  gain: Orders +2.539%, CTR +1.508%, CVR +1.381%; CPU -25.5%, GPU -26.1%
+  code: null
+  checked: '2026-12-26'
 - system: UGR
   title: 'UGR: Unified Generative Ranking for Heterogeneous E-commerce Recommendation'
   url: https://arxiv.org/abs/2610.39426
@@ -263,6 +406,39 @@
   gain: UCTCVR +0.29%, GMV +1.16%
   code: null
   checked: 2026-12-08
+- system: UNIQUE
+  title: 'UNIQUE: A Unified Retrieval and Ranking System for Large-Scale Feed Recommendation'
+  url: https://arxiv.org/abs/2609.23718
+  org: Baidu
+  date: 2026-09
+  scenario: rec
+  stage: retrieval
+  online: Baidu app homepage feed, discovery page and short video; serves all requests in the retrieval stage, where it supplies 22.5% of candidates. One-week full online A/B test
+  gain: Watch duration +0.96%, distribution volume +1.08%, user retention +0.70%
+  code: null
+  checked: '2026-12-26'
+- system: OneBid
+  title: 'OneBid: A Unified Auto-Bidding Foundation Model for Diverse oCPX Advertising Scenarios'
+  url: https://arxiv.org/abs/2609.21550
+  org: Kuaishou
+  date: 2026-09
+  scenario: ads
+  stage: ads
+  online: Kuaishou oCPX ads, fully deployed since May 2026; A/B tests on 33% of traffic. Generates bids, not items
+  gain: 'ADVV +2.2% overall; by goal: ROAS +13.1%, purchase +2.5%, activation +1.8%'
+  code: null
+  checked: '2026-12-26'
+- system: UniPolicy
+  title: 'UniPolicy: Unified Objective-Specific Policies for Generative Search Advertising'
+  url: https://arxiv.org/abs/2609.20630
+  org: Meituan
+  date: 2026-09
+  scenario: ads
+  stage: retrieval
+  online: A search advertising retrieval system from Meituan (platform not named); 7-day A/B test, traffic share and full rollout not stated
+  gain: CTR +0.71%, RPS +1.58%, ad revenue +1.32%; P99 latency +2.5%
+  code: null
+  checked: '2026-12-26'
 - system: GRP v0.1
   title: GRP v0.1 Technical Report
   url: https://arxiv.org/abs/2609.36688
@@ -318,6 +494,50 @@
   gain: GMV +1.45%, per-user IPV +0.22%, PCTR +0.31%
   code: null
   checked: 2026-12-08
+- system: ICEGR
+  title: 'ICEGR: An Intent-Coherent End-to-End Generative Retrieval Framework for E-commerce Search'
+  url: https://arxiv.org/abs/2608.29652
+  org: Baidu
+  date: 2026-08
+  scenario: search
+  stage: retrieval
+  online: Baidu e-commerce search; two-week A/B test on 20% of live traffic, added to the existing cascade
+  gain: Orders +15.96%, GMV +7.53%, CTR +3.52%, with product impressions also up 8.84%
+  code: null
+  checked: '2026-12-26'
+- system: MetaStrategy
+  title: 'MetaStrategy: Generative Ranking with Executable LLM Strategies'
+  url: https://arxiv.org/abs/2608.09440
+  org: Taobao
+  date: 2026-08
+  scenario: rec
+  stage: re-ranking
+  online: Taobao homepage Guess You Like; 7-day A/B test with 1% of traffic per bucket. A nearline LLM writes ranking strategies that the existing ranker runs; it does not generate items
+  gain: IPV +3.12%, click PV +2.11%, transaction amount +2.83%; transaction count -0.24% (not significant)
+  code: null
+  checked: '2026-12-26'
+- system: DEGR
+  title: 'DEGR: Dual Exploration-Driven Generative Re-Ranking for Adaptive Cross-Request Context Bridging'
+  url: https://arxiv.org/abs/2608.04809
+  org: JD
+  date: 2026-08
+  scenario: rec
+  stage: re-ranking
+  online: JD homepage recommendation, serving the main user traffic; 7-day A/B test, traffic share not disclosed
+  gain: UCTR +1.22%, PV +0.20%
+  code: null
+  checked: '2026-12-26'
+- system: DME
+  title: Douyin Multimodal Embedding Model Technical Report
+  url: https://arxiv.org/abs/2608.02148
+  org: ByteDance
+  date: 2026-08
+  scenario: search
+  stage: retrieval
+  online: Douyin search, covering generative search, image search and AI search, and as a ranking feature; A/B settings not disclosed. A multimodal LLM embedding with latent reasoning; it does not generate items
+  gain: Lifetime (LT) +0.1% in Douyin search
+  code: null
+  checked: '2026-12-26'
 - system: OGR
   title: 'Once Generated, Ranked: End-to-End Generative Slate Recommendation with Unified Semantic-Collaborative IDs'
   url: https://arxiv.org/abs/2608.17613
@@ -351,6 +571,72 @@
   gain: Effective play rate +8.50%; dissatisfaction rate -37.70%
   code: null
   checked: 2026-12-08
+- system: PSG
+  title: 'PSG: Pair-Space Generation for Efficient Generative Reranking'
+  url: https://arxiv.org/abs/2607.26427
+  org: Kuaishou
+  date: 2026-07
+  scenario: rec
+  stage: re-ranking
+  online: Kuaishou main app single-column feed; 7-day A/B test with 10% of traffic per arm
+  gain: Stay time per user +0.178%; generator latency 38.42 ms to 20.99 ms on dry-run traffic
+  code: null
+  checked: '2026-12-26'
+- system: Gwhere
+  title: 'Guess Where You Go: Generative Next Point-of-Interest Recommendation in Amap'
+  url: https://arxiv.org/abs/2607.26073
+  org: Alibaba
+  date: 2026-07
+  scenario: rec
+  stage: one-model
+  online: Guess Where You Go card on the Amap homepage; one-week and one-month A/B tests, traffic share not disclosed
+  gain: P-CTR +5.83%, U-CTR +6.20%, retention rate +2.60%, negative feedback rate -11.11%
+  code: https://github.com/alibaba/SimCIT
+  checked: '2026-12-26'
+- system: RGD
+  title: Reward Guided Decoding for Generative Recommendation
+  url: https://arxiv.org/abs/2607.25344
+  org: Kuaishou
+  date: 2026-07
+  scenario: rec
+  stage: retrieval
+  online: Kuaishou live-streaming recommendation, deployed; two-week A/B test, traffic share not disclosed
+  gain: Page-level CTR +0.392%, watch time +0.689%, watch count +0.349%
+  code: null
+  checked: '2026-12-26'
+- system: UniR²
+  title: Unifying Generative Recall and Multi-Objective Ranking in a Single Decoder-Only Sequence
+  url: https://arxiv.org/abs/2607.24439
+  org: Kuaishou
+  date: 2026-07
+  scenario: rec
+  stage: one-model
+  online: Live-streaming on Kuaishou and Kuaishou Lite; two-week A/B test in June 2026 on 5% of traffic, replacing the recall and pre-ranking models; full rollout not stated
+  gain: 'Kuaishou: plays +1.177%, follow rate +0.655%; Kuaishou Lite: gifting amount +2.569%'
+  code: null
+  checked: '2026-12-26'
+- system: OxygenREC-v2
+  title: 'OxygenREC-v2: Internalizing Discrimination into Generative Recommendation'
+  url: https://arxiv.org/abs/2607.24255
+  org: JD
+  date: 2026-07
+  scenario: rec
+  stage: one-model
+  online: Six JD surfaces; A/B tests on 5-20% of surface traffic for five to eight days
+  gain: UCTCVR +0.56% to +4.44%; GMV -2.34% to +21.21% by surface, significant on two of them (homepage floor +21.21%, product detail +4.25%)
+  code: null
+  checked: '2026-12-26'
+- system: Prompt Generation
+  title: Prompt Generation Technical Report
+  url: https://arxiv.org/abs/2607.11326
+  org: Taobao
+  date: 2026-07
+  scenario: search
+  stage: retrieval
+  online: Taobao Search (new retrieval channel, 1% of traffic, 14 days), Taobao Newdetail recommendation (2%, 12 days) and Shop Search (10%, over two weeks)
+  gain: 'Taobao Search: transactions +0.47%, GMV +0.51%; recommendation: IPV +0.66%; Shop Search: transactions +4.01%'
+  code: null
+  checked: '2026-12-26'
 - system: WHALE
   title: 'WHALE: A Scalable Unified Model for Recommendation with Wukong-HSTU Architecture'
   url: https://arxiv.org/abs/2607.17017
@@ -406,6 +692,50 @@
   gain: View time +0.37%, time spent +0.09%
   code: null
   checked: '2026-12-08'
+- system: GenPage
+  title: 'GenPage: Towards End-to-End Generative Homepage Construction at Netflix'
+  url: https://arxiv.org/abs/2606.31031
+  org: Netflix
+  date: 2026-06
+  scenario: rec
+  stage: one-model
+  online: Netflix homepage; 14-day A/B test against the production multi-stage recommender, still using its candidate sets. Traffic share and full rollout not stated
+  gain: Core engagement metric +0.24% for the best of five variants; end-to-end serving latency -20%
+  code: null
+  checked: '2026-12-26'
+- system: RaG
+  title: 'Recommendation as Generation: Unifying Personalized Video Generation and Recommendation at Industrial Scale'
+  url: https://arxiv.org/abs/2606.25496
+  org: Kuaishou
+  date: 2026-06
+  scenario: ads
+  stage: ads
+  online: Kuaishou advertising; 10-day A/B test with 10% of traffic per arm. Semantic IDs drive nearline generation of personalized ad videos
+  gain: Ad revenue +1.870% over the production generative baseline, +5.462% over DLRM
+  code: null
+  checked: '2026-12-26'
+- system: G2Rec
+  title: Structuring and Tokenizing Distributed User Interest Context for Generative Recommendation
+  url: https://arxiv.org/abs/2606.20554
+  org: Meta
+  date: 2026-06
+  scenario: rec
+  stage: tokenization
+  online: Several Meta product surfaces (not named); 7-day and long-term A/B tests with settings withheld
+  gain: +0.06% to +0.19% on engagement metrics such as time spent, likes and shares
+  code: null
+  checked: '2026-12-26'
+- system: Taiji
+  title: 'Taiji: Pareto Optimal Policy Optimization with Semantics-IDs Trade-off for Industrial LLM-Enhanced Recommendation'
+  url: https://arxiv.org/abs/2606.03866
+  org: Kuaishou
+  date: 2026-06
+  scenario: ads
+  stage: ranking
+  online: Kuaishou advertising, fully deployed since May 2026; one-week A/B test with 10% of traffic per arm. A reasoning LLM writes user features for the ad ranker; it does not generate items
+  gain: 'ADVV +2.83%, revenue +3.30%; long-tail users: ADVV +5.26%, revenue +5.32%'
+  code: null
+  checked: '2026-12-26'
 - system: Gryphon
   title: 'Gryphon: A Unified Architecture for Semantic-ID Generation and Item-Level Scoring in Industrial Recommendations'
   url: https://arxiv.org/abs/2606.08604
@@ -560,6 +890,50 @@
   gain: GMV +1.34%
   code: null
   checked: 2026-12-08
+- system: SIGMA
+  title: 'SIGMA: A Semantic-Grounded Instruction-Driven Generative Multi-Task Recommender at AliExpress'
+  url: https://arxiv.org/abs/2602.22913
+  org: Alibaba
+  date: 2026-02
+  scenario: rec
+  stage: retrieval
+  online: AliExpress; two-week A/B test on 5% of traffic across four recommendation tasks, nearline serving
+  gain: Orders +2.80%, conversion rate +3.84%, GMV +7.84%
+  code: null
+  checked: '2026-12-26'
+- system: GEMs
+  title: 'GEMs: Breaking the Long-Sequence Barrier in Generative Recommendation with a Multi-Stream Decoder'
+  url: https://arxiv.org/abs/2602.13631
+  org: Kuaishou
+  date: 2026-02
+  scenario: rec
+  stage: retrieval
+  online: Kuaishou and Kuaishou Lite, deployed; 7-day A/B test with 5% of users per group
+  gain: App usage time +0.13% (Kuaishou) and +0.17% (Lite); video watch time +0.20% and +0.35%
+  code: null
+  checked: '2026-12-26'
+- system: OneLive
+  title: 'OneLive: Dynamically Unified Generative Framework for Live-Streaming Recommendation'
+  url: https://arxiv.org/abs/2602.08612
+  org: Kuaishou
+  date: 2026-02
+  scenario: rec
+  stage: one-model
+  online: Live-streaming on Kuaishou and Kuaishou Lite, deployed; observed online for nearly a month, traffic share not stated
+  gain: 'Kuaishou: clicks +1.73%, watch time +0.58%, follows +1.36%; Kuaishou Lite: clicks +2.70%, watch time +0.41%, follows +2.07%'
+  code: null
+  checked: '2026-12-26'
+- system: PIT
+  title: 'PIT: A Dynamic Personalized Item Tokenizer for End-to-End Generative Recommendation'
+  url: https://arxiv.org/abs/2602.08530
+  org: Kuaishou
+  date: 2026-02
+  scenario: rec
+  stage: tokenization
+  online: Short video on Kuaishou and Kuaishou Lite; 24-day A/B test with 5% of traffic per group against OneRec-V2, full rollout not stated
+  gain: App stay time +0.217% (Kuaishou) and +0.402% (Lite)
+  code: null
+  checked: '2026-12-26'
 - system: ULTRA-HSTU
   title: Bending the Scaling Law Curve in Large-Scale Recommendation Systems
   url: https://arxiv.org/abs/2602.16986
@@ -593,6 +967,39 @@
   gain: Revenue +3.05%, CTR +3.49%
   code: null
   checked: 2026-12-08
+- system: TRM
+  title: 'Semantic Tokens Beat IDs in Large Ranking Models: A Scaling Law Perspective'
+  url: https://arxiv.org/abs/2601.22694
+  org: ByteDance
+  date: 2026-01
+  scenario: search
+  stage: ranking
+  online: A large personalized video search engine (not named), deployed; ranking model that replaces item IDs with Semantic IDs, scoring stays discriminative. The online baseline is a much smaller model (7M vs 352M parameters)
+  gain: Search active days +0.26%, change query ratio -0.75% (lower is better), strict CTR +0.39%
+  code: null
+  checked: '2026-12-26'
+- system: OneMall
+  title: 'OneMall: One Architecture, More Scenarios - End-to-End Generative Recommender Family at Kuaishou E-Commerce'
+  url: https://arxiv.org/abs/2601.21770
+  org: Kuaishou
+  date: 2026-01
+  scenario: rec
+  stage: retrieval
+  online: Kuaishou e-commerce product cards, short video and live-streaming; deployed for over 400M daily active users; A/B traffic share and duration not disclosed
+  gain: 'GMV: product card +14.71%, short video +10.33%, live-streaming +4.90%; orders +8.35%, +11.65%, +4.47%'
+  code: null
+  checked: '2026-12-26'
+- system: MDGR
+  title: Masked Diffusion Generative Recommendation
+  url: https://arxiv.org/abs/2601.19501
+  org: Alibaba
+  date: 2026-01
+  scenario: ads
+  stage: retrieval
+  online: Ad platform of a leading e-commerce company in Southeast Asia (not named); A/B test with 20% of users per group, January 5 to 12, 2026, full rollout not stated
+  gain: Ad revenue +1.20%, GMV +3.69%, CTR +2.36%
+  code: null
+  checked: '2026-12-26'
 - system: LEAPS
   title: 'LEAPS: An LLM-Empowered Adaptive Plugin in Taobao AI Search'
   url: https://arxiv.org/abs/2601.05513
@@ -604,6 +1011,28 @@
   gain: No figure in abstract
   code: null
   checked: 2026-12-08
+- system: HiGR
+  title: 'HiGR: Industrial-Scale Hierarchical Generative Slate Recommendation Framework in Tencent'
+  url: https://arxiv.org/abs/2512.24787
+  org: Tencent
+  date: 2025-12
+  scenario: rec
+  stage: one-model
+  online: Several Tencent surfaces (news, videos, web novels), deployed; A/B test on 5% of live traffic
+  gain: Stay time +1.03%, watch time +1.22%, video views +1.73%
+  code: null
+  checked: '2026-12-26'
+- system: OxygenREC
+  title: 'OxygenREC: An Instruction-Following Generative Framework for E-commerce Recommendation'
+  url: https://arxiv.org/abs/2512.22386
+  org: JD
+  date: 2025-12
+  scenario: rec
+  stage: one-model
+  online: Six JD scenarios, fully deployed in core ones, with one of the six replacing recall and pre-ranking end to end; A/B tests with 10% of traffic per group
+  gain: 'By scenario: orders +1.49% to +8.03%, GMV +1.46% to +11.80%'
+  code: null
+  checked: '2026-12-26'
 - system: RecGPT-V2
   title: RecGPT-V2 Technical Report
   url: https://arxiv.org/abs/2512.14503
@@ -615,6 +1044,17 @@
   gain: +2.98% CTR, +3.71% IPV, +2.19% TV, +11.46% NER
   code: null
   checked: 2026-12-08
+- system: DualGR
+  title: 'DualGR: Generative Retrieval with Long and Short-Term Interests Modeling'
+  url: https://arxiv.org/abs/2511.12518
+  org: Kuaishou
+  date: 2025-11
+  scenario: rec
+  stage: retrieval
+  online: Kuaishou double-column Explore feed; one-week A/B test on 6% of traffic, as an added retrieval channel
+  gain: Video views +0.527%, watch time +0.432%
+  code: null
+  checked: '2026-12-26'
 - system: GPR
   title: 'GPR: Towards a Generative Pre-trained One-Model Paradigm for Large-Scale Advertising Recommendation'
   url: https://arxiv.org/abs/2511.10138
@@ -659,6 +1099,28 @@
   gain: No figure in abstract; reports large retrieval gains over the production embedding-table model
   code: null
   checked: 2026-12-08
+- system: IntSR
+  title: 'IntSR: An Integrated Generative Framework for Search and Recommendation'
+  url: https://arxiv.org/abs/2509.21179
+  org: Alibaba
+  date: 2025-09
+  scenario: rec
+  stage: one-model
+  online: Amap digital assets feed, POI recommendation and travel mode suggestion, deployed; no live search result reported
+  gain: Digital assets GMV +9.34%, POI CTR +2.76%, travel mode suggestion accuracy +7.04%
+  code: null
+  checked: '2026-12-26'
+- system: OnePiece
+  title: 'OnePiece: Bringing Context Engineering and Reasoning to Industrial Cascade Ranking System'
+  url: https://arxiv.org/abs/2509.18091
+  org: Shopee
+  date: 2025-09
+  scenario: search
+  stage: pre-ranking
+  online: Shopee personalized search, fully deployed; A/B tests on 10% of traffic in recall and pre-ranking. Adds context and latent reasoning steps; it does not generate items
+  gain: 'Recall: GMV/UU +1.08%; pre-ranking: GMV/UU +1.12%, ad revenue/UU +2.90%, with bad query rate up 0.21%'
+  code: null
+  checked: '2026-12-26'
 - system: OneSearch
   title: 'OneSearch: A Preliminary Exploration of the Unified End-to-End Generative Framework for E-commerce Search'
   url: https://arxiv.org/abs/2509.03236
@@ -670,6 +1132,50 @@
   gain: Item CTR +1.67%, buyers +2.40%, orders +3.22%; OPEX -75.40%
   code: https://github.com/benchen4395/onesearch-family
   checked: 2026-12-08
+- system: Spacetime-GR
+  title: 'Spacetime-GR: A Spacetime-Aware Generative Model for Large Scale Online POI Recommendation'
+  url: https://arxiv.org/abs/2508.16126
+  org: Alibaba
+  date: 2025-08
+  scenario: rec
+  stage: ranking
+  online: Amap POI recommendation, deployed; 7-day A/B test on 20% of traffic, feeding embeddings and scores to the ranker
+  gain: CTR +6%, CVR +4.2%
+  code: null
+  checked: '2026-12-26'
+- system: OneLoc
+  title: 'OneLoc: Geo-Aware Generative Recommender Systems for Local Life Service'
+  url: https://arxiv.org/abs/2508.14646
+  org: Kuaishou
+  date: 2025-08
+  scenario: rec
+  stage: one-model
+  online: Kuaishou local life service, full traffic; one-week A/B test on 10% of traffic
+  gain: GMV +21.016%, orders +17.891%, paying users +18.585%
+  code: null
+  checked: '2026-12-26'
+- system: TBGRecall
+  title: 'TBGRecall: A Generative Retrieval Model for E-commerce Recommendation Scenarios'
+  url: https://arxiv.org/abs/2508.11977
+  org: Alibaba
+  date: 2025-08
+  scenario: rec
+  stage: retrieval
+  online: Taobao homepage Guess You Like; 7-day A/B test on 5% of traffic, as an added recall route with ANN lookup on generated session embeddings
+  gain: Transactions +0.60%, transaction amount +2.16%
+  code: null
+  checked: '2026-12-26'
+- system: DAS
+  title: 'DAS: Dual-Aligned Semantic IDs Empowered Industrial Recommender System'
+  url: https://arxiv.org/abs/2508.10584
+  org: Kuaishou
+  date: 2025-08
+  scenario: ads
+  stage: tokenization
+  online: Kuaishou advertising, fully deployed; multi-week A/B test on 10% of traffic
+  gain: eCPM +3.48%, of which +0.79% comes from the generative model and +2.69% from Semantic-ID features; cold start +8.98%
+  code: null
+  checked: '2026-12-26'
 - system: OneRec-V2
   title: OneRec-V2 Technical Report
   url: https://arxiv.org/abs/2508.20900

@@ -1,4 +1,8 @@
 # Public datasets and benchmarks useful for GR. Scale fields are filled only after reading the dataset card.
+- name: Explorer LLM-Rec Competition
+  url: https://huggingface.co/datasets/OpenOneRec/Explorer_LLM_Rec_Competition
+  domain: Short video, e-commerce, ads and live-streaming (Kuaishou, 2026)
+  good_for: Histories of 500K users (733M records) across four domains, with Semantic IDs and captions for reasoning-based GR
 - name: KuaiRecV2
   url: https://github.com/cxli2333/KuaiRecV2
   domain: Short video (Kuaishou, 2026)
