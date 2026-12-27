@@ -1,4 +1,11 @@
 # Engineering articles and blog posts. lang: en|zh. source: Zhihu, WeChat, DataFunTalk, company blog, ...
+- title: Generative Recommendation at Netflix with Semantic IDs
+  url: https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4
+  date: 2026-12
+  source: Netflix Technology Blog
+  lang: en
+  stage: retrieval
+  note: Adds Semantic IDs to Netflix's LLM recommender and compares autoregressive decoding with parallel prediction. Offline results only; online tests are listed as the next step.
 - title: 'Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling'
   url: https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/
   date: 2026-12
@@ -13,6 +20,13 @@
   lang: en
   stage: retrieval
   note: One generative model trained on both search and recommendation data produces product candidates as three-token Semantic IDs; companion post to the SID-LLM report.
+- title: SLM 生成式高并发推理引擎：延迟约束下的有效吞吐优化
+  url: https://tech.meituan.com/2026/10/15/Small-Language-Model-in-meituan.html
+  date: 2026-10
+  source: 美团技术团队
+  lang: zh
+  stage: training-serving
+  note: 为 0.5B 到 1B 小模型自建的推理引擎，已在搜索意图分流、相关性判断和生成式召回等场景验证有效；短 prompt 的 beam search 有效算力利用率约为 SGLang 的 6 倍。
 - title: 'GenRecs Tokenization: Transforming Ads Recommendation at Meta with Stable Model Vocabulary'
   url: https://engineering.fb.com/2026/10/19/ml-applications/genrecs-tokenization-transforming-ads-recommendation-at-meta-with-stable-model-vocabulary/
   date: 2026-10
@@ -55,6 +69,13 @@
   lang: zh
   stage: training-serving
   note: Semantic ID 生成式推荐的 beam search 推理系统，拆分 KV cache、GPU 上做 SID 前缀树；吞吐是 SGLang 的 1.50 到 2.53 倍，已在小红书和唯品会上线。
+- title: 美团搜索3.0：LLM 语义表征在排序模型的探索与应用
+  url: https://tech.meituan.com/2026/08/20/01-meituan-Query-3.0.html
+  date: 2026-08
+  source: 美团技术团队
+  lang: zh
+  stage: ranking
+  note: 把微调大模型产出的 Query 和商家语义向量接入搜索精排，分三期全量上线；第三期服务零售订单提升 0.32%。
 - title: 'From Models to Products: LLMs for Recommendation at Spotify Scale'
   url: https://research.atspotify.com/2026/8/from-models-to-products-llms-for-recommendation-at-spotify-scale
   date: 2026-08

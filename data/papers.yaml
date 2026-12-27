@@ -1,4 +1,36 @@
 # Papers that are not industrial tech reports. stage: tokenization|retrieval|pre-ranking|ranking|re-ranking|one-model|training-serving
+- title: N-best Verifier for Semantic-ID Generative Retrieval
+  url: https://arxiv.org/abs/2612.27573
+  org: Meta
+  date: 2026-12
+  venue: arXiv
+  stage: retrieval
+  note: Trains a 3-5M-parameter verifier to reorder the beam-search candidates of a frozen Semantic-ID generator.
+  limit: Offline only; it cannot recover items the beam missed.
+- title: 'Challenges and Solutions: Scaling LLM-Native Generative Retrieval to Large-scale In-Feed Recommendations'
+  url: https://arxiv.org/abs/2612.27628
+  org: Meta
+  date: 2026-12
+  venue: WSDM 2027 industry talk
+  stage: retrieval
+  note: 'Lessons from scaling an LLM-based generative retriever for in-feed recommendation: reasoning data in pre-training, a recency token, and rolling-window incremental updates.'
+  limit: Two-page industry talk; offline recall only.
+- title: 'Generative Recommendation Is Not Language Processing: Decoupling Item Sequences from Discrete Tokens in Generative Retrieval'
+  url: https://arxiv.org/abs/2612.29693
+  org: Meta
+  date: 2026-12
+  venue: arXiv
+  stage: retrieval
+  note: CRISP feeds the history as one dense embedding per item and keeps Semantic IDs for the output only, which shortens the sequence and speeds up inference.
+  limit: Offline only; the recall gain shrinks for the 8B model.
+- title: 'RoutingTrie: Metadata Routing for Constrained Generative Retrieval'
+  url: https://arxiv.org/abs/2611.11016
+  org: Shopify
+  date: 2026-11
+  venue: arXiv
+  stage: training-serving
+  note: RoutingTrie applies country, stock and shop filters inside beam search; Hit@100 rises from 67.5% to 96.1% over post-filtering, with median latency going from 27.1 to 28.2 ms.
+  limit: Replay of production sessions with shop ID as the only constraint; no online A/B test.
 - title: Efficient Wide-Beam Generative Retrieval with Model-Native Trie Decoding and Shared-Context Attention
   url: https://arxiv.org/abs/2611.22309
   org: LinkedIn
@@ -15,6 +47,14 @@
   stage: training-serving
   note: Serving system for generative recommendation, in production at Kuaishou for over nine months; peak 60,000 QPS at under 80 ms P99.
   limit: A systems paper; no online A/B metrics.
+- title: 'Beyond Semantic IDs: Atomic Creator Tokens for Large-Scale Generative Recommendation'
+  url: https://arxiv.org/abs/2611.00323
+  org: Meta
+  date: 2026-10
+  venue: arXiv
+  stage: tokenization
+  note: ACT gives each popular creator its own LLM token instead of a Semantic ID; offline Recall@15 rises from 23.58% to 43.41%.
+  limit: Online A/B lifts were not statistically significant, and no launch is reported.
 - title: 'GRACE: Generative Recommender Acceleration Engine for Real-Time Ads Retrieval'
   url: https://arxiv.org/abs/2608.00938
   org: Meta
@@ -23,6 +63,14 @@
   stage: training-serving
   note: Serving engine for generative ad retrieval with eligibility-aware constrained decoding and wide-beam kernels; decoder latency down 11.1x on GH200.
   limit: Kernel benchmarks only; no online result in the abstract.
+- title: GR2 Technical Report
+  url: https://arxiv.org/abs/2606.31984
+  org: Meta
+  date: 2026-06
+  venue: arXiv
+  stage: re-ranking
+  note: GR2, an LLM ads re-ranker over Semantic IDs, trained with RL and then distilled to answer without a reasoning trace; +18.7% R@1 over the point-wise baseline.
+  limit: Measured offline on held-out production logs; no online A/B test.
 - title: OneReason Technical Report
   url: https://arxiv.org/abs/2606.06260
   org: Kuaishou
