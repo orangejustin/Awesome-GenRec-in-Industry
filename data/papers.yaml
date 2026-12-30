@@ -23,6 +23,22 @@
   stage: retrieval
   note: CRISP feeds the history as one dense embedding per item and keeps Semantic IDs for the output only, which shortens the sequence and speeds up inference.
   limit: Offline only; the recall gain shrinks for the 8B model.
+- title: Generalizable Generative Recommendation with Relationship-Aware Code Indices (GenGR)
+  url: https://arxiv.org/abs/2612.40566
+  org: Academic
+  date: 2026-12
+  venue: arXiv
+  stage: tokenization
+  note: Renumbers each codebook so that nearby codes are similar, then shares training targets and beam-search probability among neighbors. Beam 20 beats plain beam 80 at about a quarter of the time.
+  limit: Offline on three public datasets; the decoding gain alone is small.
+- title: Shared Sparse Semantic IDs for Autoregressive and Parallel Generative Recommendation (LARS–NTB)
+  url: https://arxiv.org/abs/2612.41137
+  org: Academic
+  date: 2026-12
+  venue: arXiv
+  stage: tokenization
+  note: Uses one dictionary for every Semantic-ID position and picks codes jointly with the Lasso, so a token means the same thing wherever it appears; tokens are then reordered to spread popular items across prefixes.
+  limit: Offline on three public datasets.
 - title: 'RoutingTrie: Metadata Routing for Constrained Generative Retrieval'
   url: https://arxiv.org/abs/2611.11016
   org: Shopify
@@ -47,6 +63,14 @@
   stage: training-serving
   note: Serving system for generative recommendation, in production at Kuaishou for over nine months; peak 60,000 QPS at under 80 ms P99.
   limit: A systems paper; no online A/B metrics.
+- title: 'ZeroGR: Filtering-First Constrained Decoding for Generative Recommendation'
+  url: https://arxiv.org/abs/2611.04715
+  org: HKU, Kuaishou
+  date: 2026-11
+  venue: arXiv
+  stage: training-serving
+  note: GPU constrained decoding that filters out invalid Semantic-ID continuations before scoring them, with an index that can be rebuilt in under a second.
+  limit: Latency figures exclude model inference time, and quality is checked only on MovieLens-1M; no launch claim.
 - title: 'Beyond Semantic IDs: Atomic Creator Tokens for Large-Scale Generative Recommendation'
   url: https://arxiv.org/abs/2611.00323
   org: Meta
@@ -63,6 +87,14 @@
   stage: training-serving
   note: Serving engine for generative ad retrieval with eligibility-aware constrained decoding and wide-beam kernels; decoder latency down 11.1x on GH200.
   limit: Kernel benchmarks only; no online result in the abstract.
+- title: 'TopoGR: Revealing and Preserving Latent Structure of Semantic ID in Generative Recommendation'
+  url: https://arxiv.org/abs/2607.25216
+  org: Xidian University, Alibaba
+  date: 2026-07
+  venue: arXiv
+  stage: tokenization
+  note: Binary Semantic IDs whose Hamming distance reflects item similarity, used in input features, soft training targets and candidate re-ranking.
+  limit: Offline on public Amazon datasets.
 - title: GR2 Technical Report
   url: https://arxiv.org/abs/2606.31984
   org: Meta
