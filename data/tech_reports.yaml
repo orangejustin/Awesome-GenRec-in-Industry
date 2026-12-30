@@ -109,6 +109,17 @@
   gain: Watch time +31.5% on I2I retrieval traffic, +3.6% overall
   code: null
   checked: '2026-12-11'
+- system: ColdCast
+  title: 'ColdCast: Building and Operating a Generative Audience Index for Cold-Start Commerce Videos'
+  url: https://arxiv.org/abs/2612.46318
+  org: ByteDance
+  date: 2026-12
+  scenario: rec
+  stage: retrieval
+  online: Deployed for new e-commerce videos (platform not named); 20-day A/B test with 10% of traffic per arm. Generates Semantic IDs for the audience, not for items; the tested channel also includes two ANN routes
+  gain: 'Initial distribution of new videos: paid orders per user +3.77%, GMV per user +6.25%; all recommended commerce videos: -0.33% and -0.57%. No confidence intervals'
+  code: null
+  checked: '2026-12-30'
 - system: REM
   title: 'From Visual Similarity to Exact Match: Joint Mining of Product and User Interactions for VLM Ranking in E-commerce Multimodal Search'
   url: https://arxiv.org/abs/2611.35508
@@ -274,6 +285,28 @@
   gain: Cost +2.32%, target cost +3.57%
   code: null
   checked: 2026-12-08
+- system: BRIDGE
+  title: 'BRIDGE: Bridging the Semantic Quantization Gap for Generative Recommendation'
+  url: https://arxiv.org/abs/2611.07425
+  org: Kuaishou
+  date: 2026-11
+  scenario: ads
+  stage: retrieval
+  online: E-commerce advertising on a large short-video platform (not named); one-week A/B test on 5% of traffic, full rollout not stated
+  gain: eCPM +0.65%
+  code: null
+  checked: '2026-12-30'
+- system: CARE-SID
+  title: 'CARE: Contrastive-Anchored Residual Encoding with Listwise Reconstruction for Retrieval-Oriented Semantic IDs'
+  url: https://arxiv.org/abs/2611.20721
+  org: Tencent
+  date: 2026-11
+  scenario: search
+  stage: tokenization
+  online: Deployed in the generative retrieval stage of an industrial video search system (not named); the paper's second tokenizer, CARE-LR, is an offline pilot
+  gain: None reported; all results are offline and measured on the Semantic IDs themselves
+  code: null
+  checked: '2026-12-30'
 - system: WeSearch
   title: 'WeSearch: A Unified Model-Centric Retrieval Framework for WeChat Search'
   url: https://arxiv.org/abs/2611.00530
@@ -571,6 +604,28 @@
   gain: Effective play rate +8.50%; dissatisfaction rate -37.70%
   code: null
   checked: 2026-12-08
+- system: DoorDash Semantic Product IDs
+  title: 'One Hierarchy, Two Systems: Semantic Product IDs for Discovery-Surface Ranking and Search-Page Query Reformulation'
+  url: https://arxiv.org/abs/2608.20640
+  org: DoorDash
+  date: 2026-08
+  scenario: rec
+  stage: ranking
+  online: DoorDash discovery carousels, 21-day three-arm test; also a separate test on search query suggestions; full rollout not stated. Semantic IDs are ranking features and graph keys, so no items are generated
+  gain: 'Ranking: subtotal +0.31%, carousel add-to-cart rate +5.5% (bundled with other ranker updates); query suggestions, against showing none: purchase MRR +0.558%'
+  code: null
+  checked: '2026-12-30'
+- system: IntHQ
+  title: 'IntHQ: Task-Interactive Hierarchical Query on Dual-Stream Representations for Generative Recommendation'
+  url: https://arxiv.org/abs/2608.09634
+  org: Alibaba
+  date: 2026-08
+  scenario: rec
+  stage: retrieval
+  online: Amap travel recommendation, serving all traffic in the scenario; 7-day A/B test with 20% of traffic per bucket. Predicts when, where, how and via; places are matched by ANN search, not generated
+  gain: UVCTR +1.60%
+  code: https://github.com/AMAP-ML/DreamX-Rec
+  checked: '2026-12-30'
 - system: PSG
   title: 'PSG: Pair-Space Generation for Efficient Generative Reranking'
   url: https://arxiv.org/abs/2607.26427
@@ -692,6 +747,17 @@
   gain: View time +0.37%, time spent +0.09%
   code: null
   checked: '2026-12-08'
+- system: CRID
+  title: 'Beyond Semantic IDs: Encoding Business-Value Ranking into Document Identifiers for Generative Retrieval'
+  url: https://arxiv.org/abs/2607.11392
+  org: Taobao
+  date: 2026-07
+  scenario: search
+  stage: retrieval
+  online: Taobao search, deployed to full traffic as an extra retrieval channel; 30-day A/B test on 1% of traffic. The ID is a semantic cluster plus the item's business-value rank inside it
+  gain: IPV +0.18%, orders +0.54%, GMV +1.06%
+  code: null
+  checked: '2026-12-30'
 - system: GenPage
   title: 'GenPage: Towards End-to-End Generative Homepage Construction at Netflix'
   url: https://arxiv.org/abs/2606.31031
@@ -758,6 +824,17 @@
   gain: No online figure in abstract; shared Semantic-ID vocabulary cuts upstream training and serving compute by 50% and 31%
   code: null
   checked: 2026-12-08
+- system: OneRetrieval
+  title: 'OneRetrieval: Unifying Multi-Branch E-commerce Retrieval with an Editable Generative Model'
+  url: https://arxiv.org/abs/2606.13533
+  org: Kuaishou
+  date: 2026-06
+  scenario: search
+  stage: retrieval
+  online: Kuaishou out-of-mall e-commerce search; 11-day A/B test on about 8.2% of traffic per bucket
+  gain: 'Replacing the inverted index: orders +0.710%; replacing the inverted index and dense retrieval: CTR +0.821%, with no significant change in buyers or orders'
+  code: https://github.com/xuxinzhang/oneretrieval
+  checked: '2026-12-30'
 - system: UniPinRec
   title: 'UniPinRec: Unifying Generative Retrieval and Ranking at Pinterest Scale'
   url: https://arxiv.org/abs/2606.00422
@@ -791,6 +868,17 @@
   gain: GMV +1.5%
   code: null
   checked: 2026-12-08
+- system: GrowthGR
+  title: 'Towards Sustainable Growth: A Multi-Value-Aware Retrieval Framework for E-Commerce Search'
+  url: https://arxiv.org/abs/2605.17994
+  org: Taobao
+  date: 2026-05
+  scenario: search
+  stage: retrieval
+  online: Taobao search, observed for more than two months; a separate channel for new items, traffic share not stated
+  gain: New-item GMV +5.39%, new-item share of exposures +1.54%, overall search GMV +0.31%
+  code: null
+  checked: '2026-12-30'
 - system: GenRec (JD)
   title: 'GenRec: A Preference-Oriented Generative Framework for Large-Scale Recommendation'
   url: https://arxiv.org/abs/2604.14878
@@ -835,6 +923,17 @@
   gain: No figure in abstract; reports positive metrics impact
   code: null
   checked: '2026-12-08'
+- system: MBGR
+  title: 'MBGR: Multi-Business Prediction for Generative Recommendation at Meituan'
+  url: https://arxiv.org/abs/2604.02684
+  org: Meituan
+  date: 2026-04
+  scenario: ads
+  stage: retrieval
+  online: Meituan real-time bidding ads, deployed; one-week A/B test on 30% of traffic. Trained to predict Semantic IDs, but served as embeddings for a retrieval channel and as ranking features
+  gain: CTCVR +3.98%
+  code: null
+  checked: '2026-12-30'
 - system: GLIDE
   title: Deploying Semantic ID-based Generative Retrieval for Large-Scale Podcast Discovery at Spotify
   url: https://arxiv.org/abs/2603.17540
@@ -967,6 +1066,28 @@
   gain: Revenue +3.05%, CTR +3.49%
   code: null
   checked: 2026-12-08
+- system: QuaSID
+  title: 'Stop Treating Collisions Equally: Qualification-Aware Semantic ID Learning for Recommendation at Industrial Scale'
+  url: https://arxiv.org/abs/2603.00632
+  org: Kuaishou
+  date: 2026-02
+  scenario: rec
+  stage: tokenization
+  online: Kuaishou e-commerce, deployed; 5-day A/B test on about 5% of traffic. The Semantic IDs feed both generative retrieval and a discriminative ranker
+  gain: 'Ranking: orders +0.20%, GMV-S1 +1.44%, GMV-S2 +2.38%; generative retrieval: orders +0.21%, GMV-S1 +1.03%, GMV-S2 +0.55%'
+  code: null
+  checked: '2026-12-30'
+- system: SA²CRQ
+  title: 'Towards Efficient and Generalizable Retrieval: Adaptive Semantic Quantization and Residual Knowledge Transfer'
+  url: https://arxiv.org/abs/2602.23978
+  org: JD
+  date: 2026-02
+  scenario: search
+  stage: tokenization
+  online: JD search, fully deployed as part of a larger version upgrade; 4-day A/B test against the production RQ-KMeans Semantic IDs, traffic share not stated
+  gain: UCVR +0.13%, user value +0.42%
+  code: null
+  checked: '2026-12-30'
 - system: TRM
   title: 'Semantic Tokens Beat IDs in Large Ranking Models: A Scaling Law Perspective'
   url: https://arxiv.org/abs/2601.22694
@@ -1011,6 +1132,17 @@
   gain: No figure in abstract
   code: null
   checked: 2026-12-08
+- system: MERGE
+  title: 'MERGE: Next-Generation Item Indexing Paradigm for Large-Scale Streaming Recommendation'
+  url: https://arxiv.org/abs/2601.20199
+  org: ByteDance
+  date: 2026-01
+  scenario: rec
+  stage: tokenization
+  online: Video recommendation (platform not named), deployed; one-week A/B test with millions of users. Builds item clusters from the stream in place of a fixed VQ codebook, for conventional retrieval only
+  gain: Watch time +0.1006%, active hours +0.0546%, active days +0.0081% over VQ
+  code: https://github.com/baiyimeng/MERGE
+  checked: '2026-12-30'
 - system: HiGR
   title: 'HiGR: Industrial-Scale Hierarchical Generative Slate Recommendation Framework in Tencent'
   url: https://arxiv.org/abs/2512.24787
