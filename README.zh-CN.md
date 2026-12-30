@@ -27,7 +27,7 @@
 <a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.png">
-  <img src="assets/timeline-light.png" width="880" alt="网站上的时间线：每个点是一个已上线系统，按公司和报告发布月份排开，覆盖 2024 到 2026 年">
+  <img src="assets/timeline-light.png" width="880" alt="时间线：每个点是一个已上线系统，按公司和报告发布月份排开，覆盖 2024 到 2026 年">
 </picture>
 </a>
 
