@@ -39,6 +39,7 @@
   stage: tokenization
   note: Uses one dictionary for every Semantic-ID position and picks codes jointly with the Lasso, so a token means the same thing wherever it appears; tokens are then reordered to spread popular items across prefixes.
   limit: Offline on three public datasets.
+  code: https://github.com/zhangfengshi61-del/data/tree/main/data/LARS-NTB-paper-code-server-20261207
 - title: 'RoutingTrie: Metadata Routing for Constrained Generative Retrieval'
   url: https://arxiv.org/abs/2611.11016
   org: Shopify

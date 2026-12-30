@@ -66,10 +66,12 @@ def table(kind, rows, lang):
     return "\n".join([head, sep, *("| " + " | ".join(cell(c) for c in r) + " |" for r in rows)])
 
 
+def with_code(name, e):
+    return f"{name} · [code]({e['code']})" if e.get("code") else name
+
+
 def report_row(e):
-    name = link(e["system"], e["url"])
-    if e.get("code"):
-        name += f" · [code]({e['code']})"
+    name = with_code(link(e["system"], e["url"]), e)
     return [e["date"], name, e["org"], e["stage"], e.get("online", ""), e.get("gain", "")]
 
 
@@ -81,7 +83,7 @@ def block(name, lang):
         rows = [report_row(e) for e in newest(reports) if recent(e) and e.get("scenario", "rec") == scen]
         return table("reports", rows, lang)
     if name == "papers":
-        rows = [[e["date"], link(e["title"], e["url"]), e.get("org", ""), e["stage"], e.get("note", "")]
+        rows = [[e["date"], with_code(link(e["title"], e["url"]), e), e.get("org", ""), e["stage"], e.get("note", "")]
                 for e in newest(papers) if recent(e)]
         return table("papers", rows, lang)
     if name == "foundations":
