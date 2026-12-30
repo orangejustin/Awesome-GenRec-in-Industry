@@ -27,7 +27,7 @@ Gains are quoted from each source and are not comparable across companies.
 <a href="https://orangejustin.github.io/Awesome-GenRec-in-Industry/">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.png">
-  <img src="assets/timeline-light.png" width="880" alt="Timeline from the website: each dot is a deployed system, placed by company and by the month its report came out, 2024 to 2026">
+  <img src="assets/timeline-light.png" width="880" alt="Timeline: each dot is a deployed system, placed by company and by the month its report came out, 2024 to 2026">
 </picture>
 </a>
 

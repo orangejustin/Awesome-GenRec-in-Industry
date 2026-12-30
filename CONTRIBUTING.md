@@ -14,6 +14,8 @@ Thanks for helping. Accuracy comes before size here: every entry needs a source 
 3. Run `pip install pyyaml && python scripts/check_sources.py && python scripts/render_readme.py`.
 4. Open a pull request with the edited YAML and both READMEs.
 
+The timeline picture in the READMEs is redrawn separately, after a batch of new reports: `pip install pillow && python scripts/render_timeline.py`. It needs the [Inter](https://rsms.me/inter/) font.
+
 You can also open an issue with the **Add an entry** template and a maintainer will add it.
 
 ## Fields
